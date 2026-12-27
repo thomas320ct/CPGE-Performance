@@ -1,83 +1,94 @@
 {
-  "date": "2026-12-27",
-  "updatedAt": "2026-12-26T23:29:30.736Z",
+  "date": "2026-12-28",
+  "updatedAt": "2026-12-27T23:31:38.074Z",
   "articles": [
     {
-      "id": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
-      "title": "Pro-Netanyahu protesters clash with Israeli police leaving 13 officers injured",
-      "summary": "Riot police use stun grenades as hundreds of demonstrators break through barricades onto Tel Aviv's main highway.",
-      "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC News",
-      "category": "World affairs",
-      "language": "en",
-      "languageLabel": "English",
-      "publishedAt": "2026-12-26T23:19:31.000Z"
-    },
-    {
-      "id": "https://www.rainews.it/maratona/2026/12/tel-aviv-in-migliaia-manifestano-contro-il-governo-eisenkot-su-appello-di-netanyahu-dd596bd4-1062-47cc-93b1-af2d766c998d.html",
-      "title": "Tel Aviv, in migliaia manifestano contro il governo Eisenkot su appello di Netanyahu",
-      "summary": "Centinaia di manifestanti antigovernativi si sono riversati sull'autostrada Ayalon, staccandosi dalla manifestazione in centro a Tel Aviv. Offensiva Houthi: colpita scuola a Taiz, 7 morti. Israele: entro 15 aprile disarmo di Hamas",
-      "url": "https://www.rainews.it/maratona/2026/12/tel-aviv-in-migliaia-manifestano-contro-il-governo-eisenkot-su-appello-di-netanyahu-dd596bd4-1062-47cc-93b1-af2d766c998d.html",
+      "id": "https://www.rainews.it/articoli/2026/12/morto-alessandro-falciai-lex-presidente-mps-si-e-tolto-la-vita-nella-sua-casa-7b64abdc-2642-477d-93ce-7aa81f2a9034.html",
+      "title": "Morto Alessandro Falciai, l'ex Presidente Mps si è tolto la vita nella sua casa",
+      "summary": "Aveva 65 anni. È stato trovato senza vita nel box dell'appartamento ai Parioli. Fu alla guida dell'istituto senese dal 2016 al 2017",
+      "url": "https://www.rainews.it/articoli/2026/12/morto-alessandro-falciai-lex-presidente-mps-si-e-tolto-la-vita-nella-sua-casa-7b64abdc-2642-477d-93ce-7aa81f2a9034.html",
       "source": "RaiNews",
       "category": "Politica ed economia",
       "language": "it",
       "languageLabel": "Italiano",
-      "publishedAt": "2026-12-26T23:03:00.000Z"
+      "publishedAt": "2026-12-27T23:24:00.000Z"
     },
     {
-      "id": "https://www.lemonde.fr/international/article/2026/12/26/cuba-l-armee-americaine-repositionne-des-avions-ravitailleurs-en-floride_6825526_3210.html",
-      "title": "Cuba : l’armée américaine repositionne des avions ravitailleurs en Floride",
-      "summary": "Ces mouvements interviennent alors que les spéculations se multiplient sur une possible opération américaine à Cuba.",
-      "url": "https://www.lemonde.fr/international/article/2026/12/26/cuba-l-armee-americaine-repositionne-des-avions-ravitailleurs-en-floride_6825526_3210.html",
+      "id": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "summary": "Donald Trump said the bill will damage the US relationship with China, but that he will still allow it to move forward without his signature.",
+      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "category": "Business and economy",
+      "language": "en",
+      "languageLabel": "English",
+      "publishedAt": "2026-12-27T22:57:46.000Z"
+    },
+    {
+      "id": "https://www.lemonde.fr/international/live/2026/12/27/en-direct-guerre-en-ukraine-le-bilan-de-l-attaque-russe-a-mykolaiv-dans-le-sud-du-pays-s-alourdit-a-deux-morts-et-quatre-blesses_6825724_3210.html",
+      "title": "EN DIRECT, guerre en Ukraine : le bilan de l’attaque russe à Mykolaïv, dans le sud du pays, s’alourdit à deux morts et quatre blessés",
+      "summary": "Une femme de 74 ans, blessée lors de l’attaque menée dimanche contre cette ville, est morte à l’hôpital, a annoncé l’administration militaire régionale.",
+      "url": "https://www.lemonde.fr/international/live/2026/12/27/en-direct-guerre-en-ukraine-le-bilan-de-l-attaque-russe-a-mykolaiv-dans-le-sud-du-pays-s-alourdit-a-deux-morts-et-quatre-blesses_6825724_3210.html",
       "source": "Le Monde",
       "category": "International",
       "language": "fr",
       "languageLabel": "Français",
-      "publishedAt": "2026-12-26T21:50:29.000Z"
+      "publishedAt": "2026-12-27T22:19:41.000Z"
     },
     {
-      "id": "https://www.aljazeera.net/news/2026/12/27/%d9%84%d9%85%d8%a7%d8%b0%d8%a7-%d8%aa%d8%af%d8%b9%d9%85-%d8%a3%d9%88%d9%83%d8%b1%d8%a7%d9%86%d9%8a%d8%a7-%d9%85%d9%82%d8%a7%d8%aa%d9%84%d9%8a-%d8%a3%d8%b2%d9%88%d8%a7%d8%af-%d9%81%d9%8a?traffic_source=rss",
-      "title": "لماذا تدعم أوكرانيا مقاتلي أزواد في حربهم ضد الحكومة المالية؟",
-      "summary": "كشفت صحيفة أمريكية عن تقديم أوكرانيا دعما عسكريا لمقاتلي الأزواد الذين يحاربون الحكومة المالية المدعومة من روسيا، وهي خطوة يقول محلل سياسي إنها ستفاقم الصراع في منطقة الساحل",
-      "url": "https://www.aljazeera.net/news/2026/12/27/%d9%84%d9%85%d8%a7%d8%b0%d8%a7-%d8%aa%d8%af%d8%b9%d9%85-%d8%a3%d9%88%d9%83%d8%b1%d8%a7%d9%86%d9%8a%d8%a7-%d9%85%d9%82%d8%a7%d8%aa%d9%84%d9%8a-%d8%a3%d8%b2%d9%88%d8%a7%d8%af-%d9%81%d9%8a?traffic_source=rss",
+      "id": "https://www.aljazeera.net/news/2026/12/28/21-%d9%82%d8%aa%d9%8a%d9%84%d8%a7-%d9%8831-%d8%ac%d8%b1%d9%8a%d8%ad%d8%a7-%d8%a8%d8%aa%d8%af%d8%a7%d9%81%d8%b9-%d9%82%d8%a8%d9%8a%d9%84-%d8%ad%d9%81%d9%84-%d9%84%d9%85%d8%ba%d9%86%d9%8a?traffic_source=rss",
+      "title": "الكاميرون.. 21 قتيلا وعشرات الجرحى في تدافع قبيل حفل لمغني راب فرنسي",
+      "summary": "أفاد بيان صادر عن مكتب رئيس الوزراء الكاميروني جوزيف ديون نغوتي بمصرع 21 شخصا في تدافع وقع في ملعب بالعاصمة ياوندي قبيل انطلاق حفل لمغني راب فرنسي.",
+      "url": "https://www.aljazeera.net/news/2026/12/28/21-%d9%82%d8%aa%d9%8a%d9%84%d8%a7-%d9%8831-%d8%ac%d8%b1%d9%8a%d8%ad%d8%a7-%d8%a8%d8%aa%d8%af%d8%a7%d9%81%d8%b9-%d9%82%d8%a8%d9%8a%d9%84-%d8%ad%d9%81%d9%84-%d9%84%d9%85%d8%ba%d9%86%d9%8a?traffic_source=rss",
       "source": "الجزيرة نت",
       "category": "سياسة واقتصاد",
       "language": "ar",
       "languageLabel": "العربية",
-      "publishedAt": "2026-12-26T19:28:39.000Z"
+      "publishedAt": "2026-12-27T18:19:20.000Z"
     },
     {
-      "id": "https://www.lemonde.fr/idees/article/2026/12/26/le-plaidoyer-de-dominique-sopo-pour-replacer-la-lutte-contre-le-racisme-au-c-ur-des-preoccupations-politiques_6825519_3232.html",
-      "title": "Le plaidoyer de Dominique Sopo pour replacer la lutte contre le racisme au cœur des préoccupations politiques",
-      "summary": "Dans « Le racisme tue toujours », le président de SOS Racisme insiste sur les ravages de la banalisation du racisme et met en garde contre l’« altérophobie » de l’extrême droite.",
-      "url": "https://www.lemonde.fr/idees/article/2026/12/26/le-plaidoyer-de-dominique-sopo-pour-replacer-la-lutte-contre-le-racisme-au-c-ur-des-preoccupations-politiques_6825519_3232.html",
-      "source": "Le Monde",
-      "category": "Politique",
-      "language": "fr",
-      "languageLabel": "Français",
-      "publishedAt": "2026-12-26T18:00:01.000Z"
-    },
-    {
-      "id": "https://www.dw.com/es/corea-del-norte-inaugura-una-estaci%C3%B3n-tur%C3%ADstica-de-esqu%C3%AD/a-80298835?maca=spa-rss-sp-all-1122-rdf",
-      "title": "Corea del Norte inaugura una estación turística de esquí",
-      "summary": "La estación, situada cerca de la frontera con China, forma parte de los esfuerzos de Pyongyang por generar ingresos turísticos en una economía golpeada por las sanciones y el aislamiento internacional.",
-      "url": "https://www.dw.com/es/corea-del-norte-inaugura-una-estaci%C3%B3n-tur%C3%ADstica-de-esqu%C3%AD/a-80298835?maca=spa-rss-sp-all-1122-rdf",
+      "id": "https://www.dw.com/es/afd-no-est%C3%A1-solo-%C2%BFcu%C3%A1les-son-los-partidos-de-ultraderecha-en-europa/a-80300891?maca=spa-rss-sp-all-1122-rdf",
+      "title": "AfD no está solo: ¿cuáles son los partidos de ultraderecha en Europa?",
+      "summary": "Los partidos situados más a la derecha en el espectro político están en auge en el Viejo Continente, y algunos incluso ya son gobierno. ¿A qué se debe su éxito y en qué se diferencian entre ellos?",
+      "url": "https://www.dw.com/es/afd-no-est%C3%A1-solo-%C2%BFcu%C3%A1les-son-los-partidos-de-ultraderecha-en-europa/a-80300891?maca=spa-rss-sp-all-1122-rdf",
       "source": "Deutsche Welle",
       "category": "Política y economía",
       "language": "es",
       "languageLabel": "Español",
-      "publishedAt": "2026-12-26T17:16:00.000Z"
+      "publishedAt": "2026-12-27T16:32:00.000Z"
     },
     {
-      "id": "https://www.nachrichtenleicht.de/ukraine-waffenruhe-104.html",
-      "title": "Ukraine-Krieg - Die Waffen-Ruhe über Weihnachten im Ukraine-Krieg ist vorbei",
-      "summary": "Im Ukraine-Krieg hat es über Weihnachten eine Waffen-Ruhe gegeben. Diese Waffen-Ruhe ist jetzt vorbei. Seit der Nacht greift Russland wieder die Ukraine an.",
-      "url": "https://www.nachrichtenleicht.de/ukraine-waffenruhe-104.html",
+      "id": "https://www.nachrichtenleicht.de/sorge-vor-us-angriff-auf-kuba-100.html",
+      "title": "Sorge vor möglichem Angriff der USA auf Kuba",
+      "summary": "Kuba ist ein Land in der Karibik. Das Land ist etwa 150 Kilometer von dem Land USA entfernt. Die Beziehungen zwischen den USA und Kuba sind schlecht. Jetzt gibt es die Sorge: Die USA könnten Kuba angreifen.",
+      "url": "https://www.nachrichtenleicht.de/sorge-vor-us-angriff-auf-kuba-100.html",
       "source": "Nachrichtenleicht",
       "category": "Politique et économie",
       "language": "de",
       "languageLabel": "Deutsch – einfache Sprache",
-      "publishedAt": "2026-12-26T12:39:00.000Z"
+      "publishedAt": "2026-12-27T11:02:00.000Z"
+    },
+    {
+      "id": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/27/presidentielle-2027-teddy-riner-en-guadeloupe-pour-relancer-sa-campagne_6825757_6205049.html",
+      "title": "Présidentielle 2027 : Teddy Riner en Guadeloupe pour relancer sa campagne",
+      "summary": "Le candidat à l’Elysée a tenu son premier meeting de campagne dans son archipel natal, samedi soir, où il espère récolter de nombreux parrainages.",
+      "url": "https://www.lemonde.fr/election-presidentielle-2027/article/2026/12/27/presidentielle-2027-teddy-riner-en-guadeloupe-pour-relancer-sa-campagne_6825757_6205049.html",
+      "source": "Le Monde",
+      "category": "Politique",
+      "language": "fr",
+      "languageLabel": "Français",
+      "publishedAt": "2026-12-27T05:55:29.000Z"
+    },
+    {
+      "id": "https://www.lemonde.fr/economie/article/2026/12/27/la-rapide-montee-en-puissance-de-l-industrie-du-ski-chinoise-inquiete-les-acteurs-europeens-du-secteur_6825691_3234.html",
+      "title": "La rapide montée en puissance de l’industrie du ski chinoise inquiète les acteurs européens du secteur",
+      "summary": "Canons à neige, télésièges et skis… En dix ans, la Chine est devenue une industrie exportatrice capable de fournir des équipements à des prix défiant toute concurrence.",
+      "url": "https://www.lemonde.fr/economie/article/2026/12/27/la-rapide-montee-en-puissance-de-l-industrie-du-ski-chinoise-inquiete-les-acteurs-europeens-du-secteur_6825691_3234.html",
+      "source": "Le Monde",
+      "category": "Économie",
+      "language": "fr",
+      "languageLabel": "Français",
+      "publishedAt": "2026-12-27T05:27:48.000Z"
     },
     {
       "id": "https://www.bbc.com/zhongwen/articles/cmdxxzr6z56yo/trad?at_medium=RSS&at_campaign=rss",
@@ -89,22 +100,11 @@
       "language": "zh",
       "languageLabel": "中文",
       "publishedAt": "2026-12-26T05:51:10.000Z"
-    },
-    {
-      "id": "https://www.lemonde.fr/economie/article/2026/12/26/quand-le-cout-de-l-essence-impose-de-changer-de-travail-ou-d-en-refuser-on-ne-peut-pas-faire-des-kilometres-et-des-kilometres-pour-ne-rien-gagner_6825466_3234.html",
-      "title": "Quand le coût de l’essence impose de changer de travail ou d’en refuser : « On ne peut pas faire des kilomètres et des kilomètres pour ne rien gagner »",
-      "summary": "Avec des tarifs à la pompe qui se sont envolés depuis la guerre en Iran, la distance pour se rendre au travail vient rogner les fiches de paie et freine l’accès à l’emploi.",
-      "url": "https://www.lemonde.fr/economie/article/2026/12/26/quand-le-cout-de-l-essence-impose-de-changer-de-travail-ou-d-en-refuser-on-ne-peut-pas-faire-des-kilometres-et-des-kilometres-pour-ne-rien-gagner_6825466_3234.html",
-      "source": "Le Monde",
-      "category": "Économie",
-      "language": "fr",
-      "languageLabel": "Français",
-      "publishedAt": "2026-12-26T05:00:22.000Z"
     }
   ],
   "sources": [
-    "BBC News",
     "RaiNews",
+    "BBC News",
     "Le Monde",
     "الجزيرة نت",
     "Deutsche Welle",
