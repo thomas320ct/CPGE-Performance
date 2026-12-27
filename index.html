@@ -1210,7 +1210,8 @@ nav button.active, body .btn.primary, body button.primary, body a.btn.primary {
 :root[data-theme] #errors .card button:not(.password-toggle),
 :root[data-theme] #work .card button:not(.password-toggle),
 :root[data-theme] #review .card button:not(.password-toggle),
-:root[data-theme] #settings .settings-panel>.card button:not(.password-toggle){
+:root[data-theme] #settings .settings-panel>.card button:not(.password-toggle),
+:root[data-theme] #home #editDailyObjectives{
  background:linear-gradient(135deg,var(--theme-mid),var(--theme-dark))!important;
  border-color:var(--theme-mid)!important;
  color:#fff!important;
@@ -1832,7 +1833,7 @@ button#editDailyObjectives{
 </div>
 </div>
 <div class="settings-panel hidden" id="settingsPanel-updates">
-<div class="card" id="appUpdateSettings"><h2>↻ Mise à jour de l’application</h2><p class="muted tiny">Recherche et installe les dernières améliorations sans supprimer tes données.</p><div class="update-actions"><button class="btn primary" id="checkUpdate" type="button">Vérifier les mises à jour</button><button class="btn" id="applyLatestUpdate" type="button">Mettre à jour</button></div><p id="updateStatus" class="muted tiny" role="status" aria-live="polite">Prêt à rechercher les dernières améliorations.</p><div class="app-version"><span>CPGE PERFORMANCE</span><strong>Version 1.04.03.01</strong><small>Ton espace de travail évolue avec tes besoins.</small></div></div>
+<div class="card" id="appUpdateSettings"><h2>↻ Mise à jour de l’application</h2><p class="muted tiny">Recherche et installe les dernières améliorations sans supprimer tes données.</p><div class="update-actions"><button class="btn primary" id="checkUpdate" type="button">Vérifier les mises à jour</button><button class="btn" id="applyLatestUpdate" type="button">Mettre à jour</button></div><p id="updateStatus" class="muted tiny" role="status" aria-live="polite">Prêt à rechercher les dernières améliorations.</p><div class="app-version"><span>CPGE PERFORMANCE</span><strong>Version 1.04.03.02</strong><small>Ton espace de travail évolue avec tes besoins.</small></div></div>
 </div>
 </section>
 <div class="footer"><span class="footer-disclaimer">CPGE Performance est un outil personnel d'organisation et d'entraînement. Il ne remplace pas tes cours, tes enseignants ni les sujets officiels des concours.</span></div>
@@ -2871,7 +2872,7 @@ ECT2:{"Management":[{q:"Un avantage concurrentiel durable repose notamment sur :
 ECG1:{"ESH / HGG":[{q:"En économie, le coût d’opportunité désigne :",o:["La valeur de la meilleure option à laquelle on renonce","Le coût comptable total","Le prix affiché d’un produit"],a:0,e:"Le coût d’opportunité mesure la valeur de la meilleure alternative abandonnée."}],"Mathématiques":[{q:"La dérivée de f(x)=x³ est :",o:["x²","3x²","3x"],a:1,e:"La règle de dérivation donne (xⁿ)'=n xⁿ⁻¹, donc 3x²."}]},
 ECG2:{"ESH / HGG":[{q:"La mondialisation contemporaine se caractérise notamment par :",o:["L’intensification des interdépendances","La disparition des échanges","La fin des flux de capitaux"],a:0,e:"La mondialisation intensifie les flux et les interdépendances économiques, politiques et culturelles."}],"Mathématiques":[{q:"Si X suit une loi binomiale B(n,p), son espérance vaut :",o:["np","n/p","pⁿ"],a:0,e:"L’espérance d’une loi binomiale B(n,p) est np."}]}
 };
-const APP_VERSION="1.04.03.01";
+const APP_VERSION="1.04.03.02";
 const APP_BUILD_ID="stable-2026-12-26-04";
 let appRegistration=null;
 let updateReloading=false;
