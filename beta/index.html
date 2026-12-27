@@ -1213,7 +1213,8 @@ nav button.active, body .btn.primary, body button.primary, body a.btn.primary {
 :root[data-theme] #errors .card button:not(.password-toggle),
 :root[data-theme] #work .card button:not(.password-toggle),
 :root[data-theme] #review .card button:not(.password-toggle),
-:root[data-theme] #settings .settings-panel>.card button:not(.password-toggle){
+:root[data-theme] #settings .settings-panel>.card button:not(.password-toggle),
+:root[data-theme] #home #editDailyObjectives{
  background:linear-gradient(135deg,var(--theme-mid),var(--theme-dark))!important;
  border-color:var(--theme-mid)!important;
  color:#fff!important;
@@ -1846,7 +1847,7 @@ button#editDailyObjectives{
 </div>
 </div>
 <div class="settings-panel hidden" id="settingsPanel-updates">
-<div class="card" id="appUpdateSettings"><h2>↻ Mise à jour de l’application</h2><p class="muted tiny">Recherche et installe les dernières améliorations sans supprimer tes données.</p><div class="update-actions"><button class="btn primary" id="checkUpdate" type="button">Vérifier les mises à jour</button><button class="btn" id="applyLatestUpdate" type="button">Mettre à jour</button></div><p id="updateStatus" class="muted tiny" role="status" aria-live="polite">Prêt à rechercher les dernières améliorations.</p><div class="app-version"><span>CPGE PERFORMANCE</span><strong>Version bêta · basée sur 1.04.03.01</strong><small class="app-build" id="appBuildLabel">Build bêta : chargement…</small><small>Ton espace de travail évolue avec tes besoins.</small></div></div>
+<div class="card" id="appUpdateSettings"><h2>↻ Mise à jour de l’application</h2><p class="muted tiny">Recherche et installe les dernières améliorations sans supprimer tes données.</p><div class="update-actions"><button class="btn primary" id="checkUpdate" type="button">Vérifier les mises à jour</button><button class="btn" id="applyLatestUpdate" type="button">Mettre à jour</button></div><p id="updateStatus" class="muted tiny" role="status" aria-live="polite">Prêt à rechercher les dernières améliorations.</p><div class="app-version"><span>CPGE PERFORMANCE</span><strong>Version bêta · basée sur 1.04.03.02</strong><small class="app-build" id="appBuildLabel">Build bêta : chargement…</small><small>Ton espace de travail évolue avec tes besoins.</small></div></div>
 </div>
 </section>
 <div class="footer"><span class="footer-disclaimer">CPGE Performance est un outil personnel d'organisation et d'entraînement. Il ne remplace pas tes cours, tes enseignants ni les sujets officiels des concours.</span></div>
@@ -1855,7 +1856,7 @@ button#editDailyObjectives{
 /* Démarrage indépendant : build visible même si le script principal rencontre une erreur. */
 (()=>{
   const label=document.getElementById("appBuildLabel");
-  if(label)label.textContent="Version bêta : 1.04.03.01";
+  if(label)label.textContent="Version bêta : 1.04.03.02";
   window.betaShowStartupDiagnostic=(message)=>{
     const portal=document.getElementById("authPortal");
     if(!portal)return;
@@ -3219,7 +3220,7 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.04.03.01";
+const BETA_VERSION="1.04.03.02";
 const BETA_BUILD_ID="beta-2026-12-26-25";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
