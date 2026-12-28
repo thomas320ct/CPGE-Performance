@@ -2717,21 +2717,39 @@ function scienceConcoursConfig(track){
  const tb=["SVT","Biotechnologies","Méthodes de calcul et raisonnement","Algorithmique et informatique","Physique-Chimie","Composition de français","Anglais"];
  const pt=["Mathématiques A","Mathématiques B","Mathématiques C","Physique A","Physique B","Informatique","Modélisation","Français A","Français B","LVA","LVB","Sciences industrielles A","Sciences industrielles B","Sciences industrielles C"];
  const common="Session 2027 — coefficients écrits officiels. Les moyennes simulées n’incluent pas les oraux, le TIPE ni les éventuels dossiers. La LVB facultative est traitée comme un bonus au-dessus de 10/20, sauf lorsqu’elle est obligatoire.";
+ const e3aMPKeys=["Français-Philosophie","LVA","LVB","Sciences industrielles ou informatique e3a","Mathématiques e3a","Physique-Chimie e3a"];
+ const e3aMPIKeys=["Français-Philosophie","Informatique e3a","LVA","LVB","Mathématiques e3a","Physique-Chimie e3a"];
+ const e3aPCKeys=["Français-Philosophie","Informatique e3a","LVA","LVB","Modélisation e3a","Mathématiques e3a","Physique-Chimie e3a"];
+ const e3aPSIKeys=["Français-Philosophie","Informatique e3a","LVA","LVB","Sciences industrielles e3a","Mathématiques e3a","Physique-Chimie e3a"];
+ const e3aMPNames=["Concours Polytech","Concours Avenir Prépas","3iL Ingénieurs","CESI École d’ingénieurs","EFREI","EIL Côte d’Opale","ESEO","ESIEA","ESTIA","IMT Nord Europe"];
+ const e3aMPW=[[5,5,2,4,9,9],[3,3,1,4,6,4],[3,3,1,7,9,5],[3,4,0,4,5,5],[3,3,1,7,9,5],[4,4,4,5,5,5],[3,3,1,7,8,6],[2,2,1,6,7,6],[4,4,2,4,4,4],[5,5,2,4,9,9]];
+ const e3aMPINames=["Concours Polytech","Concours Avenir Prépas","3iL Ingénieurs","CESI École d’ingénieurs","EFREI","EIL Côte d’Opale","ESEO","ESIEA","ESTIA","IMT Nord Europe"];
+ const e3aMPIW=[[5,8,5,2,8,6],[3,4,3,1,6,4],[3,8,3,1,8,5],[3,4,4,0,5,5],[3,8,3,1,8,5],[4,5,4,4,5,5],[3,8,3,1,8,5],[2,6,1,1,7,5],[4,4,4,2,4,4],[5,4,5,2,9,9]];
+ const e3aPCNames=["Concours Polytech","Concours Avenir Prépas","3iL Ingénieurs","CESI École d’ingénieurs","EFREI","EIL Côte d’Opale","ESEO","ESIEA","ESTIA","IMT Nord Europe"];
+ const e3aPCW=[[5,3,5,2,3,7,9],[3,2,3,1,4,5,5],[3,6,3,1,3,8,5],[3,3,4,0,3,5,5],[3,6,3,1,3,8,4],[4,5,4,4,5,5,5],[3,3,3,1,5,8,5],[2,5,1,1,6,7,6],[4,2,4,2,4,4,4],[5,4,5,2,4,8,10]];
+ const e3aPSINames=["Concours Polytech","Concours Avenir Prépas","3iL Ingénieurs","CESI École d’ingénieurs","EFREI","EIL Côte d’Opale","ESEO","ESIEA","ESTIA","IMT Nord Europe"];
+ const e3aPSIW=[[5,4,5,2,6,6,6],[3,2,3,1,6,4,4],[3,6,3,1,5,8,5],[3,3,4,0,3,5,5],[3,6,3,1,4,7,4],[4,5,4,4,5,5,5],[3,3,3,1,5,8,5],[2,5,2,1,1,6,5],[4,2,4,2,4,4,4],[5,4,5,2,6,6,6]];
+ const e3aSchools=(names,keys,weights)=>names.map((n,i)=>make(n,"Banque e3a-Polytech — écrits 2027",keys,weights[i]));
+
  const schools=(names,weights,keys,route,bonus=["LVB"])=>names.map((n,i)=>make(n,route,keys,weights[i],bonus));
- if(t==="MP")return config("MP",[...new Set([...mp,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts"])],[
+ if(t==="MP")return config("MP",[...new Set([...mp,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts",...e3aMPKeys])],[
  ...schools(mpNames,mpW,mp,"Banque CCINP 2027",["LVB"]),
+  ...e3aSchools(e3aMPNames,e3aMPKeys,e3aMPW),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,4,2,2,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
- if(t==="MPI")return config("MPI",[...new Set([...mpi,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts"])],[
+ if(t==="MPI")return config("MPI",[...new Set([...mpi,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts",...e3aMPIKeys])],[
  ...schools(mpiNames,mpiW,mpi,"Banque CCINP 2027"),
+  ...e3aSchools(e3aMPINames,e3aMPIKeys,e3aMPIW),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,3,3,4,5,3],[])
  ],common);
- if(t==="PC")return config("PC",[...new Set([...pc,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts"])],[
+ if(t==="PC")return config("PC",[...new Set([...pc,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts",...e3aPCKeys])],[
  ...schools(pcNames,pcW,pc,"Banque CCINP 2027"),
+  ...e3aSchools(e3aPCNames,e3aPCKeys,e3aPCW),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,4,5,4,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
- if(t==="PSI")return config("PSI",[...new Set([...psi,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts"])],[
+ if(t==="PSI")return config("PSI",[...new Set([...psi,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts",...e3aPSIKeys])],[
  ...schools(psiNames,psiW,psi,"Banque CCINP 2027"),
+  ...e3aSchools(e3aPSINames,e3aPSIKeys,e3aPSIW),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,3,4,2,4,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
  if(t==="TSI")return config("TSI",tsi,schools(tsiNames,tsiW,tsi,"Banque CCINP 2027"),common+" Les coefficients sont individualisés par établissement dans le règlement TSI 2027.");
