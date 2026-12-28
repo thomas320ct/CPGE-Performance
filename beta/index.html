@@ -2109,7 +2109,8 @@ function tasksForTrack(){
  return cfg.subjects.map(subject=>{
   const name=(subject==="LVB"||subject==="Espagnol")?lvbSubjectName(data.lvb):subject==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):subject;
   const minutes=/Mathématiques|Physique|Chimie|Biologie|Géologie|Comptabilité|Programmation|Développement|Droit|Finance/.test(name)?40:30;
-  return [name,minutes+" min : "+(cfg.modules?.[name]?.[0]||"notions, méthodes et exercices")];
+  const moduleKey=(subject==="LVB"||subject==="Espagnol")?"LVB":name;
+  return [name,minutes+" min : "+(cfg.modules?.[moduleKey]?.[0]||cfg.modules?.[name]?.[0]||"notions, méthodes et exercices")];
  });
 }
 function orderedTasksForToday(){let tasks=(data.dailyObjectives||[]).map(o=>[o.subject,o.minutes+" min de révision",o.id]),prefs=data.goalQuiz||{},order=[prefs.first,prefs.second].filter(Boolean);return tasks.sort((a,b)=>{let ai=order.indexOf(a[0]),bi=order.indexOf(b[0]);return (ai<0?99:ai)-(bi<0?99:bi)})}
@@ -3309,7 +3310,7 @@ async function applyPendingBetaUpdate(){
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
 const BETA_VERSION="1.05.00.00";
-const BETA_BUILD_ID="beta-2026-12-28-27";
+const BETA_BUILD_ID="beta-2026-12-28-28";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
