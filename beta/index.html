@@ -2079,7 +2079,7 @@ function save(){const snapshot=JSON.stringify(data);localStorage.setItem("ectPer
 
 
 const academicClassOptions={
- CPGE:[["ECT1","ECT1"],["ECT2","ECT2"],["ECG1","ECG1"],["ECG2","ECG2"],["A-L1","Lettres première année (A/L)"],["A-L2","Lettres deuxième année (A/L)"],["BL1","B/L première année"],["BL2","B/L deuxième année"],["D1-1","D1 première année"],["D1-2","D1 deuxième année"],["D2-1","D2 première année"],["D2-2","D2 deuxième année"],["MPSI","MPSI"],["MP2I","MP2I"],["PCSI","PCSI"],["PTSI","PTSI"],["MP","MP"],["MPI","MPI"],["PC","PC"],["PSI","PSI"],["PT","PT"],["TSI1","TSI première année"],["TSI2","TSI deuxième année"],["TB1","TB première année"],["TB2","TB deuxième année"],["TPC1","TPC première année"],["TPC2","TPC deuxième année"],["BCPST1","BCPST première année"],["BCPST2","BCPST deuxième année"],["ATS-SCI","ATS scientifique"]],
+ CPGE:[["ECT1","ECT1"],["ECT2","ECT2"],["ECG1","ECG1"],["ECG2","ECG2"],["A-L1","Lettres première année (A/L)"],["A-L2","Lettres deuxième année (A/L)"],["BL1","B/L première année"],["BL2","B/L deuxième année"],["D1-1","D1 première année"],["D1-2","D1 deuxième année"],["D2-1","D2 première année"],["D2-2","D2 deuxième année"],["MPSI","MPSI"],["MP2I","MP2I"],["PCSI","PCSI"],["PTSI","PTSI"],["MP","MP"],["MPI","MPI"],["PC","PC"],["PSI","PSI"],["PT","PT"],["TSI1","TSI première année"],["TSI2","TSI deuxième année"],["TB1","TB première année"],["TB2","TB deuxième année"],["TPC1","TPC première année"],["TPC2","TPC deuxième année"],["BCPST1","BCPST première année"],["BCPST2","BCPST deuxième année"],["ATS-SCI","ATS Ingénierie industrielle"],["ATS-GC","ATS Génie civil"]],
  BUT:[["BUT1-GEA","BUT 1 GEA"],["BUT2-GEA","BUT 2 GEA"],["BUT3-GEA","BUT 3 GEA"],["BUT1-TC","BUT 1 Techniques de commercialisation"],["BUT2-TC","BUT 2 Techniques de commercialisation"],["BUT3-TC","BUT 3 Techniques de commercialisation"],["BUT1-INFO","BUT 1 Informatique"],["BUT2-INFO","BUT 2 Informatique"],["BUT3-INFO","BUT 3 Informatique"],["BUT1-GMP","BUT 1 Génie mécanique et productique"],["BUT2-GMP","BUT 2 Génie mécanique et productique"],["BUT3-GMP","BUT 3 Génie mécanique et productique"],["BUT1-GACO","BUT 1 GACO"],["BUT2-GACO","BUT 2 GACO"],["BUT3-GACO","BUT 3 GACO"]],
  BTS:[["BTS-CG1","BTS Comptabilité et gestion – 1re année"],["BTS-CG2","BTS Comptabilité et gestion – 2e année"],["BTS-MCO1","BTS MCO – 1re année"],["BTS-MCO2","BTS MCO – 2e année"],["BTS-NDRC1","BTS NDRC – 1re année"],["BTS-NDRC2","BTS NDRC – 2e année"],["BTS-SIO1","BTS SIO – 1re année"],["BTS-SIO2","BTS SIO – 2e année"],["BTS-GPME1","BTS GPME – 1re année"],["BTS-GPME2","BTS GPME – 2e année"],["BTS-SAM1","BTS SAM – 1re année"],["BTS-SAM2","BTS SAM – 2e année"]],
  DCG:[["DCG1","DCG 1"],["DCG2","DCG 2"],["DCG3","DCG 3"],["DSCG1","DSCG 1"],["DSCG2","DSCG 2"]],
@@ -2610,7 +2610,7 @@ let schoolCriteriaDraft=null;
 
 function isCommerceSchoolTrack(category=data.academicCategory,track=currentAcademicClass()){
  const t=String(track||""),c=String(category||"");
- if(c==="CPGE")return /^(ECT|ECG)[12]$/.test(t)||/^(A-L|BL)[12]$/.test(t)||/^D[12]-[12]$/.test(t)||/^(MP|MPI|PC|PSI|PT|TSI|BCPST|TB|TPC)[12]?$|^ATS-SCI$/.test(t);
+ if(c==="CPGE")return /^(ECT|ECG)[12]$/.test(t)||/^(A-L|BL)[12]$/.test(t)||/^D[12]-[12]$/.test(t)||/^(MP|MPI|PC|PSI|PT|TSI|BCPST|TB|TPC)[12]?$|^ATS-(SCI|GC)$/.test(t);
  if(c==="BUT")return /^BUT[123]-(GEA|GACO|TC|GEMA)$/.test(t);
  if(c==="BTS")return /^BTS-(CG|MCO|NDRC|GPME|SAM)[12]$/.test(t);
  if(c==="LICENCE")return /^LIC-(EG|AES)[123]$/.test(t);
@@ -2711,8 +2711,8 @@ function scienceConcoursConfig(track){
  const psiNames=["CCINP — écoles du concours commun","Centrale Lyon ENISE","ENSAR Poitiers","ENSISA Mulhouse","EOST Strasbourg","ESIEE Paris","Grenoble INP — Génie industriel","Lorraine INP — EEIGM","Lorraine INP — ENSGSI","Lorraine INP — ENSTIB"];
  const psiW=[[9,9,9,9,6,4,2,12],[6,6,6,6,8,4,0,4],[8,8,14,7,6,7,0,10],[9,9,9,9,6,4,2,12],[14,14,7,9,4,4,0,6],[4,3,2,3,1,2,1,5],[9,9,9,9,6,4,2,12],[10,10,8,6,4,6,6,8],[9,9,8,9,6,4,2,12],[2,2,2,2,2,2,0,2]];
  const tsi=["Mathématiques","Physique-Chimie","Modélisation","Français-Philosophie","Informatique","LVA","LVB","Sciences industrielles de l’ingénieur"];
- const tsiNames=["CCINP","3iL Ingénieurs","Centrale Lyon ENISE","ECAM Louis de Broglie","EIL Côte d’Opale","ENSAIT Roubaix","ENSAR Poitiers","ENSIBS","ENSISA Mulhouse","École supérieure du bois","ESIGELEC","ESEO","EPISEN","ESIEE Paris","ESTIA","Grenoble INP — Génie industriel","ISAT Nevers","Isep Paris","Lorraine INP — ENSGSI","Lorraine INP — ENSTIB","Réseau Polytech","ENIT Tarbes — UTTOP"];
- const tsiW=[[8,10,8,9,4,4,2,4],[5,5,3,4,5,3,0,5],[6,6,6,6,6,4,0,6],[10,12,8,9,3,4,0,3],[10,10,6,9,5,6,2,5],[7,7,6,6,4,3,2,4],[8,10,12,7,8,7,0,8],[3,3,0,2,2,2,0,2],[8,10,8,9,4,4,2,4],[5,5,2,4,2,3,0,2],[4,4,3,4,2,3,0,2],[8,4,6,4,6,4,0,6],[2,2,1,2,3,2,0,3],[4,2,3,2,3,2,1,3],[4,4,4,4,2,4,4,2],[8,10,8,9,4,4,2,4],[8,6,6,6,4,4,1,4],[4,2,3,2,3,2,0,3],[8,10,8,9,4,4,2,4],[2,2,2,2,2,2,0,2],[3,3,0,2,2,2,0,2],[6,6,4,7,2,4,0,2]];
+ const tsiNames=["CCINP","3iL Ingénieurs","Centrale Lyon ENISE","ECAM Louis de Broglie","EIL Côte d’Opale","ENS Paris-Saclay","ENS Rennes","ENSAIT Roubaix","ENSAR Poitiers","ENSIBS","ENSISA Mulhouse","École supérieure du bois — ESB Nantes","ESIGELEC Rouen — Poitiers","ESEO","EPISEN","ESIEE Paris","ESTIA","Grenoble INP — Génie industriel","ISAT Nevers","Isep Paris","Lorraine INP — ENSGSI","Lorraine INP — ENSTIB","Réseau Polytech","ENIT Tarbes — UTTOP"];
+ const tsiW=[[8,10,8,9,4,4,2,15],[5,5,3,4,5,3,0,5],[6,6,6,6,6,4,0,6],[10,12,8,9,3,4,0,12],[10,10,6,9,5,6,2,12],[6,4,4,0,2,2,0,8],[6,4,4,0,2,2,0,8],[7,7,6,6,4,3,2,7],[8,10,12,7,8,7,0,8],[3,3,0,2,2,2,0,4],[8,10,8,9,4,4,2,15],[5,5,2,4,2,3,0,3],[4,4,3,4,6,3,0,5],[8,4,6,4,3,4,0,8],[2,2,1,2,2,2,0,4],[4,2,3,2,3,2,1,4],[4,4,4,4,4,4,4,4],[8,10,8,9,4,4,2,15],[8,6,6,6,4,4,1,12],[4,2,3,2,3,2,0,4],[8,10,8,9,4,4,2,15],[2,2,2,2,2,2,0,2],[3,3,0,2,2,2,0,4],[6,6,4,7,2,4,0,16]];
  const bcp=["Biologie — synthèse","SVT — documents","Méthodes de calcul et raisonnement","Modélisation mathématique et informatique","Chimie","Physique","Humanités","Anglais"];
  const tb=["SVT","Biotechnologies","Méthodes de calcul et raisonnement","Algorithmique et informatique","Physique-Chimie","Composition de français","Anglais"];
  const pt=["Mathématiques A","Mathématiques B","Mathématiques C","Physique A","Physique B","Informatique","Modélisation","Français A","Français B","LVA","LVB","Sciences industrielles A","Sciences industrielles B","Sciences industrielles C"];
@@ -2828,11 +2828,11 @@ function scienceConcoursConfig(track){
  make("Concours Mines-Télécom — 21 écoles","Écrits Banque Mines-Ponts 2027 — mêmes coefficients",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,3,4,2,4,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet. Les 21 écoles Mines-Télécom utilisent les mêmes écrits et coefficients que Mines-Ponts ; leurs oraux propres ne sont pas inclus.");
  if(t==="TSI")return config("TSI",[...new Set([...tsi,...tsiCSKeys,...insaTSIKeys])],[...schools(tsiNames,tsiW,tsi,"Banque CCINP 2027"),
-  ...insaEntries(insaTSINames,insaTSIKeys,insaTSIW,"TSI"),...schools(tsiCSNames,tsiCSW,tsiCSKeys,"Concours Centrale-Supélec TSI 2027",[])],common+" Les coefficients CCINP sont individualisés par établissement ; les concours Centrale-Supélec TSI sont calculés selon leur tableau officiel. La note de rédaction correspond à la dissertation pour les concours où le règlement le précise. Pour Mines-Ponts TSI, les coefficients complémentaires de rédaction (+3) et de S2I (+2) sont intégrés.");
+  ...insaEntries(insaTSINames,insaTSIKeys,insaTSIW,"TSI"),...schools(tsiCSNames,tsiCSW,tsiCSKeys,"Concours Centrale-Supélec TSI 2027",[])],common+" Coefficients CCINP TSI repris de la notice officielle 2027, établissement par établissement. ENS Paris-Saclay et ENS Rennes : le français (coef. 4) compte uniquement pour l’admission et n’est donc pas intégré à la moyenne écrite d’admissibilité affichée. La LVB est facultative lorsque son coefficient est indiqué : seuls les points au-dessus de 10 sont retenus. Les concours Centrale-Supélec TSI et Groupe INSA sont présentés séparément avec leurs grilles propres.");
  if(t==="TPC")return config("TPC",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[
- make("Écoles du concours CCINP","CCINP TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[10,12,12,9,4,4,2,7]),
- make("Groupe INSA","Groupe INSA TPC 2027 — écrit seul, dossier et entretien exclus",["Mathématiques","Physique","Chimie","Français-Philosophie","LVA"],[6,4,5,2.5,2.5],[])
- ],common+" En TPC, les destinations documentées ici sont CCINP et Groupe INSA. Pour le Groupe INSA, les coefficients écrits par domaine sont appliqués ; le dossier et l’entretien ne sont pas simulés.");
+ ...["ENSICAEN","Clermont Auvergne INP — SIGMA","Grenoble INP — Pagora","ENSCL Lille","CPE Lyon","ENSCM Montpellier","ENSCMu Mulhouse","Lorraine INP — ENSEM","Lorraine INP — ENSIC","Chimie ParisTech","ENSGTI Pau","ECPM Strasbourg","SeaTech Toulon","Toulouse INP — ENSIACET"].map(name=>make(name,"Concours commun CCINP TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[10,12,12,9,4,4,2,7])),
+ make("Groupe INSA — Biotechnologies-santé (INSA Toulouse)","Groupe INSA TPC 2027 — domaine Biotechnologies-santé ; écrit seul, dossier et entretien exclus",["Mathématiques","Physique","Chimie","Français-Philosophie","LVA"],[6,4,5,2.5,2.5],[])
+ ],common+" TPC 2027 : 14 écoles du concours commun CCINP partagent la grille écrite indiquée. Le Groupe INSA n’ouvre ici que le domaine Biotechnologies-santé (INSA Toulouse), avec sa grille spécifique. Les écoles en banque d’épreuves sont EIL Côte d’Opale, ESCOM Chimie, ITECH Lyon et Lorraine INP — ENSTIB ; elles ne sont pas classées par moyenne ici car leurs coefficients propres ne figurent pas dans la grille commune. LVB facultative : seuls les points au-dessus de 10 comptent. Sources : règlement CCINP 2027 et liste officielle des places TPC.");
  if(t==="BCPST")return config("BCPST",[...new Set([...bcp,...bcpG2EKeys,...bcpXKeys])],[
  make("Écoles d’ingénieurs agronomes (AGRO)","Concours commun BCPST AGRO",bcp,[4,4,4,4,4,4,4,3],["Anglais"]),
  make("Écoles nationales vétérinaires (VÉTO)","Concours commun BCPST VÉTO",bcp,[5,5,2,2,4,4,4,2],["Anglais"]),
@@ -2851,7 +2851,8 @@ function scienceConcoursConfig(track){
  make("Écoles nationales vétérinaires (VÉTO)","Concours commun TB VÉTO",tb,[3,3,2,1,3,2,2],["Anglais"]),
  make("Lorraine INP — ENSTIB","Concours ENSTIB TB",tb,[3,1,2,1,3,2,2],[])
  ],"Coefficients écrits 2027 du règlement TB. AGRO et VÉTO : l’anglais apporte uniquement des points au-dessus de 10 à l’admission. ENSTIB compte l’anglais à l’admissibilité. Les oraux, l’épreuve pratique et le TIPE ne sont pas inclus.");
- if(t==="ATS-SCI")return config("ATS-SCI",atsKeys,[make("Concours ATS — Ingénierie industrielle","Banque ATS 2027",atsKeys,[2,2,3,4,3],[])],"Banque ATS 2027, filière Ingénierie industrielle. Les écrits communs sont anglais (2), français (2), mathématiques (3), sciences industrielles (4) et sciences physiques (3). Les oraux et les sélections spécifiques par école ne sont pas inclus.");
+ if(t==="ATS-GC")return config("ATS Génie civil",["Anglais ATS","Français ATS","Mathématiques ATS","Génie civil ATS","Sciences physiques ATS"],[make("Concours ATS — Génie civil","Banque ATS 2027 — Génie civil",["Anglais ATS","Français ATS","Mathématiques ATS","Génie civil ATS","Sciences physiques ATS"],[2,2,3,4,3],[])],"Banque ATS 2027, filière Génie civil. Écrits : anglais (2), français (2), mathématiques (3), génie civil (4), sciences physiques (3). Les oraux et sélections spécifiques par école ne sont pas inclus.");
+ if(t==="ATS-SCI")return config("ATS Ingénierie industrielle",atsKeys,[make("Concours ATS — Ingénierie industrielle","Banque ATS 2027 — Ingénierie industrielle",atsKeys,[2,2,3,4,3],[])],"Banque ATS 2027, filière Ingénierie industrielle. Écrits : anglais (2), français (2), mathématiques (3), sciences industrielles (4), sciences physiques (3). Les oraux et sélections spécifiques par école ne sont pas inclus.");
  if(t==="PT")return config("PT",pt,[
  ptEntry("Concours Centrale-Supélec",[8,8,8,8,8,10,0,0,17,11,0,16,6,0]),
  ptEntry("Concours commun Mines-Ponts",[0,3,4,4,3,1,0,0,5,3,0,4,0,2]),
@@ -3000,7 +3001,7 @@ function renderSchoolTools(){
  }
  const schoolPlanner=$("#schoolPlannerCard");
  const isBceTrack=["ECT1","ECT2","ECG1","ECG2"].includes(track);
- const isSpecializedCpge=category==="CPGE"&&(/^(MP|MPI|PC|PSI|PT|TSI|BCPST|TB|TPC)[12]?$/.test(track)||track==="ATS-SCI");
+ const isSpecializedCpge=category==="CPGE"&&(/^(MP|MPI|PC|PSI|PT|TSI|BCPST|TB|TPC)[12]?$/.test(track)||track==="ATS-SCI"||track==="ATS-GC");
  if(schoolPlanner)schoolPlanner.classList.remove("hidden");
  schoolDataInit();
  const mockWrap=$("#schoolMock")?.parentElement;
@@ -3147,11 +3148,11 @@ function renderSchoolAdmissionEstimate(){
   }else if(category==="CPGE"&&/^TB/.test(track)){
    route="TB : concours AGRO-VÉTO et voie ingénieur ENSTIB. Le calcul distingue les coefficients écrits obligatoires et le bonus d’anglais à l’admission pour AGRO/VÉTO.";
   }else if(category==="CPGE"&&/^TPC/.test(track)){
-   route="TPC : concours CCINP et Groupe INSA ; le calcul Groupe INSA porte sur les écrits par domaine et ne comprend pas le dossier ni l’entretien.";
+   route="TPC : 14 écoles du concours commun CCINP, Groupe INSA (domaine Biotechnologies-santé à INSA Toulouse) et écoles en banque : EIL Côte d’Opale, ESCOM Chimie, ITECH Lyon et Lorraine INP — ENSTIB. Les coefficients propres des écoles en banque ne sont pas simulés faute de grille commune.";
   }else if(category==="CPGE"&&/^TSI/.test(track)){
    route="TSI : banques CCINP et Centrale-Supélec, avec les voies Mines-Télécom et Groupe INSA adaptées à cette filière.";
-  }else if(category==="CPGE"&&track==="ATS-SCI"){
-   route="ATS scientifique : concours ATS — ingénierie industrielle. La moyenne affichée porte sur les écrits communs ; les oraux et les critères propres à chaque école ne sont pas inclus.";
+  }else if(category==="CPGE"&&(track==="ATS-SCI"||track==="ATS-GC")){
+   route=track==="ATS-GC"?"ATS Génie civil : concours ATS Génie civil et admissions sur titre d’écoles d’ingénieurs, selon le diplôme initial et les conditions propres à chaque établissement.":"ATS Ingénierie industrielle : concours ATS Ingénierie industrielle et admissions sur titre d’écoles d’ingénieurs, selon le diplôme initial et les conditions propres à chaque établissement.";
   }else if(category==="CPGE"&&["MP","MPI","PC","PSI","MPSI","MP2I","PCSI"].includes(track)){
    route="MP, MPI, PC et PSI : banques Mines-Ponts, Mines-Télécom, Centrale-Supélec, CCINP, e3a-Polytech et X-ENS (Polytechnique), ainsi que les voies Groupe INSA par domaine. Les banques exactes varient selon la filière et l’option.";
   }else if(category==="CPGE"&&["PT","PTSI"].includes(track)){
@@ -4026,8 +4027,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.22.04.00";
-const BETA_BUILD_ID="beta-2026-12-28-62";
+const BETA_VERSION="1.23.00.00";
+const BETA_BUILD_ID="beta-2026-12-28-63";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
