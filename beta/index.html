@@ -2766,14 +2766,19 @@ function renderSchoolTools(){
    const key=subject==="LVB"?"LVB":subject;
    const val=p.grades[key]??"";
    const weight=Number(p.gradeWeights?.[key]??1);
-   return '<div style="padding:8px;border:1px solid var(--line);border-radius:10px"><label for="schoolGrade'+i+'">'+escapeHtml(subject)+' (/20)</label><input id="schoolGrade'+i+'" data-school-grade="'+escapeHtml(key)+'" data-weight-key="'+escapeHtml(key)+'" type="text" inputmode="decimal" autocomplete="off" placeholder="Note facultative" value="'+val+'">'+(!isBceTrack?'<label for="schoolWeight'+i+'" class="tiny muted">Coefficient personnel</label><input id="schoolWeight'+i+'" data-school-weight data-weight-key="'+escapeHtml(key)+'" type="number" min="0.1" max="20" step="0.1" value="'+(Number.isFinite(weight)&&weight>0?weight:1)+'">':'')+'</div>';
+   return '<div style="padding:8px;border:1px solid var(--line);border-radius:10px"><label for="schoolGrade'+i+'">'+escapeHtml(subject)+' (/20)</label><input id="schoolGrade'+i+'" data-school-grade="'+escapeHtml(key)+'" data-weight-key="'+escapeHtml(key)+'" type="text" inputmode="decimal" autocomplete="off" placeholder="Note facultative" value="'+val+'"></div>';
   }).join("");
   const weightedOutputId="schoolWeightedAverage";
   let weightedOutput=$("#"+weightedOutputId);
   if(!isBceTrack){
    if(!weightedOutput){weightedOutput=document.createElement("p");weightedOutput.id=weightedOutputId;weightedOutput.className="tiny muted";weightedOutput.style.gridColumn="1 / -1";subjectBox.appendChild(weightedOutput);}
-   subjectBox.querySelectorAll("[data-school-grade],[data-school-weight]").forEach(el=>el.addEventListener("input",()=>refreshWeightedAverage(subjectBox,"[data-school-grade]","[data-school-weight]","#"+weightedOutputId)));
-   refreshWeightedAverage(subjectBox,"[data-school-grade]","[data-school-weight]","#"+weightedOutputId);
+   const refreshSimpleAverage=()=>{
+    const values=[...subjectBox.querySelectorAll("[data-school-grade]")].map(el=>parseWeightedGrade(el.value)).filter(v=>v!==null);
+    const average=values.length?values.reduce((sum,v)=>sum+v,0)/values.length:null;
+    weightedOutput.textContent=average===null?"Renseigne au moins une note pour calculer la moyenne simple.":"Moyenne simple indicative : "+average.toFixed(2).replace(".",",")+"/20 · aucun coefficient personnel ni barème officiel commun aux admissions parallèles.";
+   };
+   subjectBox.querySelectorAll("[data-school-grade]").forEach(el=>el.addEventListener("input",refreshSimpleAverage));
+   refreshSimpleAverage();
   }else if(weightedOutput)weightedOutput.remove();
  }
  const specialtyBox=$("#schoolSpecialtyChoices");
@@ -2798,16 +2803,14 @@ $("#saveSchoolProfile").onclick=()=>{
  const rank=$("#schoolRank").value===""?null:Number($("#schoolRank").value);
  const classsize=$("#schoolClassSize").value===""?null:Number($("#schoolClassSize").value);
  const subjectGrades=[...document.querySelectorAll("[data-school-grade]")].map(el=>({key:el.dataset.schoolGrade,value:parseFrenchGrade(el.value)}));
- const subjectWeights=[...document.querySelectorAll("[data-school-weight]")].map(el=>({key:el.dataset.weightKey,value:Number(String(el.value).replace(",","."))}));
  const synthesis=parseFrenchGrade($("#schoolSynthesis")?.value);
  const summary=parseFrenchGrade($("#schoolSummary")?.value);
- if([avg,mock,synthesis,summary,...subjectGrades.map(x=>x.value)].some(v=>v!==null&&(!Number.isFinite(v)||v<0||v>20))||subjectWeights.some(x=>!Number.isFinite(x.value)||x.value<=0||x.value>20)||[rank,classsize].some(v=>v!==null&&(!Number.isInteger(v)||v<1))){$("#schoolProfileStatus").textContent="Vérifie les notes (de 0 à 20) et les rangs saisis. Les virgules sont acceptées.";return}
+ if([avg,mock,synthesis,summary,...subjectGrades.map(x=>x.value)].some(v=>v!==null&&(!Number.isFinite(v)||v<0||v>20))||[rank,classsize].some(v=>v!==null&&(!Number.isInteger(v)||v<1))){$("#schoolProfileStatus").textContent="Vérifie les notes (de 0 à 20) et les rangs saisis. Les virgules sont acceptées.";return}
  if(rank!==null&&classsize!==null&&rank>classsize){$("#schoolProfileStatus").textContent="Le rang ne peut pas dépasser l’effectif de la classe.";return}
  data.schoolProfile.avg=avg;data.schoolProfile.mock=mock;data.schoolProfile.rank=rank;data.schoolProfile.classsize=classsize;data.schoolProfile.trend=$("#schoolTrend").value;
  data.schoolProfile.grades={};
  subjectGrades.forEach(({key,value})=>{if(value!==null)data.schoolProfile.grades[key]=value});
- data.schoolProfile.gradeWeights={};
- subjectWeights.forEach(({key,value})=>{data.schoolProfile.gradeWeights[key]=value});
+ delete data.schoolProfile.gradeWeights;
  if(synthesis!==null)data.schoolProfile.grades["Synthèse BCE"]=synthesis;
  if(summary!==null)data.schoolProfile.grades["Résumé ECRICOME"]=summary;
  save();$("#schoolProfileStatus").textContent="Profil académique enregistré.";renderSchoolTools();
@@ -3696,8 +3699,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.12.00.02";
-const BETA_BUILD_ID="beta-2026-12-28-49";
+const BETA_VERSION="1.13.00.00";
+const BETA_BUILD_ID="beta-2026-12-28-50";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
