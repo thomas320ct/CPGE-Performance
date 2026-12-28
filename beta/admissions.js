@@ -97,8 +97,9 @@
         {title:"SKEMA — admissions sur titre",detail:"AST1 après Bac+2 et AST2 après Bac+3 ou plus. Les conditions et épreuves sont précisées par l'école.",url:links.skema},
         {title:"EDHEC — AST2",detail:"Admission en Cycle Master ouverte notamment aux titulaires ou candidats en cours d'obtention d'une Licence 3 française minimum.",url:links.edhec},
         {title:"emlyon — AST",detail:"Admission au Programme Grande École pour les titulaires d'un niveau Bac+3/4/5, selon les conditions de candidature.",url:links.emlyon}
-        {title:"IAE — admissions en L3 et en Master",detail:"Les IAE universitaires proposent des licences et masters en gestion, finance, marketing, RH ou comptabilité. L’accès se fait sur dossier, entretien et parfois Score IAE Message : les conditions varient selon chaque formation.",url:links.iae},
-        {title:"Masters universitaires — Mon Master",detail:"Après une licence validée ou en cours de validation, candidature en première année de master via la plateforme nationale, sous réserve des prérequis de chaque formation.",url:links.monmaster}
+        {title:"IAE — entrée en L3 après Bac+2",detail:"Les IAE universitaires proposent des licences en gestion, finance, marketing, RH ou comptabilité. L’accès après L2 dépend des prérequis, du dossier et parfois du Score IAE Message.",url:links.iae},
+        {title:"IAE — entrée en Master après Bac+3",detail:"Après une licence, les IAE proposent des masters en gestion, finance, marketing, RH ou comptabilité. Sélection sur dossier, entretien et parfois Score IAE Message.",url:links.iae},
+        {title:"Masters universitaires — après Bac+3 (Mon Master)",detail:"Après une licence validée ou en cours de validation, candidature en première année de master via la plateforme nationale, sous réserve des prérequis de chaque formation.",url:links.monmaster}
       ]
     }
   };
