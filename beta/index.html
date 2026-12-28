@@ -1803,8 +1803,8 @@ button#editDailyObjectives{
 <p class="muted tiny" id="schoolCriteriaStatus" role="status" aria-live="polite"></p>
 </div>
 <div style="margin-top:20px;border-top:1px solid var(--line);padding-top:17px">
-<strong>4. Niveau d’école et estimation d’admission</strong>
-<p class="tiny muted">L’outil croise tes moyennes, notes par matière, concours blanc, rang et évolution pour estimer quelles écoles semblent cohérentes avec ton niveau actuel.</p>
+<strong id="schoolAdmissionEstimateHeading">4. Niveau d’école et estimation d’admission</strong>
+<p class="tiny muted" id="schoolAdmissionEstimateIntro">L’outil croise tes moyennes, notes par matière, concours blanc, rang et évolution pour estimer quelles écoles semblent cohérentes avec ton niveau actuel.</p>
 <div id="schoolAdmissionEstimate" class="feedback" style="margin-top:10px"><p class="tiny muted">Enregistre tes résultats pour afficher une estimation personnalisée.</p></div>
 <p class="tiny muted">Important : ces catégories sont des repères indicatifs fondés sur une échelle interne de sélectivité. Elles ne constituent pas des probabilités statistiques ni une garantie d’admission. Les résultats réels dépendent notamment de la voie, des épreuves et du niveau de la promotion.</p>
 </div>
@@ -2593,7 +2593,7 @@ function schoolDataInit(){
  data.schoolProfile.specialties=Array.isArray(data.schoolProfile.specialties)?data.schoolProfile.specialties.slice(0,3):[];
  schoolCriteria.forEach(([name])=>{if(!Number.isInteger(Number(data.schoolProfile.criteriaImportance[name])))data.schoolProfile.criteriaImportance[name]=5});
  if(schoolCriteriaDraft===null)schoolCriteriaDraft={...data.schoolProfile.criteriaImportance};
- const track=String(data.academicTrack||"ECT1");
+ const track=String(data.academicClass||data.academicTrack||"ECT1");
  data.schoolPreferences=Array.isArray(data.schoolPreferences)?data.schoolPreferences.filter(n=>schoolNames.includes(n)):[];
  schoolNames.forEach(n=>{if(!data.schoolPreferences.includes(n))data.schoolPreferences.push(n)});
 }
@@ -2601,15 +2601,29 @@ function schoolSubjectsForTrack(){
  const track=currentAcademicClass();
  const cfg=programDetails[track];
  if(cfg&&!["ECT1","ECT2","ECG1","ECG2"].includes(track))return cfg.subjects.filter(s=>!(data.lvb==="none"&&(s==="LVB"||s==="Espagnol"))).map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s);
+ if(["LICENCE","BUT","BTS","DCG"].includes(data.academicCategory))return (subjects||[]).filter(s=>!(data.lvb==="none"&&(s==="LVB"||s==="Espagnol"))).map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s);
  const isEcg=track.startsWith("ECG");
  return (isEcg?schoolSubjectSets.ECG:schoolSubjectSets.ECT).filter(s=>!(data.lvb==="none"&&s==="LVB")).map(s=>s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s==="LVB"?lvbSubjectName(data.lvb):s);
 }
 function renderSchoolTools(){
  const schoolPlanner=$("#schoolPlannerCard");
- const isBceTrack=["ECT1","ECT2","ECG1","ECG2"].includes(currentAcademicClass());
- if(schoolPlanner)schoolPlanner.classList.toggle("hidden",!isBceTrack);
- if(!isBceTrack)return;
+ const track=currentAcademicClass();
+ const category=String(data.academicCategory||"");
+ const isBceTrack=["ECT1","ECT2","ECG1","ECG2"].includes(track);
+ const isLiteraryBceTrack=/^(A-L|BL)[12]$/.test(track);
+ const isPostBacTrack=["LICENCE","BUT","BTS"].includes(category)||category==="DCG"&&/^DCG[123]$/.test(track);
+ const isSchoolProfileTrack=isBceTrack||isLiteraryBceTrack||isPostBacTrack;
+ if(schoolPlanner)schoolPlanner.classList.toggle("hidden",!isSchoolProfileTrack);
+ if(!isSchoolProfileTrack)return;
  schoolDataInit();
+ const mockWrap=$("#schoolMock")?.parentElement;
+ if(mockWrap)mockWrap.classList.toggle("hidden",!isBceTrack);
+ const bceExtraWrap=$("#schoolSynthesis")?.parentElement?.parentElement;
+ if(bceExtraWrap)bceExtraWrap.classList.toggle("hidden",!isBceTrack);
+ const estimateHeading=$("#schoolAdmissionEstimateHeading");
+ if(estimateHeading)estimateHeading.textContent=isBceTrack?"4. Niveau d’école et estimation d’admission":"4. Lecture de mon parcours et voies d’admission";
+ const estimateIntro=$("#schoolAdmissionEstimateIntro");
+ if(estimateIntro)estimateIntro.textContent=isBceTrack?"L’outil croise tes moyennes, notes par matière, concours blanc, rang et évolution pour estimer quelles écoles semblent cohérentes avec ton niveau actuel.":"Les voies ci-dessous indiquent à quel niveau certaines admissions parallèles deviennent envisageables. Pour les AST, je n’invente pas de probabilité d’admission : les tests, le dossier et les oraux varient selon les écoles.";
  const p=data.schoolProfile;
  $("#schoolAvg").value=p.avg??"";
  $("#schoolMock").value=p.mock??"";
@@ -2695,6 +2709,31 @@ $("#saveSchoolCriteria").onclick=()=>{
 };
 function renderSchoolAdmissionEstimate(){
  const target=$("#schoolAdmissionEstimate");if(!target)return;
+ const category=String(data.academicCategory||"");
+ const track=currentAcademicClass();
+ const isBceTrack=["ECT1","ECT2","ECG1","ECG2"].includes(track);
+ if(!isBceTrack){
+  let route="";
+  if(category==="LICENCE"){
+   const level=Number((track.match(/([123])$/)||[])[1]||0);
+   route=level<=2
+    ?"Après une L2 validée (120 ECTS), ECRICOME Tremplin Bac+2 permet de candidater à EM Strasbourg, KEDGE et NEOMA. SKEMA propose également une voie AST1 après bac+2. Après une L3 validée (180 ECTS), les voies AST2 s’ouvrent à davantage d’écoles, selon leurs règlements."
+    :"Après une L3 validée (180 ECTS), tu peux viser les admissions AST2. HEC confirme l’éligibilité des diplômes bac+3 ; les autres écoles appliquent leurs propres conditions, tests et sélections.";
+  }else if(category==="BUT"){
+   const level=Number((track.match(/^BUT([123])-/)||[])[1]||0);
+   route=level<=2
+    ?"Après un BUT2 validé, ECRICOME Tremplin Bac+2 est ouvert aux étudiants de BUT2 (EM Strasbourg, KEDGE, NEOMA) ; SKEMA propose aussi une AST1 après bac+2. Le BUT3 reste une poursuite naturelle et ouvre ensuite davantage de voies AST2."
+    :"Après un BUT3 validé (180 ECTS), tu peux candidater aux voies AST2. ECRICOME Tremplin Bac+3 accepte les BUT3 ; plusieurs écoles proposent aussi leurs propres admissions sur titre.";
+  }else if(category==="BTS"){
+   route="Après l’obtention du BTS (bac+2), ECRICOME Tremplin Bac+2 est ouvert aux BTS et permet de candidater à EM Strasbourg, KEDGE et NEOMA. SKEMA propose également une AST1 après BTS. D’autres écoles du classement demandent généralement un niveau bac+3 pour leur AST2 : il faudrait alors poursuivre en L3 ou dans une formation bac+3.";
+  }else if(category==="DCG"){
+   route="Les admissions parallèles en Programme Grande École deviennent pertinentes après l’obtention du DCG (bac+3). ECRICOME Tremplin Bac+3 accepte le DCG ; SKEMA cite explicitement le DCG parmi les diplômes éligibles à son AST2. Les autres écoles fixent leurs propres critères.";
+  }else if(isLiteraryBceTrack){
+   route="Les CPGE littéraires peuvent viser des écoles de management par les voies BCE adaptées à leur filière. Cette rubrique conserve le classement de préférences, mais ne calcule pas d’estimation d’admission : les épreuves et coefficients diffèrent de la voie ECT/ECG.";
+  }
+  target.innerHTML='<strong>Voies d’admission à connaître</strong><p class="tiny muted" style="margin:6px 0 0">'+escapeHtml(route||"Les voies d’admission dépendent du diplôme validé et du règlement de chaque école.")+'</p><p class="tiny muted" style="margin-top:9px">Le classement des écoles ci-dessous mesure leur adéquation avec tes critères et tes spécialités. Il ne signifie pas que toutes sont accessibles immédiatement avec ton niveau actuel. Les AST dépendent du diplôme obtenu, des tests d’aptitude et d’anglais, du dossier et des entretiens ; aucune probabilité d’admission fiable n’est calculée ici.</p>';
+  return;
+ }
  const p=data.schoolProfile||{},g=p.grades||{};
  const val=k=>g[k]===undefined||g[k]===null||g[k]===""?null:Number(g[k]);
  const avg=keys=>{const xs=keys.map(val).filter(v=>v!==null&&Number.isFinite(v));return xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null};
@@ -3343,7 +3382,7 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.08.00.09";
+const BETA_VERSION="1.08.00.10";
 const BETA_BUILD_ID="beta-2026-12-28-37";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
