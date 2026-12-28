@@ -2717,6 +2717,23 @@ function scienceConcoursConfig(track){
  const tb=["SVT","Biotechnologies","Méthodes de calcul et raisonnement","Algorithmique et informatique","Physique-Chimie","Composition de français","Anglais"];
  const pt=["Mathématiques A","Mathématiques B","Mathématiques C","Physique A","Physique B","Informatique","Modélisation","Français A","Français B","LVA","LVB","Sciences industrielles A","Sciences industrielles B","Sciences industrielles C"];
  const common="Session 2027 — coefficients écrits officiels. Les moyennes simulées n’incluent pas les oraux, le TIPE ni les éventuels dossiers. La LVB facultative est traitée comme un bonus au-dessus de 10/20, sauf lorsqu’elle est obligatoire.";
+ const insaMPKeys=["Mathématiques 1 INSA","Mathématiques 2 INSA","Physique INSA","Option SII ou Informatique INSA","Français INSA","LVA INSA"];
+ const insaMPNames=["Informatique, mathématiques, modélisation","Électrique, électronique, automatique","Biotechnologies-santé","Génie physique et matériaux","Énergétique, génie chimique, environnement","Génie civil, urbanisme, topographie","Génie mécanique, génie industriel et mécatronique"];
+ const insaMPW=[[4,4,4,3,2.5,2.5],[4,3,4,4,2.5,2.5],[3,3,7,2,2.5,2.5],[3.5,3.5,5,3,2.5,2.5],[4,4,4,3,2.5,2.5],[3.5,3.5,6,2,2.5,2.5],[3.5,3.5,6,2,2.5,2.5]];
+ const insaMPIKeys=["Mathématiques 1 INSA","Mathématiques 2 INSA","Physique-Chimie INSA","Informatique INSA","Français INSA","LVA INSA"];
+ const insaMPINames=["Informatique, mathématiques, modélisation","Électrique, électronique, automatique","Biotechnologies-santé","Génie physique et matériaux","Énergétique, génie chimique, environnement","Génie civil, urbanisme, topographie"];
+ const insaMPIW=[[4,4,3,4,2.5,2.5],[4,3,4,4,2.5,2.5],[3,3,7,2,2.5,2.5],[3.5,3.5,6,2,2.5,2.5],[4,4,4,3,2.5,2.5],[3.5,3.5,4,4,2.5,2.5]];
+ const insaPCKeys=["Mathématiques INSA","Physique INSA","Chimie INSA","Modélisation INSA","Informatique INSA","Français INSA","LVA INSA"];
+ const insaPCNames=["Informatique, mathématiques, modélisation","Électrique, électronique, automatique","Biotechnologies-santé","Génie physique et matériaux","Énergétique, génie chimique, environnement","Génie civil, urbanisme, topographie","Génie mécanique, génie industriel et mécatronique"];
+ const insaPCW=[[8,1,1,1,4,2.5,2.5],[5,3,1,2,4,2.5,2.5],[6,1,4,3,1,2.5,2.5],[6,3,2,3,1,2.5,2.5],[7,1,3,3,1,2.5,2.5],[5,4,3,2,1,2.5,2.5],[5,4,2,2,2,2.5,2.5]];
+ const insaPSIKeys=["Mathématiques INSA","Physique-Chimie INSA","Modélisation INSA","Sciences industrielles INSA","Informatique INSA","Français INSA","LVA INSA"];
+ const insaPSINames=["Informatique, mathématiques, modélisation","Électrique, électronique, automatique","Biotechnologies-santé","Génie physique et matériaux","Énergétique, génie chimique, environnement","Génie civil, urbanisme, topographie","Génie mécanique, génie industriel et mécatronique"];
+ const insaPSIW=[[8,1,1,1,4,2.5,2.5],[4,4,3,2,2,2.5,2.5],[6,4,1,3,1,2.5,2.5],[6,4,1,3,1,2.5,2.5],[6,4,1,3,1,2.5,2.5],[3.5,3.5,3,3,2,2.5,2.5],[5,5,1,3,1,2.5,2.5]];
+ const insaTSIKeys=["Mathématiques INSA","Physique-Chimie INSA","Modélisation INSA","Sciences industrielles INSA","Informatique INSA","Français INSA","LVA INSA"];
+ const insaTSINames=["Informatique, mathématiques, modélisation","Électrique, électronique, automatique","Génie physique et matériaux","Génie mécanique, génie industriel et mécatronique","Génie civil, urbanisme, topographie"];
+ const insaTSIW=[[8,1,1,1,4,2.5,2.5],[5,3,1,3,3,2.5,2.5],[6,4,1,3,1,2.5,2.5],[6,5,1,2,1,2.5,2.5],[6,5,1,2,1,2.5,2.5]];
+ const insaEntries=(names,keys,weights,track)=>names.map((n,i)=>make("Groupe INSA — "+n,"Groupe INSA "+track+" — coefficients par domaine 2027",keys,weights[i],[]));
+
  const bcpG2EKeys=["Biologie G2E","Géologie G2E","Mathématiques G2E","Physique G2E","Chimie G2E","Français G2E"];
  const atsKeys=["Anglais ATS","Français ATS","Mathématiques ATS","Sciences industrielles ATS","Sciences physiques ATS"];
 
@@ -2744,8 +2761,9 @@ function scienceConcoursConfig(track){
  const e3aSchools=(names,keys,weights)=>names.map((n,i)=>make(n,"Banque e3a-Polytech — écrits 2027",keys,weights[i]));
 
  const schools=(names,weights,keys,route,bonus=["LVB"])=>names.map((n,i)=>make(n,route,keys,weights[i],bonus));
- if(t==="MP")return config("MP",[...new Set([...mp,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts",...e3aMPKeys,...csMPKeys])],[
+ if(t==="MP")return config("MP",[...new Set([...mp,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts",...e3aMPKeys,...csMPKeys,...insaMPKeys])],[
  ...schools(mpNames,mpW,mp,"Banque CCINP 2027",["LVB"]),
+  ...insaEntries(insaMPNames,insaMPKeys,insaMPW,"MP"),
   ...e3aSchools(e3aMPNames,e3aMPKeys,e3aMPW),
   make("Concours commun Centrale-Supélec","Centrale-Supélec — écrits 2027",csMPKeys,[19,17,12,10,12,11,19],[]),
   make("AgroParisTech","Concours Centrale-Supélec MP — coefficients propres",csMPKeys,[25,4,17,12,17,0,25],[]),
@@ -2755,8 +2773,9 @@ function scienceConcoursConfig(track){
   make("ESTP","Concours Centrale-Supélec MP — coefficients propres",csMPKeys,[18,9,18,14,18,9,18],[]),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,4,2,2,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
- if(t==="MPI")return config("MPI",[...new Set([...mpi,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts",...e3aMPIKeys,...csMPIKeys])],[
+ if(t==="MPI")return config("MPI",[...new Set([...mpi,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts",...e3aMPIKeys,...csMPIKeys,...insaMPIKeys])],[
  ...schools(mpiNames,mpiW,mpi,"Banque CCINP 2027"),
+  ...insaEntries(insaMPINames,insaMPIKeys,insaMPIW,"MPI"),
   ...e3aSchools(e3aMPINames,e3aMPIKeys,e3aMPIW),
   make("Concours commun Centrale-Supélec","Centrale-Supélec — écrits 2027",csMPIKeys,[18,17,10,16,10,11,18],[]),
   make("ENSEA","Concours Centrale-Supélec MPI — coefficients propres",csMPIKeys,[12,17,12,24,12,11,12],[]),
@@ -2764,23 +2783,26 @@ function scienceConcoursConfig(track){
   make("ESTP","Concours Centrale-Supélec MPI — coefficients propres",csMPIKeys,[16,10,16,16,16,10,16],[]),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,3,3,4,5,3],[])
  ],common);
- if(t==="PC")return config("PC",[...new Set([...pc,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts",...e3aPCKeys,...csPCKeys])],[
+ if(t==="PC")return config("PC",[...new Set([...pc,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts",...e3aPCKeys,...csPCKeys,...insaPCKeys])],[
  ...schools(pcNames,pcW,pc,"Banque CCINP 2027"),
+  ...insaEntries(insaPCNames,insaPCKeys,insaPCW,"PC"),
   ...e3aSchools(e3aPCNames,e3aPCKeys,e3aPCW),
   make("Concours commun Centrale-Supélec / AgroParisTech / Arts et Métiers / ENSEA","Centrale-Supélec PC — coefficients communs 2027",csPCKeys,[15,17,14,14,14,11,15],[]),
   make("EPF","Concours Centrale-Supélec PC — coefficients propres",csPCKeys,[10,20,10,20,10,20,10],[]),
   make("ESTP","Concours Centrale-Supélec PC — coefficients propres",csPCKeys,[14,9,18,18,18,9,14],[]),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,4,5,4,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
- if(t==="PSI")return config("PSI",[...new Set([...psi,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts",...e3aPSIKeys,...csPSIKeys])],[
+ if(t==="PSI")return config("PSI",[...new Set([...psi,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts",...e3aPSIKeys,...csPSIKeys,...insaPSIKeys])],[
  ...schools(psiNames,psiW,psi,"Banque CCINP 2027"),
+  ...insaEntries(insaPSINames,insaPSIKeys,insaPSIW,"PSI"),
   ...e3aSchools(e3aPSINames,e3aPSIKeys,e3aPSIW),
   make("Concours commun Centrale-Supélec / AgroParisTech / Arts et Métiers / ENSEA","Centrale-Supélec PSI — coefficients communs 2027",csPSIKeys,[15,17,15,12,15,11,15],[]),
   make("EPF","Concours Centrale-Supélec PSI — coefficients propres",csPSIKeys,[10,20,10,20,10,20,10],[]),
   make("ESTP","Concours Centrale-Supélec PSI — coefficients propres",csPSIKeys,[14,9,18,18,18,9,14],[]),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,3,4,2,4,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
- if(t==="TSI")return config("TSI",[...new Set([...tsi,...tsiCSKeys])],[...schools(tsiNames,tsiW,tsi,"Banque CCINP 2027"),...schools(tsiCSNames,tsiCSW,tsiCSKeys,"Concours Centrale-Supélec TSI 2027",[])],common+" Les coefficients CCINP sont individualisés par établissement ; les concours Centrale-Supélec TSI sont calculés selon leur tableau officiel. La note de rédaction correspond à la dissertation pour les concours où le règlement le précise. Pour Mines-Ponts TSI, les coefficients complémentaires de rédaction (+3) et de S2I (+2) sont intégrés.");
+ if(t==="TSI")return config("TSI",[...new Set([...tsi,...tsiCSKeys])],[...schools(tsiNames,tsiW,tsi,"Banque CCINP 2027"),
+  ...insaEntries(insaTSINames,insaTSIKeys,insaTSIW,"TSI"),...schools(tsiCSNames,tsiCSW,tsiCSKeys,"Concours Centrale-Supélec TSI 2027",[])],common+" Les coefficients CCINP sont individualisés par établissement ; les concours Centrale-Supélec TSI sont calculés selon leur tableau officiel. La note de rédaction correspond à la dissertation pour les concours où le règlement le précise. Pour Mines-Ponts TSI, les coefficients complémentaires de rédaction (+3) et de S2I (+2) sont intégrés.");
  if(t==="TPC")return config("TPC",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[
  make("Écoles du concours CCINP","CCINP TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[10,12,12,9,4,4,2,7]),
  make("Groupe INSA","Groupe INSA TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","LVA"],[6,4,5,2.5,2.5],[])
