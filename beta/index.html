@@ -1299,6 +1299,10 @@ nav button.active, body .btn.primary, body button.primary, body a.btn.primary {
 }
 #goalQuizCard h2,
 #goalQuizCard p,
+#goalQuizCard label{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
 #settingsPanel-account #appearanceSettingsCard h2,
 #settingsPanel-account #appearanceSettingsCard p,
 #settingsPanel-account #appearanceSettingsCard label,
@@ -3692,8 +3696,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.12.00.01";
-const BETA_BUILD_ID="beta-2026-12-28-48";
+const BETA_VERSION="1.12.00.02";
+const BETA_BUILD_ID="beta-2026-12-28-49";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
