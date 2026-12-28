@@ -814,7 +814,17 @@ nav button.active, body .btn.primary, body button.primary, body a.btn.primary {
 .install-guide .install-close{float:right;padding:3px 8px;min-width:34px}
 .install-guide[hidden]{display:none}
 
-\n/* Contraste blanc des intitulés et textes d’orientation ciblés */\n#trackOrientationPanel .track-white-copy,#trackOrientationPanel .track-white-copy *{color:#fff!important;-webkit-text-fill-color:#fff!important}\n#trackOrientationPanel label.track-white-copy{color:#fff!important;-webkit-text-fill-color:#fff!important}\n/* Critères des écoles : texte noir dans tous les thèmes */
+/* Critères des écoles : texte noir dans tous les thèmes */
+/* Contraste blanc prioritaire pour les libellés demandés dans le profil de filière */
+#trackOrientationPanel .track-white-copy,
+#trackOrientationPanel .track-white-copy *,
+#trackOrientationPanel label.track-white-copy,
+#trackOrientationPanel .track-white-copy strong,
+#trackOrientationPanel .track-white-copy p {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
 #schoolCriteriaSummary,#schoolCriteriaSummary *,#trackOrientationPanel,#trackOrientationPanel *{color:#111827!important;-webkit-text-fill-color:#111827!important}
 #schoolCriteriaSummary input[type="range"]{accent-color:#356fe0!important}
 #schoolAdmissionEstimate{color:var(--ink)}
@@ -3544,8 +3554,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.09.03.03";
-const BETA_BUILD_ID="beta-2026-12-28-44";
+const BETA_VERSION="1.09.03.04";
+const BETA_BUILD_ID="beta-2026-12-28-45";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
