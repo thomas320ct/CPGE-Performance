@@ -2844,7 +2844,7 @@ function scienceConcoursConfig(track){
  make("École Polytechnique — X-ENS BCPST","InterENS BCPST 2027 — écrit admissibilité et admission",bcpXKeys,[6,5,6,5,13,4,4],[]),
  make("ENPC / Mines de Paris — BCPST","InterENS BCPST 2027 — écrit admissibilité et admission",bcpXKeys,[3,8,6,3,14,3,3],[]),
  make("Groupe Écoles Centrale — BCPST","InterENS BCPST 2027 — écrit admissibilité et admission",bcpXKeys,[3,8,6,3,14,3,3],[])
- ],"Coefficients écrits 2027. AGRO, VÉTO, PC BIO et Centrale-Supélec : l’anglais apporte uniquement des points au-dessus de 10 à l’admission. Polytech et ENSTIB comptent l’anglais à l’admissibilité. G2E 2027 : les six coefficients écrits communs sont biologie 3, géologie 3, mathématiques 5, physique 4, chimie 4 et français 5 ; ils s’appliquent aux 13 écoles listées. Le concours ne prévoit pas de barre d’admissibilité : tous les candidats doivent passer les écrits et les oraux pour être classés. Les coefficients oraux varient par groupe d’écoles et ne sont pas simulés ici.");
+ ],"Coefficients écrits 2027. AGRO, VÉTO, PC BIO et Centrale-Supélec : l’anglais apporte uniquement des points au-dessus de 10 à l’admission. Polytech et ENSTIB comptent l’anglais à l’admissibilité. G2E 2027 : les six coefficients écrits communs sont biologie 3, géologie 3, mathématiques 5, physique 4, chimie 4 et français 5 ; ils s’appliquent aux 13 écoles listées. Le concours ne prévoit pas de barre d’admissibilité : tous les candidats doivent passer les écrits et les oraux pour être classés. La LV2 facultative et les coefficients oraux ne sont pas intégrés à cette moyenne écrite.");
 
  if(t==="TB")return config("TB",tb,[
  make("Écoles d’ingénieurs agronomes (AGRO)","Concours commun TB AGRO",tb,[3,3,3,1,3,2,2],["Anglais"]),
@@ -4029,8 +4029,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.23.05.00";
-const BETA_BUILD_ID="beta-2026-12-28-68";
+const BETA_VERSION="1.23.06.00";
+const BETA_BUILD_ID="beta-2026-12-28-69";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
