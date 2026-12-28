@@ -2632,7 +2632,7 @@ function renderSchoolTools(){
  const isDTrack=/^D[12]-[12]$/.test(track);
  const isScientificTrack=["MPSI","MP2I","PCSI","PTSI","MP","MPI","PC","PSI","PT","TSI1","TSI2","TB1","TB2","TPC1","TPC2","BCPST1","BCPST2","ATS-SCI"].includes(track);
  const isSpecializedCpge=isLiteraryBceTrack||isDTrack||isScientificTrack;
- const isPostBacTrack=["LICENCE","BUT","BTS"].includes(category)||category==="DCG"&&/^DCG[123]$/.test(track);
+ const isPostBacTrack=["LICENCE","BUT","BTS"].includes(category)||category==="DCG"&&/^(DCG[123]|DSCG[12])$/.test(track);
  const isSchoolProfileTrack=category==="CPGE"&&(isBceTrack||isSpecializedCpge)||isPostBacTrack;
  if(schoolPlanner)schoolPlanner.classList.toggle("hidden",!isSchoolProfileTrack);
  if(!isSchoolProfileTrack)return;
@@ -2922,6 +2922,7 @@ renderSchoolTools();
   const track=String(currentAcademicClass()||"");
   const commerce=["ECT1","ECT2","ECG1","ECG2"].includes(track);
   const cfg=cfgFor();
+  const summaryLine=planner.querySelector("summary .tiny");if(summaryLine)summaryLine.textContent=commerce?"Résultats, critères personnels et estimation des écoles":"Résultats, domaines d’intérêt et pistes de poursuite d’études";
   const oldSpecialty=$("#schoolSpecialtyChoices")?.parentElement;
   const oldCriteria=$("#schoolCriteriaSummary")?.parentElement;
   const oldPrefs=$("#schoolPreferenceList")?.parentElement;
@@ -3543,8 +3544,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.09.03.00";
-const BETA_BUILD_ID="beta-2026-12-28-41";
+const BETA_VERSION="1.09.03.01";
+const BETA_BUILD_ID="beta-2026-12-28-42";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
