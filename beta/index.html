@@ -2770,8 +2770,16 @@ function renderSchoolAdmissionEstimate(){
    route="TSI : concours d’écoles d’ingénieurs par les banques ouvertes à la filière, notamment CCINP, Centrale-Supélec, Mines-Télécom et ECRICOME Prépas scientifiques selon les écoles.";
   }else if(category==="CPGE"&&track==="ATS-SCI"){
    route="ATS scientifique : concours ATS et admissions sur titre d’écoles d’ingénieurs, selon le diplôme initial, la spécialité suivie et les conditions propres à chaque établissement.";
-  }else if(category==="CPGE"&&["MP","MPI","PC","PSI","PT","MPSI","MP2I","PCSI","PTSI"].includes(track)){
-   route="MP/MPI/PC/PSI : banques d’ingénieurs (Mines-Ponts, Centrale-Supélec, CCINP, e3a-Polytech et Mines-Télécom selon la filière). PT : Banque PT et écoles ouvertes dans sa notice. Les établissements varient selon la voie exacte.";
+  }else if(category==="CPGE"&&["MP","MPI","PC","PSI","MPSI","MP2I","PCSI"].includes(track)){
+   route="MP, MPI, PC et PSI : concours Mines-Ponts, Centrale-Supélec, CCINP, e3a-Polytech et Mines-Télécom selon la filière ; ECRICOME Scientifiques est également une voie à examiner pour les élèves issus des prépas éligibles. En première année, les possibilités dépendront de l’orientation en deuxième année.";
+  }else if(category==="CPGE"&&["PT","PTSI"].includes(track)){
+   route="PT : Banque PT, CCINP et concours Mines-Télécom (qui utilise les écrits de la Banque PT). Pour PTSI, l’orientation en deuxième année conditionne les banques accessibles. ECRICOME Scientifiques est à vérifier selon la filière d’origine et le règlement 2027.";
+  }else if(category==="CPGE"&&track.startsWith("TSI")){
+   route="TSI : CCINP, Centrale-Supélec et Mines-Télécom (écrits mutualisés avec Centrale-Supélec), ainsi que le concours ECRICOME Scientifiques pour les candidats éligibles. La Banque e3a-Polytech n’est pas affichée pour cette filière.";
+  }else if(category==="CPGE"&&track.startsWith("TPC")){
+   route="TPC : CCINP et ECRICOME Scientifiques, sous réserve des conditions d’inscription et de la session. La Banque e3a-Polytech n’est pas présentée comme un concours distinct ouvert à cette filière.";
+  }else if(category==="CPGE"&&track.startsWith("TB")){
+   route="TB : concours Agro-Véto et ECRICOME Scientifiques. Les concours d’ingénieurs généralistes ne sont pas ajoutés sans confirmation de l’éligibilité TB dans leur règlement.";
   }else if(isLiteraryBceTrack){
    route="Les CPGE littéraires peuvent viser des écoles de management par les voies adaptées à leur filière. Aucune estimation d’admission n’est calculée : les épreuves et coefficients diffèrent de la voie ECT/ECG.";
   }
@@ -3426,8 +3434,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.09.00.00";
-const BETA_BUILD_ID="beta-2026-12-28-38";
+const BETA_VERSION="1.09.01.00";
+const BETA_BUILD_ID="beta-2026-12-28-39";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
