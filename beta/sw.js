@@ -1,5 +1,5 @@
-const CACHE = "ect-performance-beta-v13";
-const FILES = ["./", "./index.html", "./curricula.js", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "ect-performance-beta-v14";
+const FILES = ["./", "./index.html", "./curricula.js", "./admissions.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
