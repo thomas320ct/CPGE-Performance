@@ -2067,7 +2067,7 @@ function save(){const snapshot=JSON.stringify(data);localStorage.setItem("ectPer
 
 
 const academicClassOptions={
- CPGE:[["ECT1","ECT1"],["ECT2","ECT2"],["ECG1","ECG1"],["ECG2","ECG2"],["MPSI","MPSI"],["MP2I","MP2I"],["PCSI","PCSI"],["PTSI","PTSI"],["BCPST1","BCPST 1"],["BCPST2","BCPST 2"],["A-L1","Lettres première année (A/L)"],["A-L2","Lettres deuxième année (A/L)"],["BL1","B/L première année"],["BL2","B/L deuxième année"],["D1-1","D1 première année"],["D1-2","D1 deuxième année"],["D2-1","D2 première année"],["D2-2","D2 deuxième année"]],
+ CPGE:[["ECT1","ECT1"],["ECT2","ECT2"],["ECG1","ECG1"],["ECG2","ECG2"],["A-L1","Lettres première année (A/L)"],["A-L2","Lettres deuxième année (A/L)"],["BL1","B/L première année"],["BL2","B/L deuxième année"],["D1-1","D1 première année"],["D1-2","D1 deuxième année"],["D2-1","D2 première année"],["D2-2","D2 deuxième année"],["MPSI","MPSI"],["MP2I","MP2I"],["PCSI","PCSI"],["PTSI","PTSI"],["MP","MP"],["MPI","MPI"],["PC","PC"],["PSI","PSI"],["PT","PT"],["TSI1","TSI première année"],["TSI2","TSI deuxième année"],["TB1","TB première année"],["TB2","TB deuxième année"],["TPC1","TPC première année"],["TPC2","TPC deuxième année"],["BCPST1","BCPST première année"],["BCPST2","BCPST deuxième année"],["ATS-SCI","ATS scientifique"]],
  BUT:[["BUT1-GEA","BUT 1 GEA"],["BUT2-GEA","BUT 2 GEA"],["BUT3-GEA","BUT 3 GEA"],["BUT1-TC","BUT 1 Techniques de commercialisation"],["BUT2-TC","BUT 2 Techniques de commercialisation"],["BUT3-TC","BUT 3 Techniques de commercialisation"],["BUT1-INFO","BUT 1 Informatique"],["BUT2-INFO","BUT 2 Informatique"],["BUT3-INFO","BUT 3 Informatique"],["BUT1-GMP","BUT 1 Génie mécanique et productique"],["BUT2-GMP","BUT 2 Génie mécanique et productique"],["BUT3-GMP","BUT 3 Génie mécanique et productique"],["BUT1-GACO","BUT 1 GACO"],["BUT2-GACO","BUT 2 GACO"],["BUT3-GACO","BUT 3 GACO"]],
  BTS:[["BTS-CG1","BTS Comptabilité et gestion – 1re année"],["BTS-CG2","BTS Comptabilité et gestion – 2e année"],["BTS-MCO1","BTS MCO – 1re année"],["BTS-MCO2","BTS MCO – 2e année"],["BTS-NDRC1","BTS NDRC – 1re année"],["BTS-NDRC2","BTS NDRC – 2e année"],["BTS-SIO1","BTS SIO – 1re année"],["BTS-SIO2","BTS SIO – 2e année"],["BTS-GPME1","BTS GPME – 1re année"],["BTS-GPME2","BTS GPME – 2e année"],["BTS-SAM1","BTS SAM – 1re année"],["BTS-SAM2","BTS SAM – 2e année"]],
  DCG:[["DCG1","DCG 1"],["DCG2","DCG 2"],["DCG3","DCG 3"],["DSCG1","DSCG 1"],["DSCG2","DSCG 2"]],
@@ -2583,7 +2583,16 @@ const schoolSpecialtyFit={
 };
 const schoolSubjectSets={
  ECT:["Mathématiques","Management","Économie","Droit","Anglais","LVB","Culture générale","Philosophie"],
- ECG:["Mathématiques","ESH / HGG","Anglais","LVB","Culture générale"]
+ ECG:["Mathématiques","ESH / HGG","Anglais","LVB","Culture générale"],
+ AL:["Lettres","Philosophie","Histoire","Langues anciennes","Langue vivante"],
+ BL:["Mathématiques","Sciences sociales","Histoire","Philosophie","Lettres","Anglais"],
+ D1:["Droit","Économie","Culture juridique","Anglais","Méthodologie"],
+ D2:["Économie","Mathématiques","Gestion","Droit","Anglais"],
+ SCI:["Mathématiques","Physique","Chimie","Sciences industrielles","Informatique","Français-philosophie","Anglais"],
+ BCPST:["Biologie","Géologie","Mathématiques","Physique","Chimie","Informatique","Français","Anglais"],
+ TB:["Biologie","Biotechnologies","Mathématiques","Physique-chimie","Français","Anglais"],
+ TPC:["Physique","Chimie","Mathématiques","Informatique","Français","Anglais"],
+ TSI:["Mathématiques","Physique-chimie","Sciences industrielles","Informatique","Français","Anglais"]
 };
 let schoolCriteriaDraft=null;
 function schoolDataInit(){
@@ -2602,6 +2611,15 @@ function schoolSubjectsForTrack(){
  const cfg=programDetails[track];
  if(cfg&&!["ECT1","ECT2","ECG1","ECG2"].includes(track))return cfg.subjects.filter(s=>!(data.lvb==="none"&&(s==="LVB"||s==="Espagnol"))).map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s);
  if(["LICENCE","BUT","BTS","DCG"].includes(data.academicCategory))return (subjects||[]).filter(s=>!(data.lvb==="none"&&(s==="LVB"||s==="Espagnol"))).map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s);
+ if(/^A-L/.test(track))return schoolSubjectSets.AL;
+ if(/^BL/.test(track))return schoolSubjectSets.BL;
+ if(/^D1-/.test(track))return schoolSubjectSets.D1;
+ if(/^D2-/.test(track))return schoolSubjectSets.D2;
+ if(track.startsWith("BCPST"))return schoolSubjectSets.BCPST;
+ if(/^TB/.test(track))return schoolSubjectSets.TB;
+ if(/^TPC/.test(track))return schoolSubjectSets.TPC;
+ if(/^TSI/.test(track))return schoolSubjectSets.TSI;
+ if(["MPSI","MP2I","PCSI","PTSI","MP","MPI","PC","PSI","PT","ATS-SCI"].includes(track))return schoolSubjectSets.SCI;
  const isEcg=track.startsWith("ECG");
  return (isEcg?schoolSubjectSets.ECG:schoolSubjectSets.ECT).filter(s=>!(data.lvb==="none"&&s==="LVB")).map(s=>s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s==="LVB"?lvbSubjectName(data.lvb):s);
 }
@@ -2611,8 +2629,11 @@ function renderSchoolTools(){
  const category=String(data.academicCategory||"");
  const isBceTrack=["ECT1","ECT2","ECG1","ECG2"].includes(track);
  const isLiteraryBceTrack=/^(A-L|BL)[12]$/.test(track);
+ const isDTrack=/^D[12]-[12]$/.test(track);
+ const isScientificTrack=["MPSI","MP2I","PCSI","PTSI","MP","MPI","PC","PSI","PT","TSI1","TSI2","TB1","TB2","TPC1","TPC2","BCPST1","BCPST2","ATS-SCI"].includes(track);
+ const isSpecializedCpge=isLiteraryBceTrack||isDTrack||isScientificTrack;
  const isPostBacTrack=["LICENCE","BUT","BTS"].includes(category)||category==="DCG"&&/^DCG[123]$/.test(track);
- const isSchoolProfileTrack=isBceTrack||isLiteraryBceTrack||isPostBacTrack;
+ const isSchoolProfileTrack=category==="CPGE"&&(isBceTrack||isSpecializedCpge)||isPostBacTrack;
  if(schoolPlanner)schoolPlanner.classList.toggle("hidden",!isSchoolProfileTrack);
  if(!isSchoolProfileTrack)return;
  schoolDataInit();
@@ -2621,9 +2642,13 @@ function renderSchoolTools(){
  const bceExtraWrap=$("#schoolSynthesis")?.parentElement?.parentElement;
  if(bceExtraWrap)bceExtraWrap.classList.toggle("hidden",!isBceTrack);
  const estimateHeading=$("#schoolAdmissionEstimateHeading");
- if(estimateHeading)estimateHeading.textContent=isBceTrack?"4. Niveau d’école et estimation d’admission":"4. Lecture de mon parcours et voies d’admission";
+ if(estimateHeading)estimateHeading.textContent=isBceTrack?"4. Niveau d’école et estimation d’admission":isSpecializedCpge?"4. Concours et établissements correspondant à ma filière":"4. Lecture de mon parcours et voies d’admission";
  const estimateIntro=$("#schoolAdmissionEstimateIntro");
- if(estimateIntro)estimateIntro.textContent=isBceTrack?"L’outil croise tes moyennes, notes par matière, concours blanc, rang et évolution pour estimer quelles écoles semblent cohérentes avec ton niveau actuel.":"Les voies ci-dessous indiquent à quel niveau certaines admissions parallèles deviennent envisageables. Pour les AST, je n’invente pas de probabilité d’admission : les tests, le dossier et les oraux varient selon les écoles.";
+ if(estimateIntro)estimateIntro.textContent=isBceTrack?"L’outil croise tes moyennes, notes par matière, concours blanc, rang et évolution pour estimer quelles écoles semblent cohérentes avec ton niveau actuel.":isSpecializedCpge?"Les établissements et voies ci-dessous correspondent à ta filière. Ce n’est ni un classement ni une prédiction d’admission.":"Les voies ci-dessous indiquent à quel niveau certaines admissions parallèles deviennent envisageables. Pour les AST, je n’invente pas de probabilité d’admission : les tests, le dossier et les oraux varient selon les écoles.";
+ const specialtySection=$("#schoolSpecialtyChoices")?.closest("div"),criteriaSection=$("#schoolCriteriaSummary")?.closest("div"),preferenceSection=$("#schoolPreferenceList")?.closest("div");
+ [specialtySection,criteriaSection,preferenceSection].forEach(el=>{if(el)el.classList.toggle("hidden",isSpecializedCpge)});
+ const mockWrap=$("#schoolMock")?.parentElement;if(mockWrap)mockWrap.classList.toggle("hidden",!isBceTrack);
+ const bceExtraWrap=$("#schoolSynthesis")?.parentElement?.parentElement;if(bceExtraWrap)bceExtraWrap.classList.toggle("hidden",!isBceTrack);
  const p=data.schoolProfile;
  $("#schoolAvg").value=p.avg??"";
  $("#schoolMock").value=p.mock??"";
@@ -2729,8 +2754,28 @@ function renderSchoolAdmissionEstimate(){
    route="Après l’obtention du BTS (bac+2), ECRICOME Tremplin Bac+2 est ouvert aux BTS et permet de candidater à EM Strasbourg, KEDGE et NEOMA. SKEMA propose également une AST1 après BTS. D’autres écoles du classement demandent généralement un niveau bac+3 pour leur AST2 : il faudrait alors poursuivre en L3 ou dans une formation bac+3.";
   }else if(category==="DCG"){
    route="Les admissions parallèles en Programme Grande École deviennent pertinentes après l’obtention du DCG (bac+3). ECRICOME Tremplin Bac+3 accepte le DCG ; SKEMA cite explicitement le DCG parmi les diplômes éligibles à son AST2. Les autres écoles fixent leurs propres critères.";
+  }else if(category==="CPGE"&&/^A-L/.test(track)){
+   route="A/L : concours des ENS via la BEL (ENS-PSL, ENS de Lyon, ENS Paris-Saclay selon les épreuves et conditions), écoles partenaires de la BEL et concours ECRICOME Prépas Littéraires. La liste des écoles partenaires doit être vérifiée dans la brochure BEL de la session.";
+  }else if(category==="CPGE"&&/^BL/.test(track)){
+   route="B/L : concours des ENS (Ulm, Lyon, Paris-Saclay, Rennes selon les voies), BCE voie B/L pour les écoles de management qui recrutent dans cette voie et ECRICOME Prépas Littéraires.";
+  }else if(category==="CPGE"&&/^D1-/.test(track)){
+   route="D1 : ENS Rennes — Droit-Économie, concours ECRICOME D1/D2 (EM Strasbourg, KEDGE, MBS, NEOMA, Rennes School of Business) et concours EDHEC Pré-Master.";
+  }else if(category==="CPGE"&&/^D2-/.test(track)){
+   route="D2 : ENS Paris-Saclay — Économie et gestion, concours ECRICOME D1/D2 (EM Strasbourg, KEDGE, MBS, NEOMA, Rennes School of Business) et concours EDHEC Pré-Master.";
+  }else if(category==="CPGE"&&track.startsWith("BCPST")){
+   route="BCPST : banque Agro-Véto, concours G2E, concours ENS ouverts à la filière et ECRICOME Prépas scientifiques. Pour certaines écoles de Mines-Télécom, les écrits BCPST s’appuient sur G2E selon les modalités annuelles.";
+  }else if(category==="CPGE"&&/^TB/.test(track)){
+   route="TB : concours Agro-Véto et voies scientifiques ouvertes à la filière dans les notices annuelles, dont ECRICOME Prépas scientifiques.";
+  }else if(category==="CPGE"&&/^TPC/.test(track)){
+   route="TPC : concours d’écoles d’ingénieurs par les banques ouvertes à la filière, notamment CCINP et ECRICOME Prépas scientifiques selon la session.";
+  }else if(category==="CPGE"&&/^TSI/.test(track)){
+   route="TSI : concours d’écoles d’ingénieurs par les banques ouvertes à la filière, notamment CCINP, Centrale-Supélec, Mines-Télécom et ECRICOME Prépas scientifiques selon les écoles.";
+  }else if(category==="CPGE"&&track==="ATS-SCI"){
+   route="ATS scientifique : concours ATS et admissions sur titre d’écoles d’ingénieurs, selon le diplôme initial, la spécialité suivie et les conditions propres à chaque établissement.";
+  }else if(category==="CPGE"&&["MP","MPI","PC","PSI","PT","MPSI","MP2I","PCSI","PTSI"].includes(track)){
+   route="MP/MPI/PC/PSI/PT : banques d’ingénieurs (Mines-Ponts, Centrale-Supélec, CCINP, e3a-Polytech, Banque PT, Mines-Télécom et ECRICOME scientifiques) selon la filière exacte.";
   }else if(isLiteraryBceTrack){
-   route="Les CPGE littéraires peuvent viser des écoles de management par les voies BCE adaptées à leur filière. Cette rubrique conserve le classement de préférences, mais ne calcule pas d’estimation d’admission : les épreuves et coefficients diffèrent de la voie ECT/ECG.";
+   route="Les CPGE littéraires peuvent viser des écoles de management par les voies adaptées à leur filière. Aucune estimation d’admission n’est calculée : les épreuves et coefficients diffèrent de la voie ECT/ECG.";
   }
   target.innerHTML='<strong>Voies d’admission à connaître</strong><p class="tiny muted" style="margin:6px 0 0">'+escapeHtml(route||"Les voies d’admission dépendent du diplôme validé et du règlement de chaque école.")+'</p><p class="tiny muted" style="margin-top:9px">Le classement des écoles ci-dessous mesure leur adéquation avec tes critères et tes spécialités. Il ne signifie pas que toutes sont accessibles immédiatement avec ton niveau actuel. Les AST dépendent du diplôme obtenu, des tests d’aptitude et d’anglais, du dossier et des entretiens ; aucune probabilité d’admission fiable n’est calculée ici.</p>';
   return;
@@ -3383,8 +3428,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.08.00.11";
-const BETA_BUILD_ID="beta-2026-12-28-37";
+const BETA_VERSION="1.09.00.00";
+const BETA_BUILD_ID="beta-2026-12-28-38";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
