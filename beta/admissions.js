@@ -350,7 +350,11 @@
     let note="";
     if(selectedCategory==="LICENCE"){
       if(path.level==="1"){
-        note="En L1, l’objectif est d’abord de valider l’année. Les poursuites en L3 et les candidatures en master ou en école ne sont pas encore accessibles à ce stade.";
+        displayedItems=[
+          ...path.l2.map(item=>({...item,title:"Après validation de la L2 — "+item.title})),
+          ...path.l3.map(item=>({...item,title:"Après validation de la L3 — "+item.title}))
+        ];
+        note="Tu es en L1 : voici les perspectives après une L2 puis après une L3. Elles servent à anticiper ton parcours ; les admissions en école, IAE ou master restent soumises aux prérequis et à la sélection.";
       }else{
         displayedItems=path.level==="2"?path.l2:path.l3;
         if(path.level==="2")note="Après une L2 validée, la voie habituelle est la poursuite en L3. Une admission en école ou en IAE reste soumise aux conditions propres à chaque établissement.";
@@ -361,7 +365,7 @@
       displayedItems=path.items;
       if(selectedCategory==="BUT"){
         const year=Number((selectedTrack.match(/^BUT([123])-/)||[])[1]||0);
-        if(year===1){displayedItems=[];note="Après le BUT1, la poursuite normale est en BUT2. Les masters, admissions en école et concours post-BUT ne concernent qu'une étape ultérieure ; certaines préparations se préparent à partir du BUT2.";}
+        if(year===1){note="Tu es en BUT1 : les possibilités affichées distinguent les admissions envisageables après un BUT2 et les poursuites qui nécessitent le BUT3 (180 ECTS). La voie habituelle reste de poursuivre en BUT2 puis en BUT3.";}
         if(year===2){
           displayedItems=path.items.filter(item=>/Prépa ATS économie-gestion|Prépa ATS scientifique|Écoles de management — admissions sur titre|Écoles d'ingénieurs — admissions parallèles/.test(item.title));
           note="Après validation du BUT2, la poursuite en BUT3 reste la voie habituelle. Selon la spécialité et les conditions d'admission, certaines prépas ATS ou admissions à bac+2 peuvent être envisagées. Les masters sont à candidater après obtention du BUT3.";
@@ -370,12 +374,12 @@
       }
       if(selectedCategory==="BTS"){
         const year=Number((selectedTrack.match(/([12])$/)||[])[1]||0);
-        if(year===1){displayedItems=[];note="Après la première année, la poursuite normale est en deuxième année de BTS. Les poursuites présentées ici ne deviennent pertinentes qu'après l'obtention du BTS, sous réserve du dossier et des conditions d'admission.";}
+        if(year===1){note="Tu es en première année de BTS : les possibilités affichées concernent l'après-BTS, une fois le diplôme obtenu à la fin de la deuxième année. La poursuite normale est d'abord de valider le BTS ; les admissions restent soumises au dossier et aux conditions propres à chaque formation.";}
         if(year===2)note="Ces possibilités concernent l'après-BTS, une fois le diplôme obtenu. La licence professionnelle est une poursuite fréquente ; les admissions en licence générale, école ou prépa ATS restent sélectives. Pour l'ATS économie-gestion, l'Onisep indique notamment les BTS tertiaires.";
       }
-      if(selectedCategory==="DCG" && /^DCG[12]/.test(selectedTrack)){displayedItems=[];note="À ce stade, la priorité est de valider les UE de l'année puis de poursuivre en DCG. Le DSCG et les masters présentés dans cette rubrique sont des perspectives après obtention du DCG (bac+3), pas après le DCG1 ou DCG2.";}
+      if(selectedCategory==="DCG" && /^DCG[12]/.test(selectedTrack)){note="Tu es en DCG1/DCG2 : les possibilités affichées sont des perspectives après validation du DCG3 (bac+3, grade de licence). Le parcours normal reste de valider les UE et de poursuivre jusqu'à l'obtention du DCG.";}
       if(selectedCategory==="DCG" && /^DCG3/.test(selectedTrack))note="Après validation du DCG (grade de licence), tu peux candidater au DSCG ou à des masters compatibles, notamment CCA, selon leurs prérequis et les dispenses réglementaires.";
-      if(selectedCategory==="DCG" && /^DSCG1/.test(selectedTrack)){displayedItems=[];note="La poursuite normale est en DSCG2. Le stage d'expertise comptable et le DEC ne sont des étapes accessibles qu'après obtention du DSCG et satisfaction des conditions réglementaires.";}
+      if(selectedCategory==="DCG" && /^DSCG1/.test(selectedTrack)){note="Tu es en DSCG1 : les étapes affichées sont les perspectives après validation du DSCG2 et obtention du diplôme. Le stage d'expertise comptable et le DEC restent soumis aux conditions réglementaires.";}
       if(selectedCategory==="DCG" && /^DSCG2/.test(selectedTrack))note="Après obtention du DSCG (grade de master), tu peux demander l'accès au stage d'expertise comptable sous réserve des conditions réglementaires. Le DEC se prépare après le stage professionnel et la validation de ses épreuves.";
       const cpgeYearOne=/^(ECT1|ECG1|A-L1|BL1|D1-1|D2-1|MPSI|MP2I|PCSI|PTSI|BCPST1)$/.test(selectedTrack);
       if(["MPSI","MP2I","PCSI","PTSI"].includes(selectedTrack))note="Tu es en première année : la filière de concours dépendra de ton passage en deuxième année (MPSI vers MP ou PSI ; MP2I vers MP ou MPI ; PCSI vers PC ou PSI ; PTSI vers PT ou PSI). Les banques et concours affichés sont des perspectives, pas une éligibilité acquise.";
