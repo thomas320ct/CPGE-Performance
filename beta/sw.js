@@ -1,4 +1,4 @@
-const CACHE = "ect-performance-beta-v10";
+const CACHE = "ect-performance-beta-v11";
 const FILES = ["./", "./index.html", "./curricula.js", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
