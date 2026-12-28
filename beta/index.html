@@ -2001,6 +2001,13 @@ function renderPodcastRecommendations(){
 function applyAcademicTrack(){
  const track=currentAcademicClass(),cfg=programDetails[track];
  subjects=[...new Set((cfg?cfg.subjects.slice():baseSubjects.slice()).map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s))];
+ const priority=$("#priority");
+ if(priority){
+  const previous=priority.value;
+  priority.innerHTML=subjects.map(s=>'<option value="'+escapeHtml(s)+'">Travailler : '+escapeHtml(s)+'</option>').join("")+'<option value="Méthode de travail">Améliorer ma méthode de travail</option>';
+  priority.value=subjects.includes(previous)||previous==="Méthode de travail"?previous:(subjects[0]||"Méthode de travail");
+  if(data.settings?.priority&&([...subjects,"Méthode de travail"].includes(data.settings.priority)))priority.value=data.settings.priority;
+ }
  ["planSubject","errorSubject","workSubject","coachSubject"].forEach(id=>{
   const el=$("#"+id);if(!el)return;
   const previous=el.value,isCoach=id==="coachSubject";
@@ -2575,6 +2582,10 @@ function schoolSubjectsForTrack(){
  return (isEcg?schoolSubjectSets.ECG:schoolSubjectSets.ECT).map(s=>s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s==="LVB"?lvbSubjectName(data.lvb):s);
 }
 function renderSchoolTools(){
+ const schoolPlanner=$("#schoolPlannerCard");
+ const isBceTrack=["ECT1","ECT2","ECG1","ECG2"].includes(currentAcademicClass());
+ if(schoolPlanner)schoolPlanner.classList.toggle("hidden",!isBceTrack);
+ if(!isBceTrack)return;
  schoolDataInit();
  const p=data.schoolProfile;
  $("#schoolAvg").value=p.avg??"";
@@ -3310,7 +3321,7 @@ async function applyPendingBetaUpdate(){
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
 const BETA_VERSION="1.05.00.00";
-const BETA_BUILD_ID="beta-2026-12-28-29";
+const BETA_BUILD_ID="beta-2026-12-28-30";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
