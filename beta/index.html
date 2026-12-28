@@ -1952,18 +1952,15 @@ button#editDailyObjectives{
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./curricula.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 function hideSplashScreen(){const splash=$("#appSplash");if(!splash)return;splash.classList.add("is-hidden");window.setTimeout(()=>splash.remove(),450)}
 window.setTimeout(hideSplashScreen,2000);
-const baseSubjects=["Droit","Économie","Management","Anglais","LVB","Italien","Lettres et Philosophie","Mathématiques"];
+const baseSubjects=["Droit","Économie","Management","Anglais","LVB","Lettres et Philosophie","Mathématiques"];
 let subjects=baseSubjects.slice();
-const programDetails={
-ECT1:{label:"ECT1",subjects:["Droit","Économie","Management","Anglais","LVB","Italien","Lettres et Philosophie","Mathématiques"],axes:["Management : organisations, diagnostic et décisions de gestion.","Économie-droit : mécanismes économiques, marché, contrat et responsabilité.","Mathématiques : calcul, fonctions, suites, probabilités et statistiques.","Langues : grammaire, compréhension, expression et vocabulaire.","Culture générale : problématisation, argumentation et références."],focus:"Construire les bases et les méthodes de travail propres à la voie CPGE."},
-ECT2:{label:"ECT2",subjects:["Droit","Économie","Management","Anglais","LVB","Italien","Lettres et Philosophie","Mathématiques"],axes:["Management : stratégie, diagnostic approfondi, pilotage et performance.","Économie-droit : politiques économiques, enjeux contemporains et droit des affaires.","Mathématiques : approfondissement des fonctions, suites, probabilités et statistiques.","Langues : analyse de documents, synthèse et expression argumentée.","Culture générale : approfondissement du thème annuel et dissertation."],focus:"Approfondir les notions et préparer les épreuves de concours."},
-ECG1:{label:"ECG1",subjects:["Anglais","Mathématiques","ESH / HGG","Culture générale","Espagnol","Italien"],axes:["Mathématiques : analyse, algèbre, suites, probabilités et raisonnement.","ESH ou HGG : premiers concepts, mécanismes et repères selon l’option suivie.","Langues : compréhension, grammaire, vocabulaire et expression.","Culture générale : problématique et argumentation."],focus:"Installer les fondamentaux de la voie ECG. Le contenu ESH ou HGG dépend de l’option suivie."},
-ECG2:{label:"ECG2",subjects:["Anglais","Mathématiques","ESH / HGG","Culture générale","Espagnol","Italien"],axes:["Mathématiques : approfondissement et maîtrise des méthodes de concours.","ESH ou HGG : analyse approfondie des mécanismes et enjeux selon l’option suivie.","Langues : précision linguistique, synthèse et argumentation.","Culture générale : références et dissertation structurée."],focus:"Consolider les acquis et préparer les concours. Le contenu ESH ou HGG dépend de l’option suivie."}
-};
+const programDetails=window.CPGE_CURRICULA?.programs||{};
+function currentAcademicClass(){return String(data.academicClass||data.academicTrack||"")}
 function lvbSubjectName(code){return ({es:"Espagnol",de:"Allemand",ar:"Arabe",zh:"Chinois",it:"Italien"})[code]||"Espagnol"}
 
 function renderPodcastRecommendations(){
@@ -2000,8 +1997,45 @@ function renderPodcastRecommendations(){
  const lvbName=lvbSubjectName(lvb);
  target.innerHTML=renderGroup("Anglais · LVA",english)+(selections[lvb]?renderGroup(lvbName+" · LVB",selections[lvb]):'<div class="podcast-group"><p class="podcast-group-title">Ta LVB</p><div class="podcast-empty">Choisis ta langue vivante B dans Réglages → Parcours pour afficher les chaînes adaptées.</div></div>');
 }
-function applyAcademicTrack(){const cfg=programDetails[data.academicTrack];subjects=[...new Set((cfg?cfg.subjects.slice():baseSubjects.slice()).map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s))];["planSubject","errorSubject","workSubject","coachSubject"].forEach(id=>{const el=$("#"+id);if(!el)return;const previous=el.value,isCoach=id==="coachSubject";el.innerHTML=(isCoach?'<option value="auto">Choix automatique selon mes résultats</option>':"")+subjects.map(s=>'<option value="'+escapeHtml(s)+'">'+escapeHtml(s)+'</option>').join("")+(id==="planSubject"?'<option value="Autres">Autres</option>':"");if(isCoach&&previous==="auto")el.value="auto";else if(subjects.includes(previous)||id==="planSubject"&&previous==="Autres")el.value=previous;});const p=$("#profileTrack");if(p)configureAcademicPicker("profile",data.academicCategory||academicCategoryForLegacyTrack(data.academicTrack),data.academicClass||(data.academicTrack||""));const l=$("#profileLvb");if(l)l.value=data.lvb||"";const ew=$("#ecgOptionWrap"),eo=$("#profileEcgOption");if(ew)ew.classList.toggle("hidden",!String(data.academicTrack||"").startsWith("ECG"));if(eo)eo.value=data.ecgOption==="HGG"?"HGG":"ESH";renderProgramSummary();renderPodcastRecommendations();}
-function renderProgramSummary(){const cfg=programDetails[data.academicTrack],target=$("#programSummary"),classLabel=$("#profileTrack")?.selectedOptions?.[0]?.textContent||data.academicClass||data.academicTrack;if(target)target.innerHTML=cfg?'<p><strong>Parcours : '+cfg.label+'</strong></p><p class="muted tiny">'+escapeHtml(cfg.focus)+'</p><ul>'+cfg.axes.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul><p class="tiny muted">Repères pédagogiques généraux, à affiner selon la progression de ton établissement.</p>':data.academicCategory&&data.academicClass?'<p><strong>Parcours enregistré : '+escapeHtml(data.academicCategory)+' · '+escapeHtml(classLabel)+'</strong></p><p class="muted tiny">La sélection de formation est disponible. Les matières et contenus pédagogiques spécifiques à cette filière seront ajoutés progressivement.</p>':'<p class="muted">Renseigne ta classe dans Réglages pour afficher les matières et les axes de travail adaptés à ton parcours.</p>';const home=$("#homeProgramNotice");if(home)home.classList.toggle("hidden",!!cfg);}
+function applyAcademicTrack(){
+ const track=currentAcademicClass(),cfg=programDetails[track];
+ subjects=[...new Set((cfg?cfg.subjects.slice():baseSubjects.slice()).map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s))];
+ ["planSubject","errorSubject","workSubject","coachSubject"].forEach(id=>{
+  const el=$("#"+id);if(!el)return;
+  const previous=el.value,isCoach=id==="coachSubject";
+  el.innerHTML=(isCoach?'<option value="auto">Choix automatique selon mes résultats</option>':"")+subjects.map(s=>'<option value="'+escapeHtml(s)+'">'+escapeHtml(s)+'</option>').join("")+(id==="planSubject"?'<option value="Autres">Autres</option>':"");
+  if(isCoach&&previous==="auto")el.value="auto";
+  else if(subjects.includes(previous)||id==="planSubject"&&previous==="Autres")el.value=previous;
+ });
+ const p=$("#profileTrack");
+ if(p)configureAcademicPicker("profile",data.academicCategory||academicCategoryForLegacyTrack(data.academicTrack),track);
+ const l=$("#profileLvb");if(l)l.value=data.lvb||"";
+ const ew=$("#ecgOptionWrap"),eo=$("#profileEcgOption");
+ if(ew)ew.classList.toggle("hidden",!track.startsWith("ECG"));
+ if(eo)eo.value=data.ecgOption==="HGG"?"HGG":"ESH";
+ renderProgramSummary();renderPodcastRecommendations();
+}
+function renderProgramSummary(){
+ const cfg=programDetails[currentAcademicClass()],target=$("#programSummary");
+ const classLabel=$("#profileTrack")?.selectedOptions?.[0]?.textContent||data.academicClass||data.academicTrack;
+ if(!target)return;
+ if(!cfg){
+  target.innerHTML='<p class="muted">Renseigne ta classe dans Réglages pour afficher les matières et les axes de travail adaptés à ton parcours.</p>';
+  return;
+ }
+ const modules=cfg.modules||{};
+ const subjectContent=cfg.subjects.map(subject=>{
+  const name=(subject==="LVB"||subject==="Espagnol")?lvbSubjectName(data.lvb):subject==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):subject;
+  const topics=modules[name]||modules[subject]||[];
+  return '<details class="curriculum-subject"><summary><strong>'+escapeHtml(name)+'</strong><span class="tiny muted">'+topics.length+' repères</span></summary>'+(topics.length?'<ul>'+topics.map(topic=>'<li>'+escapeHtml(topic)+'</li>').join("")+'</ul>':'<p class="tiny muted">Contenu détaillé à compléter selon le référentiel et les options de ton établissement.</p>')+'</details>';
+ }).join("");
+ target.innerHTML='<p><strong>Parcours : '+escapeHtml(cfg.label)+'</strong></p><p class="muted tiny">'+escapeHtml(cfg.focus)+'</p><h3>Axes de formation</h3><ul>'+cfg.axes.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul><h3>Matières et repères de programme</h3>'+subjectContent+'<p class="tiny muted">'+escapeHtml(window.CPGE_CURRICULA?.notice||"Repères pédagogiques généraux, à adapter à la progression de ton établissement.")+'</p><p class="tiny"><a href="#curriculumSources" onclick="document.getElementById(\'curriculumSources\')?.scrollIntoView({behavior:\'smooth\'});return false">Voir les sources de référence</a></p>';
+}
+function renderCurriculumSources(){
+ const target=$("#curriculumSources");if(!target)return;
+ const sources=window.CPGE_CURRICULA?.sources||[];
+ target.innerHTML='<strong>Références pédagogiques</strong><ul>'+sources.map(s=>'<li><a href="'+escapeHtml(s.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.name)+'</a></li>').join("")+'</ul>';
+}
 
 const defaultTasks=[["Droit","30 min : notions, qualification juridique et cas pratique"],["Économie","30 min : mécanismes, analyse et actualité économique"],["Management","30 min : diagnostic, décisions et applications"],["Anglais","30 min : vocabulaire, grammaire ou expression"],["LVB","25 min : compréhension et expression"],["Lettres et Philosophie","25 min : problématique, argumentation et références"],["Mathématiques","30 min : exercices, calcul et méthodes"]];
 let data=load();
@@ -2054,16 +2088,31 @@ if(saveAcademicTrackButton)saveAcademicTrackButton.addEventListener("click",()=>
  const category=$("#profileCategory")?.value||"",track=$("#profileTrack")?.value||"",lvb=$("#profileLvb")?.value||"",option=$("#profileEcgOption")?.value||"ESH",status=$("#profileTrackStatus");
  if(!category||!track||!lvb){if(status)status.textContent="Choisis ta catégorie, ta classe et ta langue vivante B avant d’enregistrer.";return}
  const legacyTrack=category==="CPGE"?track:"";
+ const previousClass=currentAcademicClass();
  const changed=category!==data.academicCategory||track!==data.academicClass||legacyTrack!==data.academicTrack||lvb!==data.lvb||(track.startsWith("ECG")&&option!==data.ecgOption);
+ const objectivesWereGenerated=Array.isArray(data.dailyObjectives)&&data.dailyObjectives.every(o=>String(o.id||"").startsWith("daily-default-"));
  data.academicCategory=category;data.academicClass=track;data.academicTrack=legacyTrack;data.lvb=lvb;data.ecgOption=track.startsWith("ECG")?option:"ESH";
- applyAcademicTrack();save();renderTasks();renderStats();renderCards();renderSchoolTools();
+ applyAcademicTrack();
+ if(changed&&objectivesWereGenerated){
+  data.dailyObjectives=tasksForTrack().map((t,i)=>({id:"daily-default-"+i,subject:t[0],minutes:Number((String(t[1]).match(/\d+/)||[])[0])||30}));
+  data.taskChecksByDay={};data.checked=[];data.day=today();
+ }
+ save();renderTasks();renderStats();renderCards();renderSchoolTools();
  if(status)status.textContent=changed?"Ton parcours scolaire a été enregistré. Les matières et contenus ont été actualisés.":"Ton parcours scolaire est déjà à jour.";
  if(typeof loadDailyNews==="function")loadDailyNews(true);
 });
 
 
 function today(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function tasksForTrack(){return data.academicTrack==="ECG1"||data.academicTrack==="ECG2"?[["Mathématiques","45 min : exercices et méthodes"],[data.ecgOption==="HGG"?"HGG":"ESH","30–45 min : notions, repères et analyse"],["Anglais","30 min : grammaire ou expression"],["Culture générale","30 min : problématique et argumentation"],[lvbSubjectName(data.lvb),"25 min : compréhension et expression"]]:defaultTasks.map(t=>t[0]==="LVB"?[lvbSubjectName(data.lvb),t[1]]:t)}
+function tasksForTrack(){
+ const cfg=programDetails[currentAcademicClass()];
+ if(!cfg)return defaultTasks.map(t=>t[0]==="LVB"?[lvbSubjectName(data.lvb),t[1]]:t);
+ return cfg.subjects.map(subject=>{
+  const name=(subject==="LVB"||subject==="Espagnol")?lvbSubjectName(data.lvb):subject==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):subject;
+  const minutes=/Mathématiques|Physique|Chimie|Biologie|Géologie|Comptabilité|Programmation|Développement|Droit|Finance/.test(name)?40:30;
+  return [name,minutes+" min : "+(cfg.modules?.[name]?.[0]||"notions, méthodes et exercices")];
+ });
+}
 function orderedTasksForToday(){let tasks=(data.dailyObjectives||[]).map(o=>[o.subject,o.minutes+" min de révision",o.id]),prefs=data.goalQuiz||{},order=[prefs.first,prefs.second].filter(Boolean);return tasks.sort((a,b)=>{let ai=order.indexOf(a[0]),bi=order.indexOf(b[0]);return (ai<0?99:ai)-(bi<0?99:bi)})}
 function ensureDailyObjectives(){if(Array.isArray(data.dailyObjectives))return;data.dailyObjectives=tasksForTrack().map((t,i)=>({id:"daily-default-"+i,subject:t[0],minutes:Number((String(t[1]).match(/\d+/)||[])[0])||30}));save()}
 function renderDailyObjectiveEditor(){const select=$("#dailyObjectiveSubject"),choices=$("#dailyObjectiveSubjectChoices"),list=$("#dailyObjectiveEditorList");if(!select||!choices||!list)return;const previous=select.value;select.value=subjects.includes(previous)?previous:(subjects[0]||"");choices.innerHTML=subjects.map(s=>'<button type="button" class="daily-subject-choice'+(s===select.value?' selected':'')+'" data-daily-subject="'+escapeHtml(s)+'">'+escapeHtml(s)+'</button>').join("");choices.querySelectorAll("[data-daily-subject]").forEach(b=>b.onclick=()=>{select.value=b.dataset.dailySubject;choices.querySelectorAll(".daily-subject-choice").forEach(x=>x.classList.toggle("selected",x===b))});list.innerHTML=(data.dailyObjectives||[]).map(o=>'<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><span><strong style="color:#000!important;-webkit-text-fill-color:#000!important">'+escapeHtml(o.subject)+'</strong><small class="muted" style="display:block;color:#000!important;-webkit-text-fill-color:#000!important">'+Number(o.minutes)+' min</small></span><button class="btn" type="button" data-remove-daily-objective="'+escapeHtml(o.id)+'">Supprimer</button></div>').join("")||'<p class="tiny muted">Aucun objectif. Ajoute une matière pour commencer.</p>';list.querySelectorAll("[data-remove-daily-objective]").forEach(b=>b.onclick=()=>{const removedId=b.dataset.removeDailyObjective;data.dailyObjectives=data.dailyObjectives.filter(o=>String(o.id)!==removedId);Object.keys(data.taskChecksByDay||{}).forEach(day=>{const checks=data.taskChecksByDay[day];if(Array.isArray(checks))data.taskChecksByDay[day]=checks.filter(id=>String(id)!==removedId)});data.checked=(data.dailyObjectives||[]).map((o,i)=>((data.taskChecksByDay||{})[today()]||[]).includes(o.id)?i:-1).filter(i=>i>=0);save();renderDailyObjectiveEditor();renderTasks()})}
@@ -2519,7 +2568,9 @@ function schoolDataInit(){
  schoolNames.forEach(n=>{if(!data.schoolPreferences.includes(n))data.schoolPreferences.push(n)});
 }
 function schoolSubjectsForTrack(){
- const track=String(data.academicTrack||"ECT1");
+ const track=currentAcademicClass();
+ const cfg=programDetails[track];
+ if(cfg&&!["ECT1","ECT2","ECG1","ECG2"].includes(track))return cfg.subjects.map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s);
  const isEcg=track.startsWith("ECG");
  return (isEcg?schoolSubjectSets.ECG:schoolSubjectSets.ECT).map(s=>s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s==="LVB"?lvbSubjectName(data.lvb):s);
 }
@@ -3258,8 +3309,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.04.04.00";
-const BETA_BUILD_ID="beta-2026-12-28-26";
+const BETA_VERSION="1.05.00.00";
+const BETA_BUILD_ID="beta-2026-12-28-27";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
