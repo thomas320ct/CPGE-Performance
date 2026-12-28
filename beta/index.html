@@ -2610,7 +2610,7 @@ let schoolCriteriaDraft=null;
 
 function isCommerceSchoolTrack(category=data.academicCategory,track=currentAcademicClass()){
  const t=String(track||""),c=String(category||"");
- if(c==="CPGE")return /^(ECT|ECG)[12]$/.test(t)||/^(A-L|BL)[12]$/.test(t)||/^D[12]-[12]$/.test(t)||/^(MP|MPI|PC|PSI|PT|BCPST|TB|TPC|TSI|ATS-SCI|MPSI|MP2I|PCSI|PTSI)/.test(t);
+ if(c==="CPGE")return /^(ECT|ECG)[12]$/.test(t)||/^(A-L|BL)[12]$/.test(t)||/^D[12]-[12]$/.test(t);
  if(c==="BUT")return /^BUT[123]-(GEA|GACO|TC|GEMA)$/.test(t);
  if(c==="BTS")return /^BTS-(CG|MCO|NDRC|GPME|SAM)[12]$/.test(t);
  if(c==="LICENCE")return /^LIC-(EG|AES)[123]$/.test(t);
@@ -2740,12 +2740,6 @@ function schoolConcoursConfig(){
   {name:"KEDGE",route:"ECRICOME Littéraires — BL-SES",coeffs:{"Composition française ECRICOME":7,"Composition philosophie ECRICOME":5,"Histoire contemporaine ECRICOME":5,"Mathématiques ECRICOME":7,"Sciences sociales ECRICOME":6}},
   {name:"NEOMA",route:"ECRICOME Littéraires — BL-SES",coeffs:{"Composition française ECRICOME":7,"Composition philosophie ECRICOME":5,"Histoire contemporaine ECRICOME":4,"Mathématiques ECRICOME":7,"Sciences sociales ECRICOME":7}}
  ]};
- if(/^(MP|MPI|PC|PSI|PT|BCPST|TB|TPC|TSI|ATS-SCI)/.test(track)){
-  const schools=ecricome("ECRICOME Scientifiques");
-  const edhecEligible=/^(MP|MPI|PC|PSI|PT|BCPST|TSI)$/.test(track);
-  if(edhecEligible)schools.splice(0,0,edhec);
-  return {title:"Écoles de management accessibles par les concours scientifiques",subjects:["Dossier académique ECRICOME","Test logique ECRICOME","Test anglais ECRICOME"].concat(edhecEligible?["Épreuve au choix EDHEC","Synthèse EDHEC","LVA EDHEC"]:[]),note:"ECRICOME Scientifiques ouvre cinq écoles. EDHEC Pré-Master est ajouté uniquement pour les filières explicitement éligibles. Le dossier académique repose sur plusieurs relevés et les tests sont des scores standardisés, pas des notes sur 20. Les équivalents /20 saisis servent à une simulation indicative, pas à reproduire le calcul officiel.",schools:schools};
- }
  return null;
 }
 function schoolSubjectsForTrack(){
@@ -3815,8 +3809,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.20.00.00";
-const BETA_BUILD_ID="beta-2026-12-28-57";
+const BETA_VERSION="1.21.00.00";
+const BETA_BUILD_ID="beta-2026-12-28-58";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
