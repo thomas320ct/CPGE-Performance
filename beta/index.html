@@ -3869,11 +3869,11 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
       if(!response.ok)throw new Error("Le serveur est inaccessible. Vérifie ta connexion puis réessaie.");
       const html=await response.text();
       const key=isBeta?"BETA_BUILD_ID":"APP_BUILD_ID";
-      const match=html.match(new RegExp("const\\s+"+key+"\\s*=\\s*[\"']([^\"']+)[\"']"));
+      const match=html.match(new RegExp("const\s+"+key+"\s*=\s*[\"']([^\"']+)[\"']"));
       if(!match)throw new Error("Impossible de lire la version publiée.");
       const remoteBuild=match[1];
        const versionKey=isBeta?"BETA_VERSION":"APP_VERSION";
-       const versionMatch=html.match(new RegExp("const\\s+"+versionKey+"\\s*=\\s*\"([^\"]+)\""));
+       const versionMatch=html.match(new RegExp("const\s+"+versionKey+"\s*=\s*\"([^\"]+)\""));
        const remoteVersion=versionMatch?versionMatch[1]:currentVersion;
       const reg=await navigator.serviceWorker.register("./sw.js?build="+encodeURIComponent(remoteBuild),{updateViaCache:"none"});
       appRegistration=reg;
@@ -3917,21 +3917,20 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
   const setStatus=(message)=>{if(status)status.textContent=message;};
   const getCurrentBuild=()=>{
     const source=[...document.scripts].map(s=>s.textContent||"").join("\n");
-    return source.match(/const\\s+BETA_BUILD_ID\\s*=\\s*["']([^"']+)["']/)?.[1]||"";
+    return source.match(/const\s+BETA_BUILD_ID\s*=\s*["']([^"']+)["']/)?.[1]||"";
   };
   const getRemote=async()=>{
     const response=await fetch("./?updateRepair="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache","Pragma":"no-cache"}});
     if(!response.ok)throw new Error("Le serveur est inaccessible. Vérifie ta connexion puis réessaie.");
     const html=await response.text();
-    const build=html.match(/const\\s+BETA_BUILD_ID\\s*=\\s*["']([^"']+)["']/)?.[1];
-    const version=html.match(/const\\s+BETA_VERSION\\s*=\\s*["']([^"']+)["']/)?.[1]||"";
+    const build=html.match(/const\s+BETA_BUILD_ID\s*=\s*["']([^"']+)["']/)?.[1];
+    const version=html.match(/const\s+BETA_VERSION\s*=\s*["']([^"']+)["']/)?.[1]||"";
     if(!build)throw new Error("Impossible de lire la version publiée.");
     return {build,version};
   };
   const prepareWorker=async(build)=>{
     if(!("serviceWorker" in navigator))throw new Error("Les mises à jour ne sont pas prises en charge par ce navigateur.");
-    let reg=await navigator.serviceWorker.getRegistration("./");
-    reg=await navigator.serviceWorker.register("./sw.js?build="+encodeURIComponent(build),{updateViaCache:"none"});
+    const reg=await navigator.serviceWorker.register("./sw.js?build="+encodeURIComponent(build),{updateViaCache:"none"});
     await reg.update();
     if(reg.installing){
       const worker=reg.installing;
