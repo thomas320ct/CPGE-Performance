@@ -2006,6 +2006,12 @@ function renderPodcastRecommendations(){
 function applyAcademicTrack(){
  const track=currentAcademicClass(),cfg=programDetails[track];
  subjects=[...new Set((cfg?cfg.subjects.slice():baseSubjects.slice()).map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s).filter(Boolean))];
+ // Écarte les priorités qui ne correspondent plus à la formation sélectionnée.
+ if(data.goalQuiz){
+  if(!subjects.includes(data.goalQuiz.first))data.goalQuiz.first=subjects[0]||"";
+  if(!subjects.includes(data.goalQuiz.second)||data.goalQuiz.second===data.goalQuiz.first)data.goalQuiz.second="";
+ }
+ if(data.settings?.priority&&!subjects.includes(data.settings.priority)&&data.settings.priority!=="Méthode de travail")delete data.settings.priority;
  const priority=$("#priority");
  if(priority){
   const previous=priority.value;
@@ -2105,11 +2111,22 @@ if(saveAcademicTrackButton)saveAcademicTrackButton.addEventListener("click",()=>
  const objectivesWereGenerated=Array.isArray(data.dailyObjectives)&&data.dailyObjectives.every(o=>String(o.id||"").startsWith("daily-default-"));
  data.academicCategory=category;data.academicClass=track;data.academicTrack=legacyTrack;data.lvb=lvb;data.ecgOption=track.startsWith("ECG")?option:"ESH";
  applyAcademicTrack();
- if(changed&&objectivesWereGenerated){
-  data.dailyObjectives=tasksForTrack().map((t,i)=>({id:"daily-default-"+i,subject:t[0],minutes:Number((String(t[1]).match(/\d+/)||[])[0])||30}));
-  data.taskChecksByDay={};data.checked=[];data.day=today();
+ if(changed){
+  if(objectivesWereGenerated||!Array.isArray(data.dailyObjectives)){
+   data.dailyObjectives=tasksForTrack().map((t,i)=>({id:"daily-default-"+i,subject:t[0],minutes:Number((String(t[1]).match(/\d+/)||[])[0])||30}));
+   data.taskChecksByDay={};data.checked=[];data.day=today();
+  }else{
+   // Conserve les objectifs personnalisés encore valables et retire ceux de l'ancienne formation.
+   data.dailyObjectives=data.dailyObjectives.filter(o=>subjects.includes(o.subject));
+   if(!data.dailyObjectives.length)data.dailyObjectives=tasksForTrack().map((t,i)=>({id:"daily-default-"+i,subject:t[0],minutes:Number((String(t[1]).match(/\d+/)||[])[0])||30}));
+   const validObjectiveIds=new Set(data.dailyObjectives.map(o=>String(o.id)));
+   Object.keys(data.taskChecksByDay||{}).forEach(day=>{
+    if(Array.isArray(data.taskChecksByDay[day]))data.taskChecksByDay[day]=data.taskChecksByDay[day].filter(id=>validObjectiveIds.has(String(id)));
+   });
+   data.checked=(data.taskChecksByDay?.[today()]||[]).map(id=>data.dailyObjectives.findIndex(o=>String(o.id)===String(id))).filter(i=>i>=0);
+  }
  }
- save();renderTasks();renderStats();renderCards();renderSchoolTools();
+ save();renderGoalQuiz();renderTasks();renderStats();renderCards();renderSchoolTools();
  if(status)status.textContent=changed?"Ton parcours scolaire a été enregistré. Les matières et contenus ont été actualisés.":"Ton parcours scolaire est déjà à jour.";
  if(typeof loadDailyNews==="function")loadDailyNews(true);
 });
@@ -3326,8 +3343,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.08.00.05";
-const BETA_BUILD_ID="beta-2026-12-28-34";
+const BETA_VERSION="1.08.00.06";
+const BETA_BUILD_ID="beta-2026-12-28-35";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
