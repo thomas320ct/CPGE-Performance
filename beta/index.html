@@ -2715,8 +2715,8 @@ function scienceConcoursConfig(track){
  const tsiW=[[8,10,8,9,4,4,2,15],[5,5,3,4,5,3,0,5],[6,6,6,6,6,4,0,6],[10,12,8,9,3,4,0,12],[10,10,6,9,5,6,2,12],[6,4,4,0,2,2,0,8],[6,4,4,0,2,2,0,8],[7,7,6,6,4,3,2,7],[8,10,12,7,8,7,0,8],[3,3,0,2,2,2,0,4],[8,10,8,9,4,4,2,15],[5,5,2,4,2,3,0,3],[4,4,3,4,6,3,0,5],[8,4,6,4,3,4,0,8],[2,2,1,2,2,2,0,4],[4,2,3,2,3,2,1,4],[4,4,4,4,4,4,4,4],[8,10,8,9,4,4,2,15],[8,6,6,6,4,4,1,12],[4,2,3,2,3,2,0,4],[8,10,8,9,4,4,2,15],[2,2,2,2,2,2,0,2],[3,3,0,2,2,2,0,4],[6,6,4,7,2,4,0,16]];
  const bcp=["Biologie — synthèse","SVT — documents","Méthodes de calcul et raisonnement","Modélisation mathématique et informatique","Chimie","Physique","Humanités","Anglais"];
  const tb=["SVT","Biotechnologies","Méthodes de calcul et raisonnement","Algorithmique et informatique","Physique-Chimie","Composition de français","Anglais"];
- const pt=["Mathématiques A","Mathématiques B","Mathématiques C","Physique A","Physique B","Informatique","Modélisation","Français A","Français B","LVA","LVB","Sciences industrielles A","Sciences industrielles B","Sciences industrielles C"];
- const ptEntry=(name,values)=>make(name,"Banque PT 2027 — coefficients écrits propres",pt,values,[]);
+ const pt=["Mathématiques A","Mathématiques B","Mathématiques C","Physique A","Physique B","Informatique et modélisation","Français A","Français B","LVA","LVB","Sciences industrielles A","Sciences industrielles B","Sciences industrielles C"];
+ const ptEntry=(name,values)=>make(name,"Banque PT 2027 — coefficients écrits officiels, épreuves d’admission exclues",pt,values,[]);
  const common="Session 2027 — coefficients écrits officiels. Les moyennes sont calculées par concours et restent indicatives : elles ne constituent pas un classement de sélectivité et ne sont pas parfaitement comparables entre banques aux épreuves différentes. Les oraux, le TIPE et les dossiers sont exclus. La LVB facultative est traitée comme un bonus au-dessus de 10/20, sauf lorsqu’elle est obligatoire. Pour X-ENS MP/MPI/PC/PSI, seuls les écrits d’admissibilité sont simulés ; les épreuves écrites d’admission étoilées sont exclues.";
  const xMPKeys=["Mathématiques A X-ENS","Mathématiques B X-ENS","Physique X-ENS","Physique-SI X-ENS","Français X-ENS","LVA X-ENS"];
  const xMPInfoKeys=["Mathématiques A X-ENS","Mathématiques B X-ENS","Physique X-ENS","Informatique A X-ENS","Français X-ENS","LVA X-ENS"];
@@ -2854,49 +2854,51 @@ function scienceConcoursConfig(track){
  if(t==="ATS-GC")return config("ATS Génie civil",["Anglais ATS","Français ATS","Mathématiques ATS","Génie civil ATS","Sciences physiques ATS"],[make("Concours ATS — Génie civil","Banque ATS 2027 — Génie civil",["Anglais ATS","Français ATS","Mathématiques ATS","Génie civil ATS","Sciences physiques ATS"],[2,2,3,4,3],[])],"Banque ATS 2027, filière Génie civil. Écrits : anglais (2), français (2), mathématiques (3), génie civil (4), sciences physiques (3). Les oraux et sélections spécifiques par école ne sont pas inclus.");
  if(t==="ATS-SCI")return config("ATS Ingénierie industrielle",atsKeys,[make("Concours ATS — Ingénierie industrielle","Banque ATS 2027 — Ingénierie industrielle",atsKeys,[2,2,3,4,3],[])],"Banque ATS 2027, filière Ingénierie industrielle. Écrits : anglais (2), français (2), mathématiques (3), sciences industrielles (4), sciences physiques (3). Les oraux et sélections spécifiques par école ne sont pas inclus.");
  if(t==="PT")return config("PT",pt,[
- ptEntry("Concours Centrale-Supélec",[8,8,8,8,8,10,0,0,17,11,0,16,6,0]),
- ptEntry("Concours commun Mines-Ponts",[0,3,4,4,3,1,0,0,5,3,0,4,0,2]),
- ptEntry("Concours commun Arts et Métiers",[0,4,4,4,4,4,5,0,0,0,4,3,4,4]),
- ptEntry("Concours commun INP / CCINP",[0,8,7,8,6,4,5,0,4,2,2,7,4,3]),
- ptEntry("École Polytechnique",[6,0,6,6,0,4,0,4,0,0,0,10,0,0]),
- ptEntry("Concours Mines-Télécom",[0,3,4,4,3,2,0,0,5,3,0,6,0,0]),
- ptEntry("BULDERS — Concours Avenir Prépas",[2,0,2,4,0,4,0,0,3,3,0,4,0,0]),
- ptEntry("ESIX Normandie — Concours Polytech",[0,0,3,3,0,2,0,2,2,0,2,2,0,0]),
- ptEntry("Aflokkat — MIRA",[3,0,3,3,0,4,0,0,2,2,0,3,3,0]),
- ptEntry("3iL Ingénieurs",[5,5,0,3,0,5,0,3,0,3,0,2,2,0]),
- ptEntry("Centrale Lyon ENISE",[0,3,3,3,0,3,0,0,4,0,3,3,3,0]),
- ptEntry("EFREI",[3,0,3,4,0,4,0,0,3,3,0,4,0,0]),
- ptEntry("CESI École d’ingénieurs",[2,0,2,4,0,4,0,0,3,3,0,4,0,0]),
- ptEntry("ECAM-EPMI",[3,0,2,3,0,3,0,0,3,2,0,2,2,0]),
- ptEntry("ECAM Louis de Broglie",[4,0,2,3,0,3,0,0,3,3,0,4,3,0]),
- ptEntry("EIL Côte d’Opale",[5,0,0,5,0,5,0,0,4,4,0,5,0,0]),
- ptEntry("EIA Béthune",[5,0,0,5,0,4,0,0,4,4,0,5,0,0]),
- ptEntry("EIJV Amiens",[3,0,3,4,0,4,0,0,3,3,0,4,0,0]),
- ptEntry("ELISA Aerospace",[3,0,3,4,0,4,0,0,3,3,0,4,0,0]),
- ptEntry("ESAIP",[4,0,0,4,0,4,0,0,0,3,2,3,2,0]),
- ptEntry("ENSAIT Roubaix",[5,0,4,5,5,4,0,6,0,3,2,4,2,0]),
- ptEntry("ENSISA Mulhouse",[0,8,7,8,6,4,0,5,4,2,2,7,4,3]),
- ptEntry("ENSM Nantes",[0,3,0,3,0,2,0,0,4,4,0,2,2,0]),
- ptEntry("ICAM Strasbourg",[3,0,2,3,0,4,0,0,2,1,0,3,2,0]),
- ptEntry("Lorraine INP — ENSTIB",[1,1,1,2,1,1,0,0,2,2,0,1,1,1]),
- ptEntry("École supérieure du bois — ESB",[2,1,2,3,2,2,0,4,0,3,0,2,2,1]),
- ptEntry("ESEO",[5,0,5,5,0,5,0,0,2,3,0,5,0,0]),
- ptEntry("ESIEE Paris",[3,0,3,3,0,3,0,0,2,3,0,3,0,0]),
- ptEntry("ESFF Sèvres",[2,0,3,2,3,1,0,2,2,3,1,0,3,3]),
- ptEntry("ESTIA Bidart",[5,0,0,5,0,5,0,5,0,0,5,5,0,0]),
- ptEntry("ESTP",[0,3,3,5,0,5,0,0,2,2,0,5,0,0]),
- ptEntry("Grenoble INP — Génie industriel",[0,8,7,8,6,4,0,5,4,2,2,7,4,3]),
- ptEntry("ENIT Tarbes — UTTOP",[0,6,6,6,0,2,0,0,7,0,6,5,5,5]),
- ptEntry("ISEN Méditerranée",[6,6,6,4,0,4,0,3,0,3,0,2,2,0]),
- ptEntry("ISEN Ouest",[3,3,3,4,0,4,0,0,3,3,0,4,0,0]),
- ptEntry("Isep Paris",[3,2,0,4,0,5,0,2,0,2,1,3,3,0]),
- ptEntry("ISMANS CESI",[2,0,2,4,0,4,0,0,3,3,0,4,0,0]),
- ptEntry("IMT Nord Europe",[5,5,5,0,5,0,0,0,2,3,3,3,2,0]),
- ptEntry("JUNIA HEI / ISEN",[5,0,0,5,0,5,0,5,0,5,0,5,0,0]),
- ptEntry("PAOLI TECH",[0,4,4,4,4,4,0,5,0,0,4,3,4,4]),
- ptEntry("UniLaSalle Amiens",[3,0,2,3,0,3,0,0,3,2,0,2,2,0]),
- ptEntry("UniLaSalle Beauvais",[3,0,2,3,0,3,0,0,3,2,0,2,2,0])
- ],"Banque PT 2027 : coefficients écrits individualisés par concours et par école. Les épreuves écrites de langue A et B sont prises en compte selon les coefficients affichés ; l’épreuve orale facultative de langue, les oraux, les TP et le TIPE sont exclus. Les épreuves écrites marquées d’un astérisque comme comptant à l’admission sont exclues de la moyenne d’admissibilité simulée. Le Groupe INSA n’est pas simulé ici : son règlement renvoie à des coefficients propres par domaine, qui ne sont pas intégrés à la grille Banque PT consultée. Les ENS ne sont pas incluses car cette liste est limitée aux écoles d’ingénieurs.");
+ ptEntry("Concours Centrale-Supélec",[8,8,8,8,8,10,0,17,11,0,16,6,0]),
+ ptEntry("Concours commun Mines-Ponts",[0,3,4,4,3,1,0,5,3,0,4,0,2]),
+ ptEntry("Concours commun Arts et Métiers",[0,4,4,4,4,4,5,0,0,4,3,4,4]),
+ ptEntry("Concours commun INP / CCINP",[0,8,7,8,6,4,5,4,2,2,7,4,3]),
+ ptEntry("ENS Paris-Saclay",[3,0,3,3,2,2,0,0,0,0,3,2,2]),
+ ptEntry("ENS Rennes",[3,0,3,3,2,2,0,0,0,0,4,3,3]),
+ ptEntry("École Polytechnique",[6,0,6,6,0,4,4,0,0,0,10,0,0]),
+ ptEntry("Concours Polytech — ESIX Normandie",[0,0,3,3,0,2,0,2,2,0,2,2,0]),
+ ptEntry("Concours Mines-Télécom",[0,3,4,4,3,2,0,5,3,0,6,0,0]),
+ ptEntry("Concours Avenir Prépas — BUILDERS",[2,0,2,4,0,4,0,3,3,0,4,0,0]),
+ ptEntry("Aflokkat — MIRA",[3,0,3,3,0,0,0,2,2,0,3,3,0]),
+ ptEntry("3iL Ingénieurs",[5,5,0,3,0,5,3,0,3,0,2,2,0]),
+ ptEntry("Centrale Lyon ENISE",[0,3,3,3,0,3,0,4,0,3,3,3,0]),
+ ptEntry("EFREI Paris — Bordeaux",[3,0,3,4,0,4,0,3,3,0,4,0,0]),
+ ptEntry("CESI École d’ingénieurs",[2,0,2,4,0,4,0,3,3,0,4,0,0]),
+ ptEntry("ECAM-EPMI",[3,0,2,3,0,3,0,3,2,0,2,2,0]),
+ ptEntry("ECAM Louis de Broglie",[4,0,2,3,0,3,0,3,3,0,4,3,0]),
+ ptEntry("EIL Côte d’Opale",[5,0,0,5,0,5,0,4,4,0,5,0,0]),
+ ptEntry("EIA Béthune",[5,0,0,5,0,4,0,4,4,0,5,0,0]),
+ ptEntry("EIJV Amiens",[3,0,3,4,0,4,0,3,3,0,4,0,0]),
+ ptEntry("ELISA Aerospace",[3,0,3,4,0,4,0,3,3,0,4,0,0]),
+ ptEntry("ESAIP",[4,0,0,4,0,4,0,0,3,2,3,2,0]),
+ ptEntry("ENSAIT Roubaix",[5,0,4,5,5,4,6,0,3,2,4,2,0]),
+ ptEntry("ENSISA Mulhouse",[0,8,7,8,6,4,5,4,2,2,7,4,3]),
+ ptEntry("ENSM Nantes",[0,3,0,3,0,2,0,4,4,0,2,2,0]),
+ ptEntry("ICAM Strasbourg",[3,0,2,3,0,4,0,2,1,0,3,2,0]),
+ ptEntry("Lorraine INP — ENSTIB",[1,1,1,2,1,1,2,2,2,0,1,1,1]),
+ ptEntry("École supérieure du bois — ESB Nantes",[2,1,2,3,2,2,4,0,3,0,2,2,1]),
+ ptEntry("ESEO",[5,0,5,5,0,5,0,2,3,0,5,0,0]),
+ ptEntry("ESIEE Paris",[3,0,3,3,0,3,0,2,3,0,3,0,0]),
+ ptEntry("ESFF Sèvres",[2,0,3,2,3,1,2,2,3,1,0,3,3]),
+ ptEntry("ESTIA Bidart",[5,0,0,5,0,5,5,0,0,5,5,0,0]),
+ ptEntry("ESTP",[0,3,3,5,0,5,0,2,2,0,5,0,0]),
+ ptEntry("Grenoble INP — Génie industriel",[0,8,7,8,6,4,5,4,2,2,7,4,3]),
+ ptEntry("ENIT Tarbes — UTTOP",[0,6,6,6,0,2,0,7,0,6,5,5,5]),
+ ptEntry("ISEN Yncréa Méditerranée",[6,6,6,4,0,4,3,0,3,0,2,2,0]),
+ ptEntry("ISEN Yncréa Ouest",[3,3,3,4,0,4,0,3,3,0,4,0,0]),
+ ptEntry("Isep Paris",[3,2,0,4,0,5,2,0,2,1,3,3,0]),
+ ptEntry("ISMANS CESI",[2,0,2,4,0,4,0,3,3,0,4,0,0]),
+ ptEntry("IMT Nord Europe",[5,5,5,0,5,0,0,2,3,3,3,2,0]),
+ ptEntry("JUNIA HEI / ISEN",[5,0,0,5,0,5,5,0,5,0,5,0,0]),
+ ptEntry("PAOLI TECH",[0,4,4,4,4,4,5,0,0,4,3,4,4]),
+ ptEntry("UniLaSalle Amiens",[3,0,2,3,0,3,0,3,2,0,2,2,0]),
+ ptEntry("UniLaSalle Beauvais",[3,0,2,3,0,3,0,3,2,0,2,2,0])
+ ],"Banque PT 2027 : 13 épreuves écrites. « Informatique et Modélisation » est une seule épreuve, regroupée ici dans une seule matière. Les coefficients sont individualisés par concours et par école, d’après la notice officielle 2027. Les épreuves écrites marquées d’un astérisque comme comptant uniquement pour l’admission sont exclues de la moyenne d’admissibilité simulée : français B pour Arts et Métiers, français B et LVA pour les ENS Paris-Saclay et Rennes, LVA pour Polytechnique. Les oraux, TP et TIPE sont exclus. Le Groupe INSA n’est pas simulé ici : sa grille écrite est organisée par domaine et distincte de la Banque PT.");
  return null;
 }
 
@@ -4027,8 +4029,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.23.00.00";
-const BETA_BUILD_ID="beta-2026-12-28-63";
+const BETA_VERSION="1.23.01.00";
+const BETA_BUILD_ID="beta-2026-12-28-64";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
