@@ -2562,14 +2562,14 @@ const colorThemePicker=$("#colorThemeSelect");if(colorThemePicker){colorThemePic
 
 
 const schoolNames=["HEC Paris","ESSEC","ESCP","EDHEC","emlyon","SKEMA","Audencia","Grenoble EM (GEM)","NEOMA","KEDGE"];
-const schoolCriteria=[
+let schoolCriteria=[
 ["Réputation et excellence académique","Prestige, classements et reconnaissance du diplôme."],
 ["Débouchés, salaires et réseau","Insertion professionnelle, rémunération et force du réseau des diplômés."],
 ["Alternance et coût des études","Possibilité de suivre le cursus en alternance et coût restant à financer."],
 ["Ouverture et parcours académiques","International, échanges, doubles diplômes et spécialisations."],
 ["Vie étudiante et environnement","Vie associative, campus, ville, accompagnement et ambiance."]
 ];
-const schoolSpecialties=[
+let schoolSpecialties=[
  "Finance, audit et contrôle de gestion",
  "Conseil et stratégie",
  "Marketing, luxe et communication",
@@ -2605,6 +2605,47 @@ const schoolSubjectSets={
  TSI:["Mathématiques","Physique-chimie","Sciences industrielles","Informatique","Français","Anglais"]
 };
 let schoolCriteriaDraft=null;
+
+function isCommerceSchoolTrack(category=data.academicCategory,track=currentAcademicClass()){
+ const t=String(track||""),c=String(category||"");
+ if(c==="CPGE")return /^(ECT|ECG)[12]$/.test(t)||/^(A-L|BL)[12]$/.test(t)||/^D[12]-[12]$/.test(t);
+ if(c==="BUT")return /^BUT[123]-(GEA|GACO|TC|GEMA)$/.test(t);
+ if(c==="BTS")return /^BTS-(CG|MCO|NDRC|GPME|SAM)[12]$/.test(t);
+ if(c==="LICENCE")return /^LIC-(ECONOM|GESTION|AES)[123]$/.test(t);
+ if(c==="DCG")return /^(DCG[123]|DSCG[12])$/.test(t);
+ return false;
+}
+function schoolDimensionsForTrack(category=data.academicCategory,track=currentAcademicClass()){
+ const t=String(track||""),c=String(category||"");
+ const ect={specialties:["Finance, audit et contrôle de gestion","Conseil et stratégie","Marketing, luxe et communication","Entrepreneuriat et innovation","Data, IA et transformation digitale","Commerce international et géopolitique","Ressources humaines et management","Supply chain, achats et opérations"],criteria:[["Réputation et excellence académique","Reconnaissance du diplôme et niveau académique."],["Débouchés, salaires et réseau","Insertion, rémunération et réseau des diplômés."],["Alternance et coût des études","Alternance, frais de scolarité et reste à financer."],["Ouverture et parcours académiques","International, doubles diplômes et spécialisations."],["Vie étudiante et environnement","Campus, ville, associations et accompagnement."]]};
+ if(c==="CPGE"&&/^D1-/.test(t))return {specialties:["Finance et banque","Audit et expertise comptable","Droit des affaires","Conseil et stratégie","Management et entrepreneuriat","Ressources humaines","Affaires publiques et administration","Commerce international"],criteria:[["Équilibre droit-économie-management","Adéquation avec les enseignements et les acquis de D1."],["Concours et voies accessibles","Adéquation avec les concours et admissions réellement ouverts en D1."],["Débouchés et insertion","Secteurs professionnels, métiers et réseau."],["Alternance et coût des études","Possibilités d’apprentissage et coût restant à financer."],["Poursuite universitaire et doubles diplômes","Possibilités de poursuite en droit, économie et gestion."]]};
+ if(c==="CPGE"&&/^D2-/.test(t))return {specialties:["Économie et finance","Analyse économique et politiques publiques","Data et économétrie","Audit et contrôle de gestion","Conseil et stratégie","Management et entrepreneuriat","Banque et assurance","Commerce international"],criteria:[["Économie quantitative et gestion","Place des méthodes quantitatives, de l’économie et de la gestion."],["Concours et voies accessibles","Adéquation avec les concours et admissions réellement ouverts en D2."],["Débouchés et insertion","Secteurs professionnels, métiers et réseau."],["Alternance et coût des études","Possibilités d’apprentissage et coût restant à financer."],["Poursuite universitaire et doubles diplômes","Possibilités de poursuite en économie, finance et gestion."]]};
+ if(c==="CPGE"&&/^A-L/.test(t))return {specialties:["Conseil et stratégie","Marketing et communication","Management international","Ressources humaines","Culture et industries créatives","Affaires publiques","Entrepreneuriat","Commerce international"],criteria:[["Reconnaissance académique","Qualité et reconnaissance du diplôme."],["Voies d’admission adaptées à A/L","Prise en compte des concours et voies accessibles aux littéraires."],["Débouchés et insertion","Diversité des secteurs, métiers et réseau."],["Alternance et coût des études","Possibilités d’apprentissage et coût restant à financer."],["International et ouverture culturelle","Échanges, langues, doubles diplômes et campus."]]};
+ if(c==="CPGE"&&/^BL/.test(t))return {specialties:["Économie et finance","Data et économétrie","Conseil et stratégie","Marketing et études","Management international","Affaires publiques","Ressources humaines","Entrepreneuriat"],criteria:[["Excellence académique et quantitative","Qualité académique et place des méthodes quantitatives."],["Voies d’admission adaptées à B/L","Prise en compte des concours et voies accessibles aux B/L."],["Débouchés et insertion","Diversité des secteurs, métiers et réseau."],["Alternance et coût des études","Possibilités d’apprentissage et coût restant à financer."],["International et doubles diplômes","Échanges, langues et parcours internationaux."]]};
+ if(c==="BUT"&&/-(GEA|GACO|GEMA)$/.test(t))return {specialties:["Comptabilité et finance","Audit et contrôle de gestion","Conseil et stratégie","Management et entrepreneuriat","Ressources humaines","Marketing et commerce","Data et systèmes d’information","Achats et logistique"],criteria:[["Spécialisation et continuité du BUT","Adéquation avec les acquis du parcours et les spécialisations visées."],["Admissions parallèles et niveau requis","Voies AST accessibles après BUT2 ou BUT3 selon les écoles."],["Alternance et coût des études","Possibilités d’apprentissage et coût restant à financer."],["Débouchés, salaires et réseau","Insertion, rémunération et réseau des diplômés."],["International et parcours académiques","Échanges, doubles diplômes et spécialisations."]]};
+ if(c==="BUT"&&/-TC$/.test(t))return {specialties:["Marketing et stratégie commerciale","Vente et négociation","Commerce international","Communication et digital","Entrepreneuriat","Management","Achats et logistique","Data marketing"],criteria:[["Commerce et marketing","Adéquation des enseignements et spécialisations commerciales."],["Admissions parallèles et niveau requis","Voies AST accessibles après BUT2 ou BUT3 selon les écoles."],["Alternance et coût des études","Possibilités d’apprentissage et coût restant à financer."],["Débouchés, salaires et réseau","Insertion, rémunération et réseau des diplômés."],["International et parcours académiques","Échanges, doubles diplômes et spécialisations."]]};
+ if(c==="BTS"&&/-CG[12]$/.test(t)||c==="DCG")return {specialties:["Comptabilité et expertise comptable","Audit","Finance d’entreprise","Contrôle de gestion","Conseil et stratégie","Banque et assurance","Data financière","Entrepreneuriat"],criteria:[["Comptabilité-finance et continuité du cursus","Adéquation avec les acquis comptables, financiers et de gestion."],["Diplôme requis pour les admissions","Voies possibles après BTS, DCG ou DSCG selon le niveau demandé."],["Alternance et coût des études","Possibilités d’apprentissage et coût restant à financer."],["Débouchés et rémunération","Insertion, métiers financiers et réseau."],["Poursuites d’études et spécialisations","Possibilités en finance, audit, CCA et management."]]};
+ if(c==="BTS")return {specialties:["Marketing et stratégie commerciale","Vente et négociation","Management d’équipe","Commerce international","Communication et digital","Entrepreneuriat","Ressources humaines","Achats et logistique"],criteria:[["Continuité avec le BTS","Adéquation avec les compétences commerciales et managériales acquises."],["Diplôme requis pour les admissions","Voies possibles après BTS ou après une poursuite en bac+3."],["Alternance et coût des études","Possibilités d’apprentissage et coût restant à financer."],["Débouchés et rémunération","Insertion, métiers et réseau."],["International et spécialisations","Échanges, doubles diplômes et parcours spécialisés."]]};
+ if(c==="LICENCE")return {specialties:["Finance d’entreprise","Audit et contrôle de gestion","Conseil et stratégie","Économie et analyse des données","Marketing et études","Management et entrepreneuriat","Banque et assurance","Commerce international"],criteria:[["Cohérence avec la licence","Adéquation entre les acquis universitaires et le programme visé."],["Admissions AST et niveau requis","Voies accessibles après L2 ou L3 selon le diplôme et les écoles."],["Alternance et coût des études","Possibilités d’apprentissage et coût restant à financer."],["Débouchés, salaires et réseau","Insertion, rémunération et réseau des diplômés."],["International et spécialisations","Échanges, doubles diplômes et choix de majeures."]]};
+ return ect;
+}
+let activeSchoolDimensionKey="";
+let activeSchoolProfileKey="";
+function activateSchoolProfileForTrack(){
+ data.schoolProfilesByTrack=data.schoolProfilesByTrack||{};
+ const key=String(data.academicCategory||"")+"::"+String(currentAcademicClass()||"");
+ if(activeSchoolProfileKey&&data.schoolProfile){
+  data.schoolProfile.preferences=Array.isArray(data.schoolPreferences)?data.schoolPreferences.slice():[];
+  data.schoolProfilesByTrack[activeSchoolProfileKey]=data.schoolProfile;
+ }
+ if(!data.schoolProfilesByTrack[key]){
+  data.schoolProfilesByTrack[key]=(key==="CPGE::ECT1"||key==="CPGE::ECT2"||key==="CPGE::ECG1"||key==="CPGE::ECG2")?(data.schoolProfile||{}):{};
+ }
+ data.schoolProfile=data.schoolProfilesByTrack[key];
+ data.schoolPreferences=Array.isArray(data.schoolProfile.preferences)?data.schoolProfile.preferences.slice():[];
+ activeSchoolProfileKey=key;
+}
+
 function schoolDataInit(){
  data.schoolProfile=data.schoolProfile||{};
  data.schoolProfile.grades=data.schoolProfile.grades||{};
@@ -2620,7 +2661,16 @@ function schoolSubjectsForTrack(){
  const track=currentAcademicClass();
  const cfg=programDetails[track];
  if(cfg&&!["ECT1","ECT2","ECG1","ECG2"].includes(track))return cfg.subjects.filter(s=>!(data.lvb==="none"&&(s==="LVB"||s==="Espagnol"))).map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s);
- if(["LICENCE","BUT","BTS","DCG"].includes(data.academicCategory))return (subjects||[]).filter(s=>!(data.lvb==="none"&&(s==="LVB"||s==="Espagnol"))).map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s);
+ if(data.academicCategory==="BUT"){
+  if(/-(GEA|GACO|GEMA)$/.test(track))return ["Comptabilité","Finance","Contrôle de gestion","Marketing","Management","Droit","Économie","Anglais"];
+  if(/-TC$/.test(track))return ["Marketing","Négociation","Vente","Commerce international","Économie","Droit","Anglais","Communication"];
+ }
+ if(data.academicCategory==="BTS"){
+  if(/-CG[12]$/.test(track))return ["Comptabilité","Gestion","Fiscalité","Droit","Économie","Mathématiques appliquées","Anglais"];
+  if(/-(MCO|NDRC|GPME|SAM)[12]$/.test(track))return ["Management","Commerce","Marketing","Gestion","Économie","Droit","Anglais"];
+ }
+ if(data.academicCategory==="LICENCE")return ["Économie","Gestion","Mathématiques","Statistiques","Comptabilité","Finance","Droit","Anglais"];
+ if(data.academicCategory==="DCG")return ["Comptabilité","Droit","Fiscalité","Économie","Finance","Management","Anglais"];
  if(/^A-L/.test(track))return schoolSubjectSets.AL;
  if(/^BL/.test(track))return schoolSubjectSets.BL;
  if(/^D1-/.test(track))return schoolSubjectSets.D1;
@@ -2634,18 +2684,22 @@ function schoolSubjectsForTrack(){
  return (isEcg?schoolSubjectSets.ECG:schoolSubjectSets.ECT).filter(s=>!(data.lvb==="none"&&s==="LVB")).map(s=>s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s==="LVB"?lvbSubjectName(data.lvb):s);
 }
 function renderSchoolTools(){
- const schoolPlanner=$("#schoolPlannerCard");
- const track=currentAcademicClass();
  const category=String(data.academicCategory||"");
+ const track=currentAcademicClass();
+ if(!isCommerceSchoolTrack(category,track)){const hiddenPlanner=$("#schoolPlannerCard");if(hiddenPlanner)hiddenPlanner.classList.add("hidden");return;}
+ activateSchoolProfileForTrack();
+ const dimensions=schoolDimensionsForTrack(category,track);
+ const dimensionKey=category+"::"+track;
+ if(activeSchoolDimensionKey!==dimensionKey){
+  schoolSpecialties.splice(0,schoolSpecialties.length,...dimensions.specialties);
+  schoolCriteria.splice(0,schoolCriteria.length,...dimensions.criteria);
+  schoolCriteriaDraft=null;
+  activeSchoolDimensionKey=dimensionKey;
+ }
+ const schoolPlanner=$("#schoolPlannerCard");
  const isBceTrack=["ECT1","ECT2","ECG1","ECG2"].includes(track);
- const isLiteraryBceTrack=/^(A-L|BL)[12]$/.test(track);
- const isDTrack=/^D[12]-[12]$/.test(track);
- const isScientificTrack=["MPSI","MP2I","PCSI","PTSI","MP","MPI","PC","PSI","PT","TSI1","TSI2","TB1","TB2","TPC1","TPC2","BCPST1","BCPST2","ATS-SCI"].includes(track);
- const isSpecializedCpge=isLiteraryBceTrack||isDTrack||isScientificTrack;
- const isPostBacTrack=["LICENCE","BUT","BTS"].includes(category)||category==="DCG"&&/^(DCG[123]|DSCG[12])$/.test(track);
- const isSchoolProfileTrack=category==="CPGE"&&(isBceTrack||isSpecializedCpge)||isPostBacTrack;
- if(schoolPlanner)schoolPlanner.classList.toggle("hidden",!isSchoolProfileTrack);
- if(!isSchoolProfileTrack)return;
+ const isSpecializedCpge=false;
+ if(schoolPlanner)schoolPlanner.classList.remove("hidden");
  schoolDataInit();
  const mockWrap=$("#schoolMock")?.parentElement;
  if(mockWrap)mockWrap.classList.toggle("hidden",!isBceTrack);
@@ -2793,7 +2847,21 @@ function renderSchoolAdmissionEstimate(){
   }else if(isLiteraryBceTrack){
    route="Les CPGE littéraires peuvent viser des écoles de management par les voies adaptées à leur filière. Aucune estimation d’admission n’est calculée : les épreuves et coefficients diffèrent de la voie ECT/ECG.";
   }
-  target.innerHTML='<strong>Voies d’admission à connaître</strong><p class="tiny muted" style="margin:6px 0 0">'+escapeHtml(route||"Les voies d’admission dépendent du diplôme validé et du règlement de chaque école.")+'</p><p class="tiny muted" style="margin-top:9px">Le classement des écoles ci-dessous mesure leur adéquation avec tes critères et tes spécialités. Il ne signifie pas que toutes sont accessibles immédiatement avec ton niveau actuel. Les AST dépendent du diplôme obtenu, des tests d’aptitude et d’anglais, du dossier et des entretiens ; aucune probabilité d’admission fiable n’est calculée ici.</p>';
+  const p=data.schoolProfile||{};
+  const fitBySchool={"HEC Paris":[10,10,5,10,9],"ESSEC":[9,10,9,10,9],"ESCP":[10,10,7,10,9],"EDHEC":[9,10,8,9,9],"emlyon":[9,9,8,9,9],"SKEMA":[8,8,10,10,8],"Audencia":[8,9,9,9,9],"Grenoble EM (GEM)":[8,8,9,9,9],"NEOMA":[8,9,9,9,9],"KEDGE":[7,8,9,8,9]};
+  const specialtyFitBySchool={"HEC Paris":[10,10,9,10,9,10,9,8],"ESSEC":[10,10,10,10,10,9,10,8],"ESCP":[10,10,9,9,9,10,9,8],"EDHEC":[10,10,9,9,9,9,8,8],"emlyon":[9,10,9,10,9,8,8,8],"SKEMA":[9,9,10,9,10,10,8,9],"Audencia":[9,9,10,9,9,9,9,9],"Grenoble EM (GEM)":[9,9,9,9,10,8,9,10],"NEOMA":[9,9,10,9,9,10,9,10],"KEDGE":[9,8,9,9,9,9,8,10]};
+  const importance=schoolCriteria.map(([name])=>Math.max(1,Math.min(10,Number(p.criteriaImportance?.[name])||5)));
+  const total=importance.reduce((a,b)=>a+b,0)||1;
+  const selected=(Array.isArray(p.specialties)?p.specialties:[]).slice(0,3).filter(x=>x&&x!=="__unknown__");
+  const ranked=schoolNames.map(name=>{
+   const ratings=fitBySchool[name]||[5,5,5,5,5];
+   const criteriaScore=ratings.reduce((sum,r,i)=>sum+r*importance[i],0)/(total*10)*100;
+   const sf=specialtyFitBySchool[name]||[5,5,5,5,5,5,5,5];
+   const specialtyScore=selected.length?selected.reduce((sum,specialty)=>sum+(sf[schoolSpecialties.indexOf(specialty)]||5),0)/(selected.length*10)*100:criteriaScore;
+   return {name,score:Math.round(selected.length?criteriaScore*.6+specialtyScore*.4:criteriaScore)};
+  }).sort((a,b)=>b.score-a.score);
+  const rows=ranked.map((x,i)=>'<div style="padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px"><strong>'+String(i+1)+'. '+escapeHtml(x.name)+'</strong><strong>'+x.score+'% compatible</strong></div>').join("");
+  target.innerHTML='<strong>Voies d’admission à connaître</strong><p class="tiny muted" style="margin:6px 0 0">'+escapeHtml(route||"Les voies d’admission dépendent du diplôme validé et du règlement de chaque école.")+'</p><div style="margin-top:14px"><strong>Compatibilité avec les écoles</strong><p class="tiny muted" style="margin:5px 0 8px">Classement indicatif fondé sur tes critères et tes trois domaines d’intérêt. Il mesure une préférence, pas ton niveau ni tes chances d’admission.</p>'+rows+'</div><p class="tiny muted" style="margin-top:9px">Les admissions parallèles dépendent du diplôme exact, de l’année validée, des tests, du dossier et des entretiens. Toutes les écoles de ce comparatif ne sont pas nécessairement accessibles par la même voie à chaque filière : vérifie les règlements de la session.</p>';
   return;
  }
  const p=data.schoolProfile||{},g=p.grades||{};
@@ -2930,7 +2998,7 @@ renderSchoolTools();
    body.appendChild(panel);
   }
   const track=String(currentAcademicClass()||"");
-  const commerce=["ECT1","ECT2","ECG1","ECG2"].includes(track);
+  const commerce=isCommerceSchoolTrack(data.academicCategory,track);
   const cfg=cfgFor();
   const summaryLine=planner.querySelector("summary .tiny");if(summaryLine)summaryLine.textContent=commerce?"Résultats, critères personnels et estimation des écoles":"Résultats, domaines d’intérêt et pistes de poursuite d’études";
   const oldSpecialty=$("#schoolSpecialtyChoices")?.parentElement;
@@ -3554,8 +3622,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.09.03.04";
-const BETA_BUILD_ID="beta-2026-12-28-45";
+const BETA_VERSION="1.10.00.00";
+const BETA_BUILD_ID="beta-2026-12-28-46";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
