@@ -3232,7 +3232,7 @@ function renderSchoolAdmissionEstimate(){
    "ESSEC":deep?[2,4,2,5,6,5,6]:[3,4,2,6,4,4,7],
    "Grenoble EM (GEM)":deep?[3,5,3,5,7,0,7]:[3,5,3,5,6,0,8],
    "HEC Paris":deep?[3,4,3,4,5,5,6]:[3,4,3,6,4,3,7],
-   "SKEMA":deep?[2,6,4,5,7,0,6]:[2,6,4,5,6,0,7]
+   "SKEMA":deep?[2,6,4,5,7,0,6]:[2,6,5,5,6,0,6]
   };
   const bceKeys=["Étude et synthèse de textes ECG BCE","LVA ECG BCE","LVB ECG BCE","Culture générale BCE","Mathématiques 1 ECG BCE","Mathématiques 2 ECG BCE","ESH/HGG ECG BCE"];
   const schools=Object.entries(bceCoeffs).map(([name,c])=>({name,route:"BCE",coeffs:Object.fromEntries(c.map((coef,i)=>[bceKeys[i],coef]))}));
@@ -4029,8 +4029,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.23.03.00";
-const BETA_BUILD_ID="beta-2026-12-28-66";
+const BETA_VERSION="1.23.04.00";
+const BETA_BUILD_ID="beta-2026-12-28-67";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
