@@ -1,17 +1,28 @@
 {
   "date": "2026-12-28",
-  "updatedAt": "2026-12-27T23:31:38.074Z",
+  "updatedAt": "2026-12-28T00:45:54.614Z",
   "articles": [
     {
-      "id": "https://www.rainews.it/articoli/2026/12/morto-alessandro-falciai-lex-presidente-mps-si-e-tolto-la-vita-nella-sua-casa-7b64abdc-2642-477d-93ce-7aa81f2a9034.html",
-      "title": "Morto Alessandro Falciai, l'ex Presidente Mps si è tolto la vita nella sua casa",
-      "summary": "Aveva 65 anni. È stato trovato senza vita nel box dell'appartamento ai Parioli. Fu alla guida dell'istituto senese dal 2016 al 2017",
-      "url": "https://www.rainews.it/articoli/2026/12/morto-alessandro-falciai-lex-presidente-mps-si-e-tolto-la-vita-nella-sua-casa-7b64abdc-2642-477d-93ce-7aa81f2a9034.html",
+      "id": "https://www.dw.com/es/disturbios-tras-protesta-contra-gobierno-en-israel-dejan-100-detenidos/a-80302351?maca=spa-rss-sp-all-1122-rdf",
+      "title": "Disturbios tras protesta contra gobierno en Israel dejan 100 detenidos",
+      "summary": "El primer ministro Gadi Eisenkot prepara una reunión del Consejo Nacional de Seguridad prevista para la noche de este domingo.",
+      "url": "https://www.dw.com/es/disturbios-tras-protesta-contra-gobierno-en-israel-dejan-100-detenidos/a-80302351?maca=spa-rss-sp-all-1122-rdf",
+      "source": "Deutsche Welle",
+      "category": "Política y economía",
+      "language": "es",
+      "languageLabel": "Español",
+      "publishedAt": "2026-12-28T00:32:00.000Z"
+    },
+    {
+      "id": "https://www.rainews.it/rubriche/specialetg1/video/2026/12/Speciale-Tg1---Fratello-Corpo-Anatomia-di-san-Francesco-dAssisi---Puntata-del-27122026-fbfbd49b-576f-4bf9-9bed-bcb9135c62e8.html",
+      "title": "Speciale Tg1 - Fratello Corpo. Anatomia di san Francesco d'Assisi - Puntata del 27/12/2026",
+      "summary": "A ottocento anni dalla morte di San Francesco d'Assisi, il documentario \"Fratello Corpo. Anatomia di san Francesco d'Assisi\" ripercorre la vita del Santo attraverso una prospettiva inedita: quella del suo corpo. Le ferite, le sofferenze e le trasformazioni fisiche diventano la chiave di lettura della sua esperienza umana e spirituale. Attraverso il contributo di storici, religiosi, studiosi e personalità del mondo de",
+      "url": "https://www.rainews.it/rubriche/specialetg1/video/2026/12/Speciale-Tg1---Fratello-Corpo-Anatomia-di-san-Francesco-dAssisi---Puntata-del-27122026-fbfbd49b-576f-4bf9-9bed-bcb9135c62e8.html",
       "source": "RaiNews",
       "category": "Politica ed economia",
       "language": "it",
       "languageLabel": "Italiano",
-      "publishedAt": "2026-12-27T23:24:00.000Z"
+      "publishedAt": "2026-12-28T00:27:56.000Z"
     },
     {
       "id": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
@@ -36,26 +47,26 @@
       "publishedAt": "2026-12-27T22:19:41.000Z"
     },
     {
-      "id": "https://www.aljazeera.net/news/2026/12/28/21-%d9%82%d8%aa%d9%8a%d9%84%d8%a7-%d9%8831-%d8%ac%d8%b1%d9%8a%d8%ad%d8%a7-%d8%a8%d8%aa%d8%af%d8%a7%d9%81%d8%b9-%d9%82%d8%a8%d9%8a%d9%84-%d8%ad%d9%81%d9%84-%d9%84%d9%85%d8%ba%d9%86%d9%8a?traffic_source=rss",
-      "title": "الكاميرون.. 21 قتيلا وعشرات الجرحى في تدافع قبيل حفل لمغني راب فرنسي",
-      "summary": "أفاد بيان صادر عن مكتب رئيس الوزراء الكاميروني جوزيف ديون نغوتي بمصرع 21 شخصا في تدافع وقع في ملعب بالعاصمة ياوندي قبيل انطلاق حفل لمغني راب فرنسي.",
-      "url": "https://www.aljazeera.net/news/2026/12/28/21-%d9%82%d8%aa%d9%8a%d9%84%d8%a7-%d9%8831-%d8%ac%d8%b1%d9%8a%d8%ad%d8%a7-%d8%a8%d8%aa%d8%af%d8%a7%d9%81%d8%b9-%d9%82%d8%a8%d9%8a%d9%84-%d8%ad%d9%81%d9%84-%d9%84%d9%85%d8%ba%d9%86%d9%8a?traffic_source=rss",
+      "id": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+      "title": "Serbia's student-led movement declares victory in presidential election",
+      "summary": "Student List candidate Radomir Saičić secured 83.7% of the vote, according to preliminary data from pollster CRTA.",
+      "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC News",
+      "category": "World affairs",
+      "language": "en",
+      "languageLabel": "English",
+      "publishedAt": "2026-12-27T21:08:48.000Z"
+    },
+    {
+      "id": "https://www.aljazeera.net/news/2026/12/28/%d8%b9%d8%a7%d8%ac%d9%84-%d9%85%d8%b1%d8%a7%d8%b3%d9%84-%d8%a7%d9%84%d8%ac%d8%b2%d9%8a%d8%b1%d8%a9-3-%d8%ba%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a5%d8%b3%d8%b1%d8%a7%d8%a6%d9%8a%d9%84%d9%8a%d8%a9?traffic_source=rss",
+      "title": "3 غارات على الضاحية الجنوبية لبيروت ومصادر إسرائيلية تنفي تنفيذ أي هجوم",
+      "summary": "هزت 3 انفجارات متتالية منطقة حي ماضي في الضاحية الجنوبية لبيروت، في ظل معلومات متضاربة بشأن مسؤولية إسرائيل عن الهجوم.",
+      "url": "https://www.aljazeera.net/news/2026/12/28/%d8%b9%d8%a7%d8%ac%d9%84-%d9%85%d8%b1%d8%a7%d8%b3%d9%84-%d8%a7%d9%84%d8%ac%d8%b2%d9%8a%d8%b1%d8%a9-3-%d8%ba%d8%a7%d8%b1%d8%a7%d8%aa-%d8%a5%d8%b3%d8%b1%d8%a7%d8%a6%d9%8a%d9%84%d9%8a%d8%a9?traffic_source=rss",
       "source": "الجزيرة نت",
       "category": "سياسة واقتصاد",
       "language": "ar",
       "languageLabel": "العربية",
-      "publishedAt": "2026-12-27T18:19:20.000Z"
-    },
-    {
-      "id": "https://www.dw.com/es/afd-no-est%C3%A1-solo-%C2%BFcu%C3%A1les-son-los-partidos-de-ultraderecha-en-europa/a-80300891?maca=spa-rss-sp-all-1122-rdf",
-      "title": "AfD no está solo: ¿cuáles son los partidos de ultraderecha en Europa?",
-      "summary": "Los partidos situados más a la derecha en el espectro político están en auge en el Viejo Continente, y algunos incluso ya son gobierno. ¿A qué se debe su éxito y en qué se diferencian entre ellos?",
-      "url": "https://www.dw.com/es/afd-no-est%C3%A1-solo-%C2%BFcu%C3%A1les-son-los-partidos-de-ultraderecha-en-europa/a-80300891?maca=spa-rss-sp-all-1122-rdf",
-      "source": "Deutsche Welle",
-      "category": "Política y economía",
-      "language": "es",
-      "languageLabel": "Español",
-      "publishedAt": "2026-12-27T16:32:00.000Z"
+      "publishedAt": "2026-12-27T20:32:05.000Z"
     },
     {
       "id": "https://www.nachrichtenleicht.de/sorge-vor-us-angriff-auf-kuba-100.html",
@@ -103,11 +114,11 @@
     }
   ],
   "sources": [
+    "Deutsche Welle",
     "RaiNews",
     "BBC News",
     "Le Monde",
     "الجزيرة نت",
-    "Deutsche Welle",
     "Nachrichtenleicht",
     "BBC 中文"
   ],
