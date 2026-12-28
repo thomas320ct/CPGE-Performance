@@ -2718,19 +2718,19 @@ function scienceConcoursConfig(track){
  const pt=["Mathématiques A","Mathématiques B","Mathématiques C","Physique A","Physique B","Informatique","Modélisation","Français A","Français B","LVA","LVB","Sciences industrielles A","Sciences industrielles B","Sciences industrielles C"];
  const common="Session 2027 — coefficients écrits officiels. Les moyennes simulées n’incluent pas les oraux, le TIPE ni les éventuels dossiers. La LVB facultative est traitée comme un bonus au-dessus de 10/20, sauf lorsqu’elle est obligatoire.";
  const schools=(names,weights,keys,route,bonus=["LVB"])=>names.map((n,i)=>make(n,route,keys,weights[i],bonus));
- if(t==="MP")return config("MP",mp,[
+ if(t==="MP")return config("MP",[...new Set([...mp,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts"])],[
  ...schools(mpNames,mpW,mp,"Banque CCINP 2027",["LVB"]),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,4,2,2,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
- if(t==="MPI")return config("MPI",mpi,[
+ if(t==="MPI")return config("MPI",[...new Set([...mpi,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts"])],[
  ...schools(mpiNames,mpiW,mpi,"Banque CCINP 2027"),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,3,3,4,5,3],[])
  ],common);
- if(t==="PC")return config("PC",pc,[
+ if(t==="PC")return config("PC",[...new Set([...pc,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts"])],[
  ...schools(pcNames,pcW,pc,"Banque CCINP 2027"),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,4,5,4,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
- if(t==="PSI")return config("PSI",psi,[
+ if(t==="PSI")return config("PSI",[...new Set([...psi,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts"])],[
  ...schools(psiNames,psiW,psi,"Banque CCINP 2027"),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,3,4,2,4,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
@@ -2752,7 +2752,7 @@ function scienceConcoursConfig(track){
  make("ENS Paris-Saclay","Concours ENS TB",tb,[3,0,2,1,1,1,1],[])
  ],"Coefficients écrits 2027 du règlement TB. AGRO et VÉTO sont deux concours séparés ; l’anglais compte à l’admission pour ces voies. ENSTIB et ENS ont leurs propres coefficients.");
  if(t==="PT")return config("PT",pt,[
- make("Concours Centrale-Supélec","Banque PT — écrit 2027",pt,[8,8,8,8,8,10,0,17,11,0,16,6,0,0]),
+ make("Concours Centrale-Supélec","Banque PT — écrit 2027",pt,[8,8,8,8,8,10,0,17,11,0,16,6,0,0],[]),
  make("Concours commun Mines-Ponts","Banque PT — écrit 2027",pt,[0,3,4,4,3,1,0,5,3,0,4,0,2,0]),
  make("Concours commun Arts et Métiers","Banque PT — écrit 2027",pt,[0,4,4,4,4,4,5,5,0,4,3,4,4,0]),
  make("Concours commun INP","Banque PT — écrit 2027",pt,[0,8,7,8,6,4,5,4,2,2,7,4,3,0]),
