@@ -2760,12 +2760,21 @@ function scienceConcoursConfig(track){
  const e3aPSINames=["Concours Polytech","Concours Avenir Prépas","3iL Ingénieurs","CESI École d’ingénieurs","EFREI","EIL Côte d’Opale","ESEO","ESIEA","ESTIA","IMT Nord Europe"];
  const e3aPSIW=[[5,4,5,2,6,6,6],[3,2,3,1,6,4,4],[3,6,3,1,5,8,5],[3,3,4,0,3,5,5],[3,6,3,1,4,7,4],[4,5,4,4,5,5,5],[3,3,3,1,5,8,5],[2,5,2,1,1,6,5],[4,2,4,2,4,4,4],[5,4,5,2,6,6,6]];
  const e3aSchools=(names,keys,weights)=>names.map((n,i)=>make(n,"Banque e3a-Polytech — écrits 2027",keys,weights[i]));
+ const e3aMPExtraNames=["AFLOKKAT — MIRA","ECAM Louis de Broglie","ECAM-EPMI","EIDD Paris","EIJV Amiens","ELISA Aerospace","ENI Tarbes — UTTOP","ENSAIT Roubaix","ESAIP","École supérieure du bois — ESB","ICAM Strasbourg","ISEN Méditerranée","ISEN Ouest","Isep Paris","ISMANS CESI","JUNIA HEI","JUNIA ISEN","Paoli Tech","UniLaSalle"];
+ const e3aMPExtraW=[[3,3,2,4,4,4],[3,3,1,4,6,5],[3,2,1,3,6,6],[5,3,2,4,9,9],[5,5,2,4,9,9],[3,3,1,7,8,6],[4,3,0,5,5,4],[6,3,2,9,11,11],[3,3,2,2,6,6],[4,3,0,4,5,5],[3,3,1,3,6,6],[3,3,1,6,8,7],[3,3,1,5,8,6],[2,2,1,5,5,5],[3,4,0,4,5,5],[4,4,1,4,5,4],[4,4,1,4,5,4],[3,3,0,4,5,5],[3,2,1,2,6,6]];
+ const e3aMPIExtraNames=["AFLOKKAT — MIRA","ECAM Louis de Broglie","ECAM-EPMI","EIDD Paris","EIJV Amiens","ELISA Aerospace","ESAIP","ICAM Strasbourg","ISEN Méditerranée","ISEN Ouest","Isep Paris","JUNIA HEI","JUNIA ISEN","UniLaSalle"];
+ const e3aMPIExtraW=[[3,5,3,2,4,4],[3,5,3,1,6,4],[3,6,2,1,5,4],[5,8,3,2,8,6],[5,8,5,2,8,6],[3,8,3,1,8,5],[3,5,3,2,5,4],[3,5,3,1,5,5],[3,8,3,1,8,5],[3,8,3,1,8,5],[2,6,2,1,5,4],[4,5,4,1,5,4],[4,5,4,1,5,4],[3,5,2,1,5,4]];
+ const e3aPCExtraNames=["AFLOKKAT — MIRA","ECAM Louis de Broglie","ECAM-EPMI","EIDD Paris","EIJV Amiens","ELISA Aerospace","ENI Tarbes — UTTOP","ENSAIT Roubaix","ESAIP","École supérieure du bois — ESB","ICAM Strasbourg","ISEN Méditerranée","ISEN Ouest","Isep Paris","ISMANS CESI","JUNIA HEI","JUNIA ISEN","Paoli Tech","UniLaSalle"];
+ const e3aPCExtraW=[[3,4,2,2,4,4,4],[3,2,3,1,4,5,5],[3,3,2,1,2,5,5],[5,3,3,2,3,7,9],[5,3,5,2,3,7,9],[3,3,3,1,5,8,5],[4,2,3,0,5,5,4],[6,3,3,2,6,10,12],[3,2,3,2,2,5,5],[4,2,3,0,4,5,5],[3,3,3,1,3,6,6],[3,3,3,1,5,8,5],[3,3,3,1,5,8,5],[2,4,2,1,3,4,4],[3,2,4,0,5,5,5],[4,4,4,1,5,5,5],[4,4,4,1,5,5,5],[3,2,2,0,2,4,4],[3,2,2,1,2,5,5]];
+ const e3aPSIExtraNames=["AFLOKKAT — MIRA","ECAM Louis de Broglie","ECAM-EPMI","EIDD Paris","EIJV Amiens","ELISA Aerospace","ENI Tarbes — UTTOP","ENSAIT Roubaix","ESAIP","École supérieure du bois — ESB","ICAM Strasbourg","ISEN Méditerranée","ISEN Ouest","Isep Paris","ISMANS CESI","JUNIA HEI","JUNIA ISEN","Paoli Tech","UniLaSalle"];
+ const e3aPSIExtraW=[[3,5,3,2,5,5,4],[3,2,3,1,5,5,4],[3,4,2,1,3,4,4],[5,4,3,2,6,6,6],[5,4,5,2,6,6,6],[3,3,3,1,5,8,5],[7,2,6,0,8,6,6],[6,5,3,2,8,9,9],[3,3,3,2,2,5,5],[4,2,3,0,5,5,5],[3,5,3,1,5,5,5],[3,3,3,1,5,8,5],[3,3,3,1,5,8,5],[2,4,2,1,4,4,3],[3,2,4,0,5,5,5],[4,4,4,1,5,5,5],[4,4,4,1,5,5,5],[3,2,3,0,4,4,4],[3,3,2,1,3,4,4]];
+
 
  const schools=(names,weights,keys,route,bonus=["LVB"])=>names.map((n,i)=>make(n,route,keys,weights[i],bonus));
  if(t==="MP")return config("MP",[...new Set([...mp,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts",...e3aMPKeys,...csMPKeys,...insaMPKeys])],[
  ...schools(mpNames,mpW,mp,"Banque CCINP 2027",["LVB"]),
   ...insaEntries(insaMPNames,insaMPKeys,insaMPW,"MP"),
-  ...e3aSchools(e3aMPNames,e3aMPKeys,e3aMPW),
+  ...e3aSchools(e3aMPNames,e3aMPKeys,e3aMPW),...e3aSchools(e3aMPExtraNames,e3aMPKeys,e3aMPExtraW),
   make("Concours commun Centrale-Supélec","Centrale-Supélec — écrits 2027",csMPKeys,[19,17,12,10,12,11,19],[]),
   make("AgroParisTech","Concours Centrale-Supélec MP — coefficients propres",csMPKeys,[25,4,17,12,17,0,25],[]),
   make("Arts et Métiers","Concours Centrale-Supélec MP — coefficients propres",csMPKeys,[15,19,14,12,14,11,15],[]),
@@ -2777,7 +2786,7 @@ function scienceConcoursConfig(track){
  if(t==="MPI")return config("MPI",[...new Set([...mpi,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts",...e3aMPIKeys,...csMPIKeys,...insaMPIKeys])],[
  ...schools(mpiNames,mpiW,mpi,"Banque CCINP 2027"),
   ...insaEntries(insaMPINames,insaMPIKeys,insaMPIW,"MPI"),
-  ...e3aSchools(e3aMPINames,e3aMPIKeys,e3aMPIW),
+  ...e3aSchools(e3aMPINames,e3aMPIKeys,e3aMPIW),...e3aSchools(e3aMPIExtraNames,e3aMPIKeys,e3aMPIExtraW),
   make("Concours commun Centrale-Supélec","Centrale-Supélec — écrits 2027",csMPIKeys,[18,17,10,16,10,11,18],[]),
   make("ENSEA","Concours Centrale-Supélec MPI — coefficients propres",csMPIKeys,[12,17,12,24,12,11,12],[]),
   make("EPF","Concours Centrale-Supélec MPI — coefficients propres",csMPIKeys,[10,20,10,20,10,20,10],[]),
@@ -2787,7 +2796,7 @@ function scienceConcoursConfig(track){
  if(t==="PC")return config("PC",[...new Set([...pc,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts",...e3aPCKeys,...csPCKeys,...insaPCKeys])],[
  ...schools(pcNames,pcW,pc,"Banque CCINP 2027"),
   ...insaEntries(insaPCNames,insaPCKeys,insaPCW,"PC"),
-  ...e3aSchools(e3aPCNames,e3aPCKeys,e3aPCW),
+  ...e3aSchools(e3aPCNames,e3aPCKeys,e3aPCW),...e3aSchools(e3aPCExtraNames,e3aPCKeys,e3aPCExtraW),
   make("Concours commun Centrale-Supélec / AgroParisTech / Arts et Métiers / ENSEA","Centrale-Supélec PC — coefficients communs 2027",csPCKeys,[15,17,14,14,14,11,15],[]),
   make("EPF","Concours Centrale-Supélec PC — coefficients propres",csPCKeys,[10,20,10,20,10,20,10],[]),
   make("ESTP","Concours Centrale-Supélec PC — coefficients propres",csPCKeys,[14,9,18,18,18,9,14],[]),
@@ -2796,7 +2805,7 @@ function scienceConcoursConfig(track){
  if(t==="PSI")return config("PSI",[...new Set([...psi,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts",...e3aPSIKeys,...csPSIKeys,...insaPSIKeys])],[
  ...schools(psiNames,psiW,psi,"Banque CCINP 2027"),
   ...insaEntries(insaPSINames,insaPSIKeys,insaPSIW,"PSI"),
-  ...e3aSchools(e3aPSINames,e3aPSIKeys,e3aPSIW),
+  ...e3aSchools(e3aPSINames,e3aPSIKeys,e3aPSIW),...e3aSchools(e3aPSIExtraNames,e3aPSIKeys,e3aPSIExtraW),
   make("Concours commun Centrale-Supélec / AgroParisTech / Arts et Métiers / ENSEA","Centrale-Supélec PSI — coefficients communs 2027",csPSIKeys,[15,17,15,12,15,11,15],[]),
   make("EPF","Concours Centrale-Supélec PSI — coefficients propres",csPSIKeys,[10,20,10,20,10,20,10],[]),
   make("ESTP","Concours Centrale-Supélec PSI — coefficients propres",csPSIKeys,[14,9,18,18,18,9,14],[]),
