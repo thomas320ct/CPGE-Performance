@@ -814,7 +814,7 @@ nav button.active, body .btn.primary, body button.primary, body a.btn.primary {
 .install-guide .install-close{float:right;padding:3px 8px;min-width:34px}
 .install-guide[hidden]{display:none}
 
-/* Critères des écoles : texte noir dans tous les thèmes */
+\n/* Contraste blanc des intitulés et textes d’orientation ciblés */\n#trackOrientationPanel .track-white-copy,#trackOrientationPanel .track-white-copy *{color:#fff!important;-webkit-text-fill-color:#fff!important}\n#trackOrientationPanel label.track-white-copy{color:#fff!important;-webkit-text-fill-color:#fff!important}\n/* Critères des écoles : texte noir dans tous les thèmes */
 #schoolCriteriaSummary,#schoolCriteriaSummary *,#trackOrientationPanel,#trackOrientationPanel *{color:#111827!important;-webkit-text-fill-color:#111827!important}
 #schoolCriteriaSummary input[type="range"]{accent-color:#356fe0!important}
 #schoolAdmissionEstimate{color:var(--ink)}
@@ -2934,13 +2934,13 @@ renderSchoolTools();
   const profile=data.trackOrientationProfiles[key]||{specialties:[],importance:{}};
   cfg.criteria.forEach(([n])=>{if(!Number.isFinite(Number(profile.importance[n])))profile.importance[n]=5;});
   const chosen=Array.isArray(profile.specialties)?profile.specialties:[];
-  panel.innerHTML='<div style="font-weight:800;margin-bottom:5px">2. Mes domaines d’intérêt</div><p class="tiny muted">Choisis jusqu’à trois domaines dans cette filière. Ils servent à organiser tes pistes d’orientation ; ils ne constituent pas une condition d’admission.</p>'+
-   '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin:10px 0">'+[0,1,2].map((i)=>'<div><label for="trackInterest'+i+'">Domaine n°'+(i+1)+'</label><select id="trackInterest'+i+'" data-track-interest="'+i+'"><option value="">Choisir un domaine</option>'+cfg.domains.map(d=>'<option value="'+safe(d)+'" '+(chosen[i]===d?'selected':'')+'>'+safe(d)+'</option>').join("")+'</select></div>').join("")+'</div>'+
+  panel.innerHTML='<div class="track-white-copy" style="font-weight:800;margin-bottom:5px">2. Mes domaines d’intérêt</div><p class="tiny muted track-white-copy">Choisis jusqu’à trois domaines dans cette filière. Ils servent à organiser tes pistes d’orientation ; ils ne constituent pas une condition d’admission.</p>'+
+   '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin:10px 0">'+[0,1,2].map((i)=>'<div><label class="track-white-copy" for="trackInterest'+i+'">Domaine n°'+(i+1)+'</label><select id="trackInterest'+i+'" data-track-interest="'+i+'"><option value="">Choisir un domaine</option>'+cfg.domains.map(d=>'<option value="'+safe(d)+'" '+(chosen[i]===d?'selected':'')+'>'+safe(d)+'</option>').join("")+'</select></div>').join("")+'</div>'+
    '<div class="tiny muted" id="trackInterestStatus" aria-live="polite"></div>'+
-   '<div style="font-weight:800;margin:18px 0 5px">3. L’importance de mes critères</div><p class="tiny muted">Les critères sont propres à cette filière. Note leur importance de 1 à 10 ; ils t’aident à comparer les pistes sans prétendre mesurer tes chances d’admission.</p>'+
+   '<div class="track-white-copy" style="font-weight:800;margin:18px 0 5px">3. L’importance de mes critères</div><p class="tiny muted track-white-copy">Les critères sont propres à cette filière. Note leur importance de 1 à 10 ; ils t’aident à comparer les pistes sans prétendre mesurer tes chances d’admission.</p>'+
    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:10px">'+cfg.criteria.map(([n,d],i)=>'<div style="padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--panel)"><strong>'+ (i+1)+'. '+safe(n)+'</strong><p class="tiny muted" style="margin:5px 0 8px">'+safe(d)+'</p><div style="display:flex;align-items:center;gap:10px"><input type="range" min="1" max="10" value="'+Number(profile.importance[n])+'" data-track-criterion="'+safe(n)+'" style="padding:0;flex:1"><strong data-track-value="'+safe(n)+'">'+Number(profile.importance[n])+'/10</strong></div></div>').join("")+'</div>'+
    '<button class="btn primary" id="saveTrackOrientation" type="button" style="margin-top:12px">Enregistrer mes choix</button><p class="tiny muted" id="trackOrientationStatus" aria-live="polite"></p>'+
-   '<div style="border-top:1px solid var(--line);margin-top:18px;padding-top:15px"><strong>4. Mes pistes de poursuite d’études</strong><p class="tiny muted">Pistes cohérentes avec la filière sélectionnée. Les admissions restent conditionnées aux résultats, prérequis et procédures de chaque établissement.</p>'+cfg.dest.map(([name,desc])=>'<div style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>'+safe(name)+'</strong><p class="tiny muted" style="margin:4px 0 0">'+safe(desc)+'</p></div>').join("")+'</div>';
+   '<div style="border-top:1px solid var(--line);margin-top:18px;padding-top:15px"><strong class="track-white-copy">4. Mes pistes de poursuite d’études</strong><p class="tiny muted track-white-copy">Pistes cohérentes avec la filière sélectionnée. Les admissions restent conditionnées aux résultats, prérequis et procédures de chaque établissement.</p>'+cfg.dest.map(([name,desc])=>'<div class="track-white-copy" style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>'+safe(name)+'</strong><p class="tiny muted" style="margin:4px 0 0">'+safe(desc)+'</p></div>').join("")+'</div>';
   panel.querySelectorAll("[data-track-interest]").forEach(el=>el.addEventListener("change",()=>{
    const vals=[...panel.querySelectorAll("[data-track-interest]")].map(x=>x.value).filter(Boolean);
    const unique=new Set(vals);
@@ -3544,8 +3544,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.09.03.02";
-const BETA_BUILD_ID="beta-2026-12-28-43";
+const BETA_VERSION="1.09.03.03";
+const BETA_BUILD_ID="beta-2026-12-28-44";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
