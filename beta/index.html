@@ -2610,7 +2610,7 @@ let schoolCriteriaDraft=null;
 
 function isCommerceSchoolTrack(category=data.academicCategory,track=currentAcademicClass()){
  const t=String(track||""),c=String(category||"");
- if(c==="CPGE")return /^(ECT|ECG)[12]$/.test(t)||/^(A-L|BL)[12]$/.test(t)||/^D[12]-[12]$/.test(t);
+ if(c==="CPGE")return /^(ECT|ECG)[12]$/.test(t)||/^(A-L|BL)[12]$/.test(t)||/^D[12]-[12]$/.test(t)||/^(MP|MPI|PC|PSI|PT|TSI|BCPST|TB|TPC)[12]?$/.test(t);
  if(c==="BUT")return /^BUT[123]-(GEA|GACO|TC|GEMA)$/.test(t);
  if(c==="BTS")return /^BTS-(CG|MCO|NDRC|GPME|SAM)[12]$/.test(t);
  if(c==="LICENCE")return /^LIC-(EG|AES)[123]$/.test(t);
@@ -2693,10 +2693,83 @@ function refreshWeightedAverage(root,gradeSelector,weightSelector,outputSelector
  return average;
 }
 
+
+function scienceConcoursConfig(track){
+ const t=String(track||"").replace(/[12]$/,"");
+ const make=(name,route,subjects,values,bonus=["LVB"])=>({name,route,coeffs:Object.fromEntries(subjects.map((k,i)=>[k,values[i]]).filter(x=>x[1]>0)),bonusAbove10:bonus});
+ const config=(label,subjects,schools,note)=>({title:"Concours et écoles accessibles — "+label,subjects,schools,note});
+ const mp=["Mathématiques 1","Physique-Chimie","Mathématiques 2","Français-Philosophie","Physique","LVA","LVB","Option informatique ou SI"];
+ const mpNames=["CCINP — écoles du concours commun","Centrale Lyon ENISE","ENSAR Poitiers","ENSISA Mulhouse","EOST Strasbourg","ESIEE Paris","Grenoble INP — Génie industriel","Lorraine INP — EEIGM","Lorraine INP — ENSGSI","Lorraine INP — ENSTIB"];
+ const mpW=[[12,7,12,9,7,4,2,7],[8,6,6,4,8,4,0,4],[8,7,8,7,7,7,0,16],[12,7,12,9,7,4,2,7],[12,6,12,9,8,4,0,7],[4,2,4,3,3,2,1,2],[12,7,12,9,7,4,2,7],[8,9,8,6,9,6,6,6],[12,7,12,9,7,4,2,7],[2,2,2,2,2,2,0,2]];
+ const mpi=["Mathématiques 1","Physique-Chimie","Mathématiques 2","Français-Philosophie","Informatique","LVA","LVB"];
+ const mpiNames=["CCINP — écoles du concours commun","Centrale Lyon ENISE","ENSAR Poitiers","ENSISA Mulhouse","EOST Strasbourg","ESIEE Paris","Grenoble INP — Génie industriel","Lorraine INP — ENSGSI","Lorraine INP — ENSTIB"];
+ const mpiW=[[11,11,11,9,12,4,2],[8,6,8,6,8,4,0],[10,12,12,7,12,7,0],[11,11,11,9,12,4,2],[12,11,12,9,10,4,0],[4,2,4,3,5,2,1],[11,11,11,9,12,4,2],[11,11,11,9,12,4,2],[2,3,2,2,3,2,0]];
+ const pc=["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"];
+ const pcNames=["CCINP Physique","CCINP Chimie","Centrale Lyon ENISE","ENSAR Poitiers","ENSISA Mulhouse","EOST Strasbourg","ESCOM Chimie Compiègne","ESIEE Paris","Grenoble INP — Génie industriel","ITECH Lyon","Lorraine INP — EEIGM","Lorraine INP — ENSGSI","Lorraine INP — ENSTIB"];
+ const pcW=[[12,13,7,9,6,4,2,7],[12,7,13,9,6,4,2,7],[6,8,6,4,4,4,0,8],[10,12,10,7,8,7,0,6],[12,13,7,9,6,4,2,7],[12,14,6,9,6,4,0,7],[12,8,16,6,6,6,3,6],[5,5,2,3,1,2,1,2],[12,13,7,9,6,4,2,7],[2,2,4,1,0,2,0,1],[11,11,11,6,0,6,6,7],[12,13,7,9,6,4,2,7],[3,3,2,2,0,2,0,2]];
+ const psi=["Mathématiques","Physique-Chimie","Modélisation et ingénierie numérique","Français-Philosophie","Informatique","LVA","LVB","Sciences industrielles de l’ingénieur"];
+ const psiNames=["CCINP — écoles du concours commun","Centrale Lyon ENISE","ENSAR Poitiers","ENSISA Mulhouse","EOST Strasbourg","ESIEE Paris","Grenoble INP — Génie industriel","Lorraine INP — EEIGM","Lorraine INP — ENSGSI","Lorraine INP — ENSTIB"];
+ const psiW=[[9,9,9,9,6,4,2,12],[6,6,6,6,8,4,0,4],[8,8,14,7,6,7,0,10],[9,9,9,9,6,4,2,12],[14,14,7,9,4,4,0,6],[4,3,2,3,1,2,1,5],[9,9,9,9,6,4,2,12],[10,10,8,6,4,6,6,8],[9,9,8,9,6,4,2,12],[2,2,2,2,2,2,0,2]];
+ const tsi=["Mathématiques","Physique-Chimie","Modélisation","Français-Philosophie","Informatique","LVA","LVB","Sciences industrielles de l’ingénieur"];
+ const tsiNames=["CCINP","3iL Ingénieurs","Centrale Lyon ENISE","ECAM Louis de Broglie","EIL Côte d’Opale","ENSAIT Roubaix","ENSAR Poitiers","ENSIBS","ENSISA Mulhouse","École supérieure du bois","ESIGELEC","ESEO","EPISEN","ESIEE Paris","ESTIA","Grenoble INP — Génie industriel","ISAT Nevers","Isep Paris","Lorraine INP — ENSGSI","Lorraine INP — ENSTIB","Réseau Polytech","ENIT Tarbes — UTTOP"];
+ const tsiW=[[8,10,8,9,4,4,2,4],[5,5,3,4,5,3,0,5],[6,6,6,6,6,4,0,6],[10,12,8,9,3,4,0,3],[10,10,6,9,5,6,2,5],[7,7,6,6,4,3,2,4],[8,10,12,7,8,7,0,8],[3,3,0,2,2,2,0,2],[8,10,8,9,4,4,2,4],[5,5,2,4,2,3,0,2],[4,4,3,4,2,3,0,2],[8,4,6,4,6,4,0,6],[2,2,1,2,3,2,0,3],[4,2,3,2,3,2,1,3],[4,4,4,4,2,4,4,2],[8,10,8,9,4,4,2,4],[8,6,6,6,4,4,1,4],[4,2,3,2,3,2,0,3],[8,10,8,9,4,4,2,4],[2,2,2,2,2,2,0,2],[3,3,0,2,2,2,0,2],[6,6,4,7,2,4,0,2]];
+ const bcp=["Biologie — synthèse","SVT — documents","Méthodes de calcul et raisonnement","Modélisation mathématique et informatique","Chimie","Physique","Humanités","Anglais"];
+ const tb=["SVT","Biotechnologies","Méthodes de calcul et raisonnement","Algorithmique et informatique","Physique-Chimie","Composition de français","Anglais"];
+ const pt=["Mathématiques A","Mathématiques B","Mathématiques C","Physique A","Physique B","Informatique","Modélisation","Français A","Français B","LVA","LVB","Sciences industrielles A","Sciences industrielles B","Sciences industrielles C"];
+ const common="Session 2027 — coefficients écrits officiels. Les moyennes simulées n’incluent pas les oraux, le TIPE ni les éventuels dossiers. La LVB facultative est traitée comme un bonus au-dessus de 10/20, sauf lorsqu’elle est obligatoire.";
+ const schools=(names,weights,keys,route,bonus=["LVB"])=>names.map((n,i)=>make(n,route,keys,weights[i],bonus));
+ if(t==="MP")return config("MP",mp,[
+ ...schools(mpNames,mpW,mp,"Banque CCINP 2027",["LVB"]),
+ make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,4,2,2,2,5,3],[])
+ ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
+ if(t==="MPI")return config("MPI",mpi,[
+ ...schools(mpiNames,mpiW,mpi,"Banque CCINP 2027"),
+ make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,3,3,4,5,3],[])
+ ],common);
+ if(t==="PC")return config("PC",pc,[
+ ...schools(pcNames,pcW,pc,"Banque CCINP 2027"),
+ make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,4,5,4,2,5,3],[])
+ ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
+ if(t==="PSI")return config("PSI",psi,[
+ ...schools(psiNames,psiW,psi,"Banque CCINP 2027"),
+ make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,3,4,2,4,2,5,3],[])
+ ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
+ if(t==="TSI")return config("TSI",tsi,schools(tsiNames,tsiW,tsi,"Banque CCINP 2027"),common+" Les coefficients sont individualisés par établissement dans le règlement TSI 2027.");
+ if(t==="TPC")return config("TPC",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[
+ make("Écoles du concours CCINP","CCINP TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[10,12,12,9,4,4,2,7]),
+ make("Groupe INSA","Groupe INSA TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","LVA"],[6,4,5,2.5,2.5],[])
+ ],common+" En TPC, les destinations documentées ici sont CCINP et Groupe INSA.");
+ if(t==="BCPST")return config("BCPST",bcp,[
+ make("Écoles d’ingénieurs agronomes (AGRO)","Concours commun BCPST AGRO",bcp,[4,4,4,4,4,4,4]),
+ make("Écoles nationales vétérinaires (VÉTO)","Concours commun BCPST VÉTO",bcp,[5,5,2,2,4,4,4]),
+ make("Concours Polytech BCPST","Polytech BCPST 2027",bcp,[4,0,0,4,1.5,1.5,3,2]),
+ make("Lorraine INP — ENSTIB","Concours ENSTIB BCPST",bcp,[2,2,1,2,1.5,1.5,2,2])
+ ],"Coefficients écrits 2027. AGRO regroupe les écoles agronomiques ; VÉTO les quatre écoles nationales vétérinaires. L’anglais AGRO/VÉTO intervient à l’admission, pas à l’admissibilité. Les coefficients Polytech et ENSTIB sont distincts.");
+ if(t==="TB")return config("TB",tb,[
+ make("Écoles d’ingénieurs agronomes (AGRO)","Concours commun TB AGRO",tb,[3,3,3,1,3,2]),
+ make("Écoles nationales vétérinaires (VÉTO)","Concours commun TB VÉTO",tb,[3,3,2,1,3,2]),
+ make("Lorraine INP — ENSTIB","Concours ENSTIB TB",tb,[3,1,2,1,3,2,2],[]),
+ make("ENS Paris-Saclay","Concours ENS TB",tb,[3,0,2,1,1,1,1],[])
+ ],"Coefficients écrits 2027 du règlement TB. AGRO et VÉTO sont deux concours séparés ; l’anglais compte à l’admission pour ces voies. ENSTIB et ENS ont leurs propres coefficients.");
+ if(t==="PT")return config("PT",pt,[
+ make("Concours Centrale-Supélec","Banque PT — écrit 2027",pt,[8,8,8,8,8,10,0,17,11,0,16,6,0,0]),
+ make("Concours commun Mines-Ponts","Banque PT — écrit 2027",pt,[0,3,4,4,3,1,0,5,3,0,4,0,2,0]),
+ make("Concours commun Arts et Métiers","Banque PT — écrit 2027",pt,[0,4,4,4,4,4,5,5,0,4,3,4,4,0]),
+ make("Concours commun INP","Banque PT — écrit 2027",pt,[0,8,7,8,6,4,5,4,2,2,7,4,3,0]),
+ make("ENS Paris-Saclay","Banque PT — écrit 2027",pt,[3,0,3,3,2,2,0,5,2,0,3,2,2,0]),
+ make("ENS Rennes","Banque PT — écrit 2027",pt,[3,0,3,3,2,2,0,5,2,0,4,3,3,0]),
+ make("Concours Polytech","Banque PT — écrit 2027",pt,[0,0,0,3,3,0,2,2,0,2,2,0,0,0]),
+ make("Concours Mines-Télécom","Banque PT — écrit 2027",pt,[0,3,4,4,3,2,0,5,3,0,6,0,0,0]),
+ make("Concours Avenir Prépas","Banque PT — écrit 2027",pt,[2,0,2,4,0,4,0,3,3,0,4,0,0,0])
+ ],"Banque PT 2027 : les coefficients sont publiés par concours, pas par école individuelle. Les écrits signalés comme comptant à l’admission sont inclus dans la simulation ; les oraux sont exclus. Groupe INSA non simulé ici, car son résultat combine dossier scolaire, écrits et entretien avec pondérations par domaine.");
+ return null;
+}
+
 function schoolConcoursConfig(){
  const category=String(data.academicCategory||"");
  const track=String(currentAcademicClass()||"");
  if(category!=="CPGE")return null;
+ const scienceConfig=scienceConcoursConfig(track);if(scienceConfig)return scienceConfig;
  if(/^ECT[12]$/.test(track))return {title:"Top 10 des écoles accessibles après ECT",subjects:["Étude et synthèse de textes ECT BCE","Résumé ECT BCE","LVA ECT BCE","LVB ECT BCE","Culture générale ECT BCE","Mathématiques ECT BCE","Économie-Droit ECT BCE","Management et gestion ECT BCE","Mathématiques ECT ECRICOME","Culture générale ECT ECRICOME","Management et gestion ECT ECRICOME","Économie-Droit ECT ECRICOME","LVA ECT ECRICOME","LVB ECT ECRICOME"]};
  if(/^ECG[12]$/.test(track))return {title:"Top 10 des écoles accessibles après ECG",subjects:["Étude et synthèse de textes ECG BCE","LVA ECG BCE","LVB ECG BCE","Culture générale BCE","Mathématiques 1 ECG BCE","Mathématiques 2 ECG BCE","ESH/HGG ECG BCE","Mathématiques ECG ECRICOME","ESH/HGG ECG ECRICOME","Culture générale ECG ECRICOME","Résumé ECG ECRICOME","LVA ECG ECRICOME","LVB ECG ECRICOME"]};
  const ecricome=(route)=>[
@@ -2746,8 +2819,6 @@ function schoolSubjectsForTrack(){
  const track=currentAcademicClass();
  const concoursConfig=schoolConcoursConfig();
  if(concoursConfig)return concoursConfig.subjects;
- const concoursConfig=schoolConcoursConfig();
- if(concoursConfig)return concoursConfig.subjects;
  if(data.academicCategory==="BUT"){
   if(/-(GEA|GACO|GEMA)$/.test(track))return ["Comptabilité","Finance","Contrôle de gestion","Marketing","Management","Droit","Économie","Anglais"];
   if(/-TC$/.test(track))return ["Marketing","Négociation","Vente","Commerce international","Économie","Droit","Anglais","Communication"];
@@ -2795,7 +2866,7 @@ function renderSchoolTools(){
  }
  const schoolPlanner=$("#schoolPlannerCard");
  const isBceTrack=["ECT1","ECT2","ECG1","ECG2"].includes(track);
- const isSpecializedCpge=false;
+ const isSpecializedCpge=category==="CPGE"&&/^(MP|MPI|PC|PSI|PT|TSI|BCPST|TB|TPC)[12]?$/.test(track);
  if(schoolPlanner)schoolPlanner.classList.remove("hidden");
  schoolDataInit();
  const mockWrap=$("#schoolMock")?.parentElement;
@@ -2964,17 +3035,21 @@ function renderSchoolAdmissionEstimate(){
   if(concoursConfig){
    const p=data.schoolProfile||{},g=p.grades||{};
    const results=concoursConfig.schools.map(school=>{
-    let points=0,usedCoef=0,totalCoef=0;
+    let points=0,usedCoef=0,totalCoef=0,bonusPoints=0;
     Object.entries(school.coeffs).forEach(([key,coef])=>{
-     totalCoef+=coef;
      if(!coef)return;
+     const isBonus=(school.bonusAbove10||[]).includes(key);
+     if(!isBonus)totalCoef+=coef;
      const grade=parseWeightedGrade(g[key]);
-     if(grade!==null){points+=grade*coef;usedCoef+=coef;}
+     if(grade!==null){
+      if(isBonus)bonusPoints+=Math.max(0,grade-10)*coef;
+      else{points+=grade*coef;usedCoef+=coef;}
+     }
     });
-    return {...school,average:usedCoef?points/usedCoef:null,coverage:totalCoef?usedCoef/totalCoef:0,usedCoef,totalCoef};
+    return {...school,average:usedCoef?(points+bonusPoints)/usedCoef:null,coverage:totalCoef?usedCoef/totalCoef:0,usedCoef,totalCoef,bonusPoints};
    });
    const rows=results.map((school,index)=>{
-    const average=school.average===null?"Moyenne non calculable":school.average.toFixed(2).replace(".",",")+"/20";
+    const average=school.average===null?"Moyenne non calculable":school.average.toFixed(2).replace(".",",")+"/20"+(school.bonusPoints>0?" (bonus inclus)":"");
     return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><strong>'+String(index+1)+'. '+escapeHtml(school.name)+'</strong><strong style="white-space:nowrap">'+average+'</strong></div><div class="tiny muted" style="margin-top:3px">'+escapeHtml(school.route)+' · coefficients renseignés : '+Math.round(school.coverage*100)+'% ('+school.usedCoef+'/'+school.totalCoef+')</div></div>';
    }).join("");
    target.innerHTML='<strong>'+escapeHtml(concoursConfig.title)+'</strong><p class="tiny muted" style="margin:6px 0 0">'+escapeHtml(route||"Les voies d’admission dépendent du règlement de la session.")+'</p><div style="margin-top:14px"><strong>Moyenne pondérée par établissement</strong><p class="tiny muted" style="margin:5px 0 8px">Chaque moyenne utilise les coefficients propres à la voie indiquée. Une moyenne partielle est calculée uniquement sur les notes renseignées ; le taux de couverture permet de voir ce qui manque.</p>'+rows+'</div><p class="tiny muted" style="margin-top:9px">'+escapeHtml(concoursConfig.note)+'</p><p class="tiny muted">Données de coefficients : session 2027. Les moyennes simulées ne sont ni des notes officielles ni des probabilités d’admission ; les épreuves orales et les autres éléments non indiqués ne sont pas inclus.</p>';
@@ -3809,8 +3884,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.21.00.00";
-const BETA_BUILD_ID="beta-2026-12-28-58";
+const BETA_VERSION="1.22.00.00";
+const BETA_BUILD_ID="beta-2026-12-28-59";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
