@@ -2610,7 +2610,7 @@ let schoolCriteriaDraft=null;
 
 function isCommerceSchoolTrack(category=data.academicCategory,track=currentAcademicClass()){
  const t=String(track||""),c=String(category||"");
- if(c==="CPGE")return /^(ECT|ECG)[12]$/.test(t)||/^(A-L|BL)[12]$/.test(t)||/^D[12]-[12]$/.test(t);
+ if(c==="CPGE")return /^(ECT|ECG)[12]$/.test(t)||/^(A-L|BL)[12]$/.test(t)||/^D[12]-[12]$/.test(t)||/^(MP|MPI|PC|PSI|PT|BCPST|TB|TPC|TSI|ATS-SCI|MPSI|MP2I|PCSI|PTSI)/.test(t);
  if(c==="BUT")return /^BUT[123]-(GEA|GACO|TC|GEMA)$/.test(t);
  if(c==="BTS")return /^BTS-(CG|MCO|NDRC|GPME|SAM)[12]$/.test(t);
  if(c==="LICENCE")return /^LIC-(EG|AES)[123]$/.test(t);
@@ -3815,8 +3815,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.18.00.00";
-const BETA_BUILD_ID="beta-2026-12-28-55";
+const BETA_VERSION="1.19.00.00";
+const BETA_BUILD_ID="beta-2026-12-28-56";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
