@@ -207,13 +207,13 @@
         {title:"Masters Gestion, Finance, Comptabilité, Contrôle ou RH",detail:"Candidature en M1 après le BUT3 selon les acquis et les attendus.",url:links.monmaster},
         {title:"IAE et écoles universitaires de management",detail:"Admissions sélectives sur dossier, entretien et parfois test.",url:links.iae},
         {title:"Écoles de management — admissions sur titre",detail:"Certaines écoles recrutent après BUT2 ou BUT3 ; places et épreuves variables.",url:links.ecricomeAST},
-        {title:"Prépa ATS économie-gestion",detail:"Possible après un BUT2 ou BUT3 tertiaire pour préparer les admissions parallèles, avec une L3 universitaire en parallèle.",url:"https://www.onisep.fr/formation/apres-le-bac/les-prepas-ats-economie-gestion"}
+        {title:"Prépa ATS économie-gestion",detail:"Possible après un BUT2 ou BUT3 tertiaire pour préparer les admissions parallèles, avec une L3 universitaire en parallèle.",url:"https://www.onisep.fr/formation/apres-le-bac/les-etudes-superieures/les-principales-filieres-d-etudes-superieures/les-cpge-classes-preparatoires-aux-grandes-ecoles/les-prepas-economiques-et-commerciales/la-prepa-ats-economie-gestion"}
       ]},
       TC: {title:"Après un BUT Techniques de commercialisation",intro:"Le BUT TC confère le grade de licence. Les poursuites cohérentes concernent marketing, vente, commerce, communication et management.",items:[
         {title:"Masters Marketing, Vente, Commerce et Management",detail:"Candidature en M1 après le BUT3 selon le parcours et les prérequis.",url:links.monmaster},
         {title:"Écoles de management — admissions sur titre",detail:"Admissions possibles après BUT2 ou BUT3 dans certaines écoles, selon leurs critères.",url:links.ecricomeAST},
         {title:"IAE — masters Marketing et Management",detail:"Sélection sur dossier et parfois test ou entretien.",url:links.iae},
-        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après BUT2 ou BUT3 tertiaire, avec une L3 universitaire en parallèle.",url:"https://www.onisep.fr/formation/apres-le-bac/les-prepas-ats-economie-gestion"}
+        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après BUT2 ou BUT3 tertiaire, avec une L3 universitaire en parallèle.",url:"https://www.onisep.fr/formation/apres-le-bac/les-etudes-superieures/les-principales-filieres-d-etudes-superieures/les-cpge-classes-preparatoires-aux-grandes-ecoles/les-prepas-economiques-et-commerciales/la-prepa-ats-economie-gestion"}
       ]},
       INFO: {title:"Après un BUT Informatique",intro:"Le BUT Informatique confère le grade de licence. Une poursuite en master ou école d'ingénieurs est possible si le dossier et les compétences correspondent aux prérequis.",items:[
         {title:"Masters Informatique, Systèmes, Réseaux, Cybersécurité ou Data",detail:"Candidature en M1 après le BUT3 ; les spécialités exigent des acquis techniques précis.",url:links.monmaster},
@@ -229,7 +229,7 @@
         {title:"Masters Gestion, Management, Marketing ou Entrepreneuriat",detail:"Candidature en M1 après le BUT3 selon les enseignements et le projet.",url:links.monmaster},
         {title:"IAE — masters de gestion",detail:"Sélection sur dossier et parfois test ou entretien.",url:links.iae},
         {title:"Écoles de management — admissions sur titre",detail:"Certaines écoles recrutent après BUT2 ou BUT3, selon les places et critères.",url:links.ecricomeAST},
-        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après BUT2 ou BUT3 tertiaire pour viser des admissions parallèles.",url:"https://www.onisep.fr/formation/apres-le-bac/les-prepas-ats-economie-gestion"}
+        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après BUT2 ou BUT3 tertiaire pour viser des admissions parallèles.",url:"https://www.onisep.fr/formation/apres-le-bac/les-etudes-superieures/les-principales-filieres-d-etudes-superieures/les-cpge-classes-preparatoires-aux-grandes-ecoles/les-prepas-economiques-et-commerciales/la-prepa-ats-economie-gestion"}
       ]}
     },
     BTS: {
@@ -243,13 +243,13 @@
         {title:"Licence professionnelle Commerce, Distribution ou Marketing",detail:"Poursuite fréquente après un bon dossier dans une spécialité liée au commerce.",url:"https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-management-commercial-operationnel"},
         {title:"Licence Gestion ou Économie-Gestion",detail:"Admission en L2 ou L3 éventuellement étudiée par l'université."},
         {title:"Écoles de commerce et de management",detail:"Certaines écoles proposent des admissions parallèles aux titulaires de BTS.",url:links.ecricomeAST},
-        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après un BTS tertiaire, avec une L3 universitaire en parallèle.",url:"https://www.onisep.fr/formation/apres-le-bac/les-prepas-ats-economie-gestion"}
+        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après un BTS tertiaire, avec une L3 universitaire en parallèle.",url:"https://www.onisep.fr/formation/apres-le-bac/les-etudes-superieures/les-principales-filieres-d-etudes-superieures/les-cpge-classes-preparatoires-aux-grandes-ecoles/les-prepas-economiques-et-commerciales/la-prepa-ats-economie-gestion"}
       ]},
       NDRC: {title:"Après un BTS NDRC",intro:"Les poursuites cohérentes concernent vente, négociation, commerce, marketing digital et relation client.",items:[
         {title:"Licences professionnelles Commerce, Vente et Marketing digital",detail:"Candidature sur dossier dans une spécialité correspondant aux compétences du BTS."},
         {title:"Licence Gestion ou Économie-Gestion",detail:"Admission en L2 ou L3 éventuellement étudiée selon les équivalences."},
         {title:"Écoles de commerce — admissions parallèles",detail:"Certaines écoles recrutent des titulaires de BTS, selon le dossier et les places.",url:links.ecricomeAST},
-        {title:"Prépa ATS économie-gestion",detail:"Voie de préparation possible après un BTS tertiaire.",url:"https://www.onisep.fr/formation/apres-le-bac/les-prepas-ats-economie-gestion"}
+        {title:"Prépa ATS économie-gestion",detail:"Voie de préparation possible après un BTS tertiaire.",url:"https://www.onisep.fr/formation/apres-le-bac/les-etudes-superieures/les-principales-filieres-d-etudes-superieures/les-cpge-classes-preparatoires-aux-grandes-ecoles/les-prepas-economiques-et-commerciales/la-prepa-ats-economie-gestion"}
       ]},
       SIO: {title:"Après un BTS Services informatiques aux organisations",intro:"Les poursuites dépendent fortement de l'option suivie : SISR (infrastructures, systèmes et réseaux) ou SLAM (développement).",items:[
         {title:"Licence professionnelle Informatique",detail:"Poursuite possible en développement, systèmes, réseaux, cybersécurité ou administration, selon l'option."},
@@ -261,13 +261,13 @@
         {title:"Licences professionnelles Gestion, RH ou Comptabilité",detail:"Candidature sur dossier dans une spécialité liée aux compétences acquises.",url:"https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-gestion-de-la-pme2"},
         {title:"Licence AES ou Gestion",detail:"Admission en L2 ou L3 éventuellement étudiée selon les équivalences."},
         {title:"Écoles de management — admissions parallèles",detail:"Certaines écoles acceptent des titulaires de BTS, avec sélection.",url:links.ecricomeAST},
-        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après un BTS tertiaire aux admissions parallèles.",url:"https://www.onisep.fr/formation/apres-le-bac/les-prepas-ats-economie-gestion"}
+        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après un BTS tertiaire aux admissions parallèles.",url:"https://www.onisep.fr/formation/apres-le-bac/les-etudes-superieures/les-principales-filieres-d-etudes-superieures/les-cpge-classes-preparatoires-aux-grandes-ecoles/les-prepas-economiques-et-commerciales/la-prepa-ats-economie-gestion"}
       ]},
       SAM: {title:"Après un BTS Support à l'action managériale",intro:"Les poursuites cohérentes concernent l'assistanat de direction, la gestion administrative, les ressources humaines, la communication et la gestion de projet.",items:[
         {title:"Licences professionnelles Administration, RH ou Gestion de projet",detail:"Candidature sur dossier dans une spécialité liée aux missions exercées."},
         {title:"Licence AES ou Gestion",detail:"Admission en L2 ou L3 éventuellement étudiée selon le dossier et les équivalences."},
         {title:"Écoles de management — admissions parallèles",detail:"Possibilité dans certains établissements selon les diplômes admis et les places.",url:links.ecricomeAST},
-        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après un BTS tertiaire pour viser des admissions parallèles.",url:"https://www.onisep.fr/formation/apres-le-bac/les-prepas-ats-economie-gestion"}
+        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après un BTS tertiaire pour viser des admissions parallèles.",url:"https://www.onisep.fr/formation/apres-le-bac/les-etudes-superieures/les-principales-filieres-d-etudes-superieures/les-cpge-classes-preparatoires-aux-grandes-ecoles/les-prepas-economiques-et-commerciales/la-prepa-ats-economie-gestion"}
       ]}
     }
   };
