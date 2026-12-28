@@ -2921,9 +2921,10 @@ function schoolConcoursConfig(){
   {name:"ENS Rennes",route:"Concours Droit-Économie",coeffs:{"Économie ENS Rennes":4,"Droit civil ENS Rennes":4,"Option ENS Rennes":4,"Langue ENS Rennes":3}},
   edhec,...ecricome("ECRICOME D1/D2")
  ]};
- if(/^D2-/.test(track))return {title:"Écoles et concours accessibles après D2",subjects:["Dossier académique ECRICOME","Test logique ECRICOME","Test anglais ECRICOME","Microéconomie ENS","Mathématiques et statistiques ENS","Option économie/gestion ENS","Macroéconomie ENS","Épreuve au choix EDHEC","Synthèse EDHEC","LVA EDHEC"],note:"Pour ECRICOME, les tests sont des scores standardisés et non des notes sur 20. Les équivalents /20 saisis servent uniquement à une simulation indicative ; ils ne reproduisent pas le calcul officiel.",schools:[
+ if(/^D2-/.test(track))return {title:"Écoles et concours accessibles après D2",subjects:["Dossier académique ECRICOME","Test logique ECRICOME","Test anglais ECRICOME","Microéconomie ENS","Mathématiques et statistiques ENS","Option économie/gestion ENS","Macroéconomie ENS","Épreuve au choix EDHEC","Synthèse EDHEC","LVA EDHEC"],note:"Pour l’ENS Paris-Saclay, les écrits comprennent microéconomie (4), mathématiques-statistiques (4), option dominante économie ou gestion (2) et macroéconomie (2). Pour l’ENSAI et l’INSEE (attaché statisticien), l’option n’est pas notée : coefficients 4, 6 et 2. Pour ECRICOME, les tests sont des scores standardisés et non des notes sur 20 ; les équivalents /20 saisis servent uniquement à une simulation indicative et ne reproduisent pas le calcul officiel.",schools:[
   {name:"ENS Paris-Saclay",route:"Concours Économie-Gestion option I",coeffs:{"Microéconomie ENS":4,"Mathématiques et statistiques ENS":4,"Option économie/gestion ENS":2,"Macroéconomie ENS":2}},
-  {name:"ENSAI",route:"Concours D2",coeffs:{"Microéconomie ENS":4,"Mathématiques et statistiques ENS":6,"Macroéconomie ENS":2}},
+  {name:"ENSAI",route:"Concours D2 — banque Économie-Gestion",coeffs:{"Microéconomie ENS":4,"Mathématiques et statistiques ENS":6,"Macroéconomie ENS":2}},
+  {name:"INSEE — Attaché statisticien",route:"Concours D2 — banque Économie-Gestion",coeffs:{"Microéconomie ENS":4,"Mathématiques et statistiques ENS":6,"Macroéconomie ENS":2}},
   edhec,...ecricome("ECRICOME D1/D2")
  ]};
  if(/^A-L/.test(track))return {title:"Top 10 indicatif des écoles de management accessibles après A/L",subjects:["Étude et synthèse de textes BCE","LVA BCE","LVB BCE","Dissertation littéraire/philosophique BCE","Histoire ou géographie BCE","Moyenne ENS","Composition française ECRICOME","Composition philosophie ECRICOME","Composition histoire ECRICOME","Langue ancienne/géographie ECRICOME","Commentaire langue étrangère ECRICOME"],note:"Coefficients BCE et ECRICOME de la session 2027. Les écoles BCE utilisent la moyenne ENS saisie séparément ; les écoles ECRICOME utilisent les notes de la BEL. Les oraux ne sont pas inclus.",schools:[
@@ -4029,8 +4030,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.23.06.00";
-const BETA_BUILD_ID="beta-2026-12-28-69";
+const BETA_VERSION="1.23.07.00";
+const BETA_BUILD_ID="beta-2026-12-28-70";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
