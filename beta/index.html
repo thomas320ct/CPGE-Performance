@@ -2864,7 +2864,7 @@ function scienceConcoursConfig(track){
  ptEntry("Concours Polytech — ESIX Normandie",[0,0,3,3,0,2,0,2,2,0,2,2,0]),
  ptEntry("Concours Mines-Télécom",[0,3,4,4,3,2,0,5,3,0,6,0,0]),
  ptEntry("Concours Avenir Prépas — BUILDERS",[2,0,2,4,0,4,0,3,3,0,4,0,0]),
- ptEntry("Aflokkat — MIRA",[3,0,3,3,0,0,0,2,2,0,3,3,0]),
+ ptEntry("Aflokkat — MIRA",[3,0,3,3,0,4,0,2,2,0,3,3,0]),
  ptEntry("3iL Ingénieurs",[5,5,0,3,0,5,3,0,3,0,2,2,0]),
  ptEntry("Centrale Lyon ENISE",[0,3,3,3,0,3,0,4,0,3,3,3,0]),
  ptEntry("EFREI Paris — Bordeaux",[3,0,3,4,0,4,0,3,3,0,4,0,0]),
@@ -2880,7 +2880,7 @@ function scienceConcoursConfig(track){
  ptEntry("ENSISA Mulhouse",[0,8,7,8,6,4,5,4,2,2,7,4,3]),
  ptEntry("ENSM Nantes",[0,3,0,3,0,2,0,4,4,0,2,2,0]),
  ptEntry("ICAM Strasbourg",[3,0,2,3,0,4,0,2,1,0,3,2,0]),
- ptEntry("Lorraine INP — ENSTIB",[1,1,1,2,1,1,2,2,2,0,1,1,1]),
+ ptEntry("Lorraine INP — ENSTIB",[1,1,1,2,1,1,0,2,2,0,1,1,1]),
  ptEntry("École supérieure du bois — ESB Nantes",[2,1,2,3,2,2,4,0,3,0,2,2,1]),
  ptEntry("ESEO",[5,0,5,5,0,5,0,2,3,0,5,0,0]),
  ptEntry("ESIEE Paris",[3,0,3,3,0,3,0,2,3,0,3,0,0]),
@@ -4029,8 +4029,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.23.01.00";
-const BETA_BUILD_ID="beta-2026-12-28-64";
+const BETA_VERSION="1.23.02.00";
+const BETA_BUILD_ID="beta-2026-12-28-65";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
