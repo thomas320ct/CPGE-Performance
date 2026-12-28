@@ -23,7 +23,10 @@
     edhecPreMaster: "https://www.edhec.edu/fr/programmes/grande-ecole/filieres",
     emlyon: "https://em-lyon.com/fr/etudiant/programme-grande-ecole-pge/ast",
     iae: "https://www.iae-france.fr/les-formations/sinscrire-en-iae/",
-    monmaster: "https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/"
+    monmaster: "https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/",
+    centrale: "https://www.concours-centrale-supelec.fr/",
+    pt: "https://www.banquept.fr/",
+    ensRennes: "https://www.ens-rennes.fr/"
   };
   const licenceOptions = [
     ["LIC-EG1","Licence Économie-Gestion — L1"],["LIC-EG2","Licence Économie-Gestion — L2"],["LIC-EG3","Licence Économie-Gestion — L3"],
@@ -52,56 +55,149 @@
     });
   }
   const pathways = {
-    economic: {
-      title: "Écoles de management après une CPGE économique",
-      intro: "Les voies ECT et ECG disposent de concours dédiés. Les épreuves et coefficients doivent être lus dans la voie exacte et, pour ECG, dans la combinaison réellement suivie.",
+    economicECT: {
+      title: "Concours après une CPGE ECT",
+      intro: "La voie ECT prépare principalement aux concours d’entrée des programmes Grande École de management. Les candidats doivent vérifier les écoles recrutant effectivement en ECT et les épreuves propres à cette voie.",
       items: [
-        {title:"Banque commune d’épreuves (BCE)",detail:"Concours principal vers les programmes Grande École de nombreuses écoles de management. Les écoles, épreuves et coefficients diffèrent entre ECT et ECG.",url:links.bce},
-        {title:"ECRICOME Prépas ECG / ECT",detail:"Concours commun donnant accès à EM Strasbourg, KEDGE, MBS, NEOMA et Rennes School of Business. Réservé aux étudiants de 2e année ECG ou ECT.",url:links.ecricomeEC}
+        {title:"BCE — voie ECT",detail:"Concours principal d’accès aux programmes Grande École des écoles de management recrutant en voie technologique. Les places, épreuves et coefficients sont propres à la voie ECT.",url:links.bce},
+        {title:"ECRICOME Prépas — voie ECT",detail:"Concours commun réservé aux étudiants de deuxième année ECT et ECG, avec des modalités et épreuves propres à chaque voie.",url:links.ecricomeEC}
       ]
     },
-    literary: {
-      title: "Écoles après une CPGE littéraire",
-      intro: "Les candidatures aux écoles de management s'appuient sur les banques littéraires : BEL pour A/L et BL-SES pour B/L. Les modalités ne sont pas interchangeables.",
+    economicECG: {
+      title: "Concours après une CPGE ECG",
+      intro: "La voie ECG ouvre les concours des écoles de management. Les épreuves de mathématiques et de spécialité dépendent du parcours suivi (mathématiques appliquées ou approfondies, ESH ou HGG).",
       items: [
-        {title:"Banque BEL — voie A/L",detail:"Inscription à la banque BEL via le portail dédié, avec inscription obligatoire à l’un des concours ENS. Les écoles partenaires BCE utilisent les résultats ENS et leurs épreuves spécifiques.",url:links.bel},
-        {title:"BCE — voie B/L",detail:"La filière B/L s’inscrit directement à la BCE et suit les épreuves ainsi que les coefficients spécifiques de cette voie.",url:links.bceBL},
-        {title:"ECRICOME Prépas Littéraires",detail:"Pour les étudiants de 2e année A/L, B/L-SES ou ENS Lyon. Accès à EM Strasbourg, KEDGE, MBS, NEOMA et Rennes School of Business, selon les modalités BEL ou BL-SES.",url:links.ecricomeLit}
+        {title:"BCE — voie ECG",detail:"Concours principal d’accès aux programmes Grande École des écoles de management. Vérifier les épreuves et coefficients correspondant à la combinaison d’options suivie.",url:links.bceEcg},
+        {title:"ECRICOME Prépas — voie ECG",detail:"Concours commun de deuxième année ECG, avec épreuves spécifiques à la voie générale.",url:links.ecricomeEC}
+      ]
+    },
+    literaryAL: {
+      title: "Concours et poursuites d’études après une CPGE A/L",
+      intro: "La voie A/L passe notamment par la Banque d’épreuves littéraires (BEL). Les débouchés comprennent les ENS, des écoles partenaires et, selon les résultats, des écoles de management.",
+      items: [
+        {title:"Banque d’épreuves littéraires (BEL)",detail:"Banque commune utilisée notamment pour les concours des ENS et les admissions de certaines écoles partenaires. Les conditions varient selon l’établissement.",url:links.bel},
+        {title:"ECRICOME Prépas Littéraires",detail:"Concours destiné aux étudiants de deuxième année des filières littéraires éligibles, selon les modalités BEL et le règlement de la session.",url:links.ecricomeLit}
+      ]
+    },
+    literaryBL: {
+      title: "Concours et poursuites d’études après une CPGE B/L",
+      intro: "La B/L combine mathématiques, sciences sociales et disciplines littéraires. Ses voies d’accès aux écoles et aux ENS ne sont pas celles de la seule filière A/L.",
+      items: [
+        {title:"BCE — voie B/L",detail:"Voie spécifique B/L pour les écoles de management qui recrutent par cette banque. Les épreuves et coefficients sont propres à la filière.",url:links.bceBL},
+        {title:"ECRICOME Prépas Littéraires",detail:"Concours accessible aux étudiants B/L-SES éligibles, selon le règlement et les modalités de la session.",url:links.ecricomeLit},
+        {title:"Concours des ENS — voie B/L",detail:"Poursuite possible vers les ENS et les formations sélectives en sciences sociales, selon les concours et spécialités.",url:links.ens}
       ]
     },
     scientific: {
-      title: "Écoles d'ingénieurs et de management après une CPGE scientifique",
-      intro: "La liste exacte dépend de la classe de deuxième année (MP, MPI, PC, PSI, PT, TSI, BCPST…) et parfois de l'option. Une première année MPSI, MP2I, PCSI ou PTSI ne détermine pas à elle seule toutes les banques accessibles.",
+      title: "Concours après une CPGE scientifique",
+      intro: "Les concours se passent après la deuxième année et dépendent de la filière suivie (MP, MPI, PC, PSI, PT, TSI ou BCPST). En première année, la spécialisation de deuxième année n’est pas encore toujours déterminée.",
       items: [
-        {title:"Concours commun INP (CCINP)",detail:"Banque d'accès à un ensemble d'écoles d'ingénieurs. Filières et écoles recrutées à vérifier dans la notice annuelle.",url:links.ccinp},
-        {title:"Concours Mines-Télécom",detail:"Recrutement via plusieurs banques selon la filière : Mines-Ponts, Banque PT, Centrale-Supélec ou G2E. Vérifier la filière de deuxième année.",url:links.mines},
-        {title:"Banque Agro-Véto",detail:"Concours pour les écoles vétérinaires et agronomiques accessibles aux étudiants de BCPST, selon les conditions de la session.",url:links.agro},
-        {title:"Concours G2E",detail:"Banque d’accès aux écoles de géologie et d’environnement ouverte aux étudiants de BCPST, selon le règlement annuel.",url:links.g2e},
-        {title:"ECRICOME Prépas Scientifiques",detail:"Voie spécifique pour rejoindre les cinq écoles de management ECRICOME après une CPGE scientifique, sous réserve des filières éligibles précisées au règlement.",url:links.ecricomeSci}
+        {title:"Concours commun INP (CCINP)",detail:"Banque d’accès à de nombreuses écoles d’ingénieurs. Les filières admissibles et les écoles recrutées sont précisées dans la notice annuelle.",url:links.ccinp},
+        {title:"Concours Mines-Télécom",detail:"Concours d’accès à des écoles d’ingénieurs, avec des modalités qui dépendent de la filière et de la banque utilisée.",url:links.mines},
+        {title:"Concours Centrale-Supélec",detail:"Voie majeure d’accès à plusieurs écoles d’ingénieurs pour les filières scientifiques concernées, selon le règlement annuel.",url:links.centrale},
+        {title:"Banque PT",detail:"Banque spécifique aux étudiants de deuxième année PT, après une première année PTSI ou un parcours équivalent autorisé.",url:links.pt},
+        {title:"Banque Agro-Véto — BCPST",detail:"Concours d’accès aux écoles vétérinaires et agronomiques pour les étudiants de BCPST, selon les conditions de la session.",url:links.agro},
+        {title:"Concours G2E — BCPST",detail:"Concours d’accès à des écoles de géologie et d’environnement ouvert aux étudiants de BCPST, selon le règlement annuel.",url:links.g2e}
       ]
     },
-    d: {
-      title: "Écoles après une CPGE D1 / D2",
-      intro: "Les prépas D1 et D2 ont leurs propres voies d'accès : elles ne doivent pas être assimilées aux concours ECT/ECG ou aux admissions parallèles classiques.",
+    d1: {
+      title: "Poursuites d’études après une CPGE D1",
+      intro: "La D1 associe droit et économie et prépare notamment aux concours de l’ENS Rennes ainsi qu’à des poursuites d’études en droit, économie et management. Les admissions dépendent du parcours universitaire associé.",
       items: [
-        {title:"ECRICOME D1/D2",detail:"Concours dédié aux étudiants de deuxième année ENS Rennes D1 et ENS Paris-Saclay D2. Accès aux cinq écoles ECRICOME.",url:links.ecricomeD},
-        {title:"Concours des ENS et écoles partenaires",detail:"Les voies et options diffèrent entre D1 et D2. Consulter les règlements des ENS et les banques associées.",url:links.ensSaclay},
-        {title:"EDHEC — concours Pré-Master",detail:"L'EDHEC indique une voie Pré-Master ouverte notamment aux étudiants de deuxième année de CPGE ENS D1/D2, selon les conditions de la session.",url:links.edhecPreMaster}
+        {title:"ENS Rennes — département Droit-Économie",detail:"Concours et voies universitaires propres à la D1. Vérifier les conditions et le statut du parcours auprès de l’ENS Rennes.",url:links.ensRennes},
+        {title:"ECRICOME D1/D2",detail:"Concours commun destiné aux étudiants de deuxième année des CPGE D1 et D2 éligibles.",url:links.ecricomeD},
+        {title:"EDHEC — voie Pré-Master",detail:"Une voie d’admission dédiée à certains profils de CPGE ENS D1/D2 est indiquée par l’école ; vérifier les conditions de la session.",url:links.edhecPreMaster}
       ]
     },
-    licence: {
-      title: "Écoles de management après une licence",
-      intro: "Le niveau validé compte autant que la mention de licence. En pratique, les voies les plus fréquentes sont les admissions sur titre : Bac+2 après L2 (AST1 selon les écoles) et Bac+3 après L3 (AST2). L'admissibilité dépend du diplôme exact et du règlement de chaque école.",
+    d2: {
+      title: "Poursuites d’études après une CPGE D2",
+      intro: "La D2 associe économie, gestion et mathématiques et prépare notamment aux concours de l’ENS Paris-Saclay, ainsi qu’à des poursuites d’études en économie et management.",
       items: [
-        {title:"ECRICOME Tremplin Bac+2 — après L2",detail:"Licence 2 en cours ou validée parmi les diplômes éligibles. Accès au Pré-Master des écoles participantes : EM Strasbourg, KEDGE et NEOMA.",url:links.ecricomeAST},
-        {title:"ECRICOME Tremplin Bac+3 — après L3",detail:"Licence 3 en cours ou validée, quelle que soit la filière, sous réserve du règlement. Accès au Master 1 des écoles participantes.",url:links.ecricomeAST},
-        {title:"SKEMA — admissions sur titre",detail:"AST1 après Bac+2 et AST2 après Bac+3 ou plus. Les conditions et épreuves sont précisées par l'école.",url:links.skema},
-        {title:"EDHEC — AST2",detail:"Admission en Cycle Master ouverte notamment aux titulaires ou candidats en cours d'obtention d'une Licence 3 française minimum.",url:links.edhec},
-        {title:"emlyon — AST",detail:"Admission au Programme Grande École pour les titulaires d'un niveau Bac+3/4/5, selon les conditions de candidature.",url:links.emlyon},
-        {title:"IAE — entrée en L3 après Bac+2",detail:"Les IAE universitaires proposent des licences en gestion, finance, marketing, RH ou comptabilité. L’accès après L2 dépend des prérequis, du dossier et parfois du Score IAE Message.",url:links.iae},
-        {title:"IAE — entrée en Master après Bac+3",detail:"Après une licence, les IAE proposent des masters en gestion, finance, marketing, RH ou comptabilité. Sélection sur dossier, entretien et parfois Score IAE Message.",url:links.iae},
-        {title:"Masters universitaires — après Bac+3 (Mon Master)",detail:"Après une licence validée ou en cours de validation, candidature en première année de master via la plateforme nationale, sous réserve des prérequis de chaque formation.",url:links.monmaster}
+        {title:"ENS Paris-Saclay — département Économie et gestion",detail:"Concours et voies d’admission propres à la D2. Vérifier les conditions, options et épreuves de la session.",url:links.ensSaclay},
+        {title:"ECRICOME D1/D2",detail:"Concours commun destiné aux étudiants de deuxième année des CPGE D1 et D2 éligibles.",url:links.ecricomeD},
+        {title:"EDHEC — voie Pré-Master",detail:"Une voie d’admission dédiée à certains profils de CPGE ENS D1/D2 est indiquée par l’école ; vérifier les conditions de la session.",url:links.edhecPreMaster}
       ]
+    }
+  };
+  const licencePathways = {
+    "EG": {
+      title:"Licence Économie-Gestion",
+      intro:"Les poursuites d’études les plus naturelles concernent l’économie, la gestion, la finance, la comptabilité et le management. Les admissions en école de management sont des possibilités complémentaires, sélectives et soumises aux critères de chaque école.",
+      l2:[
+        {title:"Poursuite en L3 Économie-Gestion ou parcours spécialisé",detail:"Candidature en troisième année selon les résultats, les enseignements suivis et les capacités d’accueil de l’université.",url:links.monmaster},
+        {title:"IAE — accès en L3 Gestion",detail:"Certains IAE recrutent en L3 après un Bac+2 compatible, sur dossier et parfois avec le Score IAE Message.",url:links.iae},
+        {title:"Admissions sur titre Bac+2 — écoles de management",detail:"Quelques écoles proposent une entrée après Bac+2. Vérifier l’éligibilité de la licence, les épreuves et le niveau demandé.",url:links.ecricomeAST}
+      ],
+      l3:[
+        {title:"Masters Économie, Gestion, Finance, Comptabilité et Contrôle",detail:"Candidature en M1 selon la mention, les prérequis, les résultats et le projet. Les masters nationaux passent par Mon Master.",url:links.monmaster},
+        {title:"IAE — masters de gestion",detail:"Masters en finance, contrôle de gestion, comptabilité, marketing ou ressources humaines selon les IAE et le dossier.",url:links.iae},
+        {title:"Admissions sur titre Bac+3 — écoles de management",detail:"Voie complémentaire possible pour certains programmes Grande École. Sélection sur dossier et épreuves propres à chaque école.",url:links.ecricomeAST}
+      ]
+    },
+    "AES": {
+      title:"Licence Administration économique et sociale (AES)",
+      intro:"Les poursuites cohérentes se situent notamment en administration, gestion, ressources humaines, économie sociale, droit social et management public. L’accès dépend fortement des matières suivies et de la spécialisation.",
+      l2:[
+        {title:"Poursuite en L3 AES ou parcours spécialisé",detail:"Candidature en L3 selon le dossier et les enseignements validés ; des parcours en RH, administration ou gestion peuvent être proposés.",url:links.monmaster},
+        {title:"IAE — accès en L3",detail:"Possible dans certains IAE lorsque les acquis en économie, gestion et méthodes quantitatives correspondent aux prérequis.",url:links.iae}
+      ],
+      l3:[
+        {title:"Masters Administration publique, RH, Management public et ESS",detail:"Candidatures en M1 selon la mention, les stages, les enseignements et les prérequis de chaque formation.",url:links.monmaster},
+        {title:"IAE — masters en management et ressources humaines",detail:"Possibles selon les acquis en gestion et la sélection de l’IAE concerné.",url:links.iae}
+      ]
+    },
+    "DROIT": {
+      title:"Licence Droit",
+      intro:"La poursuite la plus naturelle est le master en droit, dans une spécialité cohérente avec le parcours. Les écoles de commerce ne constituent pas le débouché standard de cette licence.",
+      l2:[
+        {title:"Poursuite en L3 Droit",detail:"Candidature en troisième année, éventuellement dans un parcours spécialisé (droit privé, public, affaires…), selon les résultats et les capacités d’accueil.",url:links.monmaster}
+      ],
+      l3:[
+        {title:"Masters de droit",detail:"Masters en droit privé, public, des affaires, social, fiscal, pénal ou autres spécialités selon les acquis et les prérequis.",url:links.monmaster},
+        {title:"IEJ et préparation aux concours juridiques",detail:"Selon le projet : préparation aux concours et examens juridiques, avec des conditions propres à chaque profession.",url:links.monmaster}
+      ]
+    },
+    "MATH": {
+      title:"Licence Mathématiques",
+      intro:"Les poursuites naturelles sont les masters de mathématiques, mathématiques appliquées, statistiques et modélisation. Les parcours en actuariat, data ou finance quantitative exigent un socle quantitatif solide.",
+      l2:[
+        {title:"Poursuite en L3 Mathématiques ou Mathématiques appliquées",detail:"Choix du parcours selon les résultats en analyse, algèbre, probabilités et informatique.",url:links.monmaster},
+        {title:"Parcours renforcé en statistiques ou informatique",detail:"Candidature possible selon les enseignements validés et les prérequis de l’établissement.",url:links.monmaster}
+      ],
+      l3:[
+        {title:"Masters Mathématiques et Mathématiques appliquées",detail:"Poursuite en analyse, modélisation, probabilités, statistiques ou calcul scientifique.",url:links.monmaster},
+        {title:"Masters Statistiques, Data science et Actuariat",detail:"Possibles lorsque le niveau en probabilités, statistiques, programmation et mathématiques correspond aux prérequis.",url:links.monmaster},
+        {title:"Masters Finance quantitative",detail:"Parcours sélectifs nécessitant généralement un excellent niveau en mathématiques et statistiques.",url:links.monmaster}
+      ]
+    },
+    "INFO": {
+      title:"Licence Informatique",
+      intro:"Les poursuites les plus cohérentes sont les masters informatiques et les spécialisations techniques. Le choix dépend des projets réalisés, des compétences de programmation et des enseignements validés.",
+      l2:[
+        {title:"Poursuite en L3 Informatique",detail:"Parcours possibles en développement, systèmes, réseaux, données ou informatique fondamentale selon l’université.",url:links.monmaster},
+        {title:"Parcours professionnalisant en informatique",detail:"Licence professionnelle ou formation spécialisée possible selon le projet et les conditions d’admission.",url:links.monmaster}
+      ],
+      l3:[
+        {title:"Masters Informatique",detail:"Masters en génie logiciel, systèmes, réseaux, bases de données, cybersécurité ou informatique fondamentale.",url:links.monmaster},
+        {title:"Masters Intelligence artificielle et Data",detail:"Accès conditionné par les acquis en algorithmique, programmation, mathématiques et statistiques.",url:links.monmaster}
+      ]
+    },
+    "SHS": {
+      title:"Licence Lettres / Sciences humaines",
+      intro:"Les débouchés dépendent fortement de la discipline exacte : lettres, histoire, géographie, philosophie, sociologie ou autre. Il faut éviter de mélanger des masters qui n’ont pas les mêmes prérequis.",
+      l2:[
+        {title:"Poursuite en L3 dans la discipline",detail:"Poursuite dans la mention ou candidature vers un parcours proche, selon les enseignements et les capacités d’accueil.",url:links.monmaster}
+      ],
+      l3:[
+        {title:"Masters disciplinaires",detail:"Masters de lettres, histoire, géographie, philosophie ou sciences sociales selon la mention et le dossier.",url:links.monmaster},
+        {title:"Masters MEEF, communication ou métiers de la culture",detail:"Pistes possibles selon la discipline, l’expérience et les prérequis propres à chaque formation.",url:links.monmaster}
+      ]
+    },
+    "AUTRE": {
+      title:"Autre licence",
+      intro:"La mention exacte est indispensable pour proposer des poursuites d’études sérieuses. Les débouchés ne peuvent pas être déduits du seul intitulé « autre licence ».",
+      l2:[],
+      l3:[]
     }
   };
   function currentProfile(){
@@ -114,14 +210,26 @@
     return '<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>'+esc(item.title)+'</strong><p class="tiny muted" style="margin:5px 0 7px">'+esc(item.detail)+'</p><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:750;color:var(--blue)">Consulter les conditions officielles ↗</a></div>';
   }
   function resolvePath(category, track){
-    if(category==="LICENCE") return pathways.licence;
+    if(category==="LICENCE"){
+      const match=String(track||"").match(/^LIC-([A-Z]+)([123])$/);
+      if(!match)return null;
+      const path=licencePathways[match[1]];
+      return path?{...path,level:match[2]}:null;
+    }
     if(category!=="CPGE") return null;
-    if(/^ECT|^ECG/.test(track)) return pathways.economic;
-    if(/^A-L|^BL/.test(track)) return pathways.literary;
-    if(/^D[12]-/.test(track)) return pathways.d;
+    if(/^ECT/.test(track)) return pathways.economicECT;
+    if(/^ECG/.test(track)) return pathways.economicECG;
+    if(/^A-L/.test(track)) return pathways.literaryAL;
+    if(/^BL/.test(track)) return pathways.literaryBL;
+    if(/^D1-/.test(track)) return pathways.d1;
+    if(/^D2-/.test(track)) return pathways.d2;
     if(["MPSI","MP2I","PCSI","PTSI","BCPST1","BCPST2"].includes(track)){
       const isBcpst=track.startsWith("BCPST");
-      return {...pathways.scientific,items:pathways.scientific.items.filter(item=>isBcpst?/Agro-Véto|G2E|ECRICOME/.test(item.title):!/Agro-Véto|G2E/.test(item.title))};
+      const items=pathways.scientific.items.filter(item=>{
+        if(isBcpst)return /BCPST/.test(item.title);
+        return !/BCPST/.test(item.title);
+      });
+      return {...pathways.scientific,items};
     }
     return null;
   }
@@ -133,16 +241,29 @@
     const track=$("#profileTrack")?.value || profile.academicClass || "";
     const selectedCategory=category || profile.academicCategory || "";
     const selectedTrack=track || profile.academicClass || "";
-    const path=resolvePath(selectedCategory,selectedTrack);
+    const card=$("#admissionsPathwaysCard");if(card)card.style.display=(selectedCategory==="CPGE"||selectedCategory==="LICENCE")?"":"none";\n    const path=resolvePath(selectedCategory,selectedTrack);
     if(!path){
-      target.innerHTML='<p class="tiny muted">Sélectionne une CPGE ou une licence dans « Mon parcours scolaire » pour afficher les concours et les écoles associés. Les BTS, BUT, DCG/DSCG et autres formations ne sont pas modifiés par cette évolution.</p>';
+      target.innerHTML='<p class="tiny muted">Sélectionne une CPGE ou une licence pour afficher les voies correspondant à ta filière. Les autres catégories conservent leur fonctionnement actuel.</p>';
       return;
     }
     const label=$("#profileTrack")?.selectedOptions?.[0]?.textContent || selectedTrack;
-    const level=selectedTrack.match(/([123])$/)?.[1];
-    const licenceItems=level==="2"?path.items.filter(item=>/Bac\+2|AST1/.test(item.title+" "+item.detail)):level==="3"?path.items.filter(item=>/Bac\+3|AST2/.test(item.title+" "+item.detail)):[];
-    const displayedItems=selectedCategory==="LICENCE"?licenceItems:path.items;
-    target.innerHTML=`<p style="font-weight:750;margin:4px 0">${esc(label)}</p><h3 style="margin-top:8px">${esc(path.title)}</h3><p class="tiny muted">${esc(path.intro)}</p>${displayedItems.map(linkItem).join("")}${selectedCategory==="LICENCE"&&level==="1"?'<p class="tiny muted" style="margin-top:12px">En L1, concentre-toi sur la validation de l’année et la construction du dossier : les concours Bac+2 et Bac+3 ne sont pas encore accessibles.</p>':""}<p class="tiny muted" style="margin-top:12px">Important : cette première version est un répertoire d’orientation sourcé. Elle ne prétend pas encore calculer les chances d’admission ni reproduire tous les coefficients, options et calendriers école par école.</p>`;
+    let displayedItems=[];
+    let note="";
+    if(selectedCategory==="LICENCE"){
+      if(path.level==="1"){
+        note="En L1, l’objectif est d’abord de valider l’année. Les poursuites en L3 et les candidatures en master ou en école ne sont pas encore accessibles à ce stade.";
+      }else{
+        displayedItems=path.level==="2"?path.l2:path.l3;
+        if(path.level==="2")note="Après une L2 validée, la voie habituelle est la poursuite en L3. Une admission en école ou en IAE reste soumise aux conditions propres à chaque établissement.";
+        if(path.level==="3")note="Après une L3 validée, les candidatures en M1 se font selon les prérequis de chaque formation. L’admission n’est jamais automatique.";
+      }
+      if(selectedTrack.startsWith("LIC-AUTRE"))note="Précise la mention exacte de ta licence pour obtenir des poursuites d’études fiables : l’intitulé « autre licence » ne permet pas de déterminer les masters adaptés.";
+    }else{
+      displayedItems=path.items;
+      if(["MPSI","MP2I","PCSI","PTSI"].includes(selectedTrack))note="Tu es en première année : les concours seront choisis après l’orientation en deuxième année (MP, MPI, PC, PSI ou PT). Cette liste présente les grandes banques possibles, pas une éligibilité définitive.";
+      if(selectedTrack.startsWith("BCPST"))note="Les concours Agro-Véto et G2E sont propres à la voie BCPST. Les autres concours éventuellement accessibles dépendent du règlement annuel et du projet.";
+    }
+    target.innerHTML=`<p style="font-weight:750;margin:4px 0">${esc(label)}</p><h3 style="margin-top:8px">${esc(path.title)}</h3><p class="tiny muted">${esc(path.intro)}</p>${displayedItems.map(linkItem).join("")}${note?'<p class="tiny muted" style="margin-top:12px">'+esc(note)+'</p>':""}<p class="tiny muted" style="margin-top:12px">Les règlements officiels de la session et les prérequis des établissements font foi. Cette sélection donne les voies principales ; elle ne garantit aucune admission.</p>`;
   }
   function init(){
     if(currentProfile().academicCategory==="LICENCE") window.applyAcademicTrack?.();
