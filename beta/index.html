@@ -2707,7 +2707,7 @@ function schoolConcoursConfig(){
   {name:"Rennes SB",route:route,coeffs:{"Dossier académique ECRICOME":6,"Test logique ECRICOME":0,"Test anglais ECRICOME":6}}
  ];
  const edhec={name:"EDHEC",route:"Concours Pré-Master",coeffs:{"Épreuve au choix EDHEC":5,"Synthèse EDHEC":4,"LVA EDHEC":3}};
- if(/^D1-/.test(track))return {title:"Écoles et concours accessibles après D1",subjects:["Dossier académique ECRICOME","Test logique ECRICOME","Test anglais ECRICOME","Économie ENS Rennes","Droit civil ENS Rennes","Option ENS Rennes","Langue ENS Rennes","Épreuve au choix EDHEC","Synthèse EDHEC","LVA EDHEC"],note:"Pour ECRICOME, les tests sont des scores standardisés et non des notes sur 20. Les équivalents /20 saisis servent uniquement à une simulation indicative ; ils ne reproduisent pas le calcul officiel.",schools:[
+ if(/^D1-/.test(track))return {title:"Écoles et concours accessibles après D1",subjects:["Dossier académique ECRICOME","Test logique ECRICOME","Test anglais ECRICOME","Économie ENS Rennes","Droit civil ENS Rennes","Option ENS Rennes","Langue ENS Rennes","Épreuve au choix EDHEC","Synthèse EDHEC","LVA EDHEC"],note:"Le dossier académique repose sur plusieurs relevés et les tests sont des scores standardisés, pas des notes sur 20. Les équivalents /20 saisis servent uniquement à une simulation indicative ; ils ne reproduisent pas le calcul officiel.",schools:[
   {name:"ENS Rennes",route:"Concours Droit-Économie",coeffs:{"Économie ENS Rennes":4,"Droit civil ENS Rennes":4,"Option ENS Rennes":4,"Langue ENS Rennes":3}},
   edhec,...ecricome("ECRICOME D1/D2")
  ]};
@@ -2744,7 +2744,7 @@ function schoolConcoursConfig(){
   const schools=ecricome("ECRICOME Scientifiques");
   const edhecEligible=/^(MP|MPI|PC|PSI|PT|BCPST|TSI)$/.test(track);
   if(edhecEligible)schools.splice(0,0,edhec);
-  return {title:"Écoles de management accessibles par les concours scientifiques",subjects:["Dossier académique ECRICOME","Test logique ECRICOME","Test anglais ECRICOME"].concat(edhecEligible?["Épreuve au choix EDHEC","Synthèse EDHEC","LVA EDHEC"]:[]),note:"ECRICOME Scientifiques ouvre cinq écoles. EDHEC Pré-Master est ajouté uniquement pour les filières explicitement éligibles. Les tests ECRICOME sont des scores standardisés : les équivalents /20 saisis servent à une simulation indicative, pas à reproduire le calcul officiel.",schools:schools};
+  return {title:"Écoles de management accessibles par les concours scientifiques",subjects:["Dossier académique ECRICOME","Test logique ECRICOME","Test anglais ECRICOME"].concat(edhecEligible?["Épreuve au choix EDHEC","Synthèse EDHEC","LVA EDHEC"]:[]),note:"ECRICOME Scientifiques ouvre cinq écoles. EDHEC Pré-Master est ajouté uniquement pour les filières explicitement éligibles. Le dossier académique repose sur plusieurs relevés et les tests sont des scores standardisés, pas des notes sur 20. Les équivalents /20 saisis servent à une simulation indicative, pas à reproduire le calcul officiel.",schools:schools};
  }
  return null;
 }
@@ -3815,8 +3815,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.19.00.00";
-const BETA_BUILD_ID="beta-2026-12-28-56";
+const BETA_VERSION="1.20.00.00";
+const BETA_BUILD_ID="beta-2026-12-28-57";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
