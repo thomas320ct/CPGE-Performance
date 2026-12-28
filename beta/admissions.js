@@ -28,7 +28,9 @@
     monmaster: "https://information.monmaster.gouv.fr/qui-peut-candidater-sur-mon-master/",
     centrale: "https://www.concours-centrale-supelec.fr/",
     pt: "https://www.banquept.fr/",
-    ensRennes: "https://www.ens-rennes.fr/"
+    ensRennes: "https://www.ens-rennes.fr/",
+    e3a: "https://www.e3a-polytech.fr/",
+    ats: "https://www.concours-ats.com/"
   };
   const licenceOptions = [
     ["LIC-EG1","Licence Économie-Gestion — L1"],["LIC-EG2","Licence Économie-Gestion — L2"],["LIC-EG3","Licence Économie-Gestion — L3"],
@@ -319,13 +321,17 @@
     if(/^BL/.test(track)) return pathways.literaryBL;
     if(/^D1-/.test(track)) return pathways.d1;
     if(/^D2-/.test(track)) return pathways.d2;
-    if(["MPSI","MP2I","PCSI","PTSI","BCPST1","BCPST2"].includes(track)){
-      const isBcpst=track.startsWith("BCPST");
+    const scientificTracks=["MPSI","MP2I","PCSI","PTSI","MP","MPI","PC","PSI","PT","TSI1","TSI2","TB1","TB2","TPC1","TPC2","BCPST1","BCPST2","ATS-SCI"];
+    if(scientificTracks.includes(track)){
+      const isBcpst=track.startsWith("BCPST"),isTb=track.startsWith("TB"),isPt=track==="PT"||track==="PTSI",isTsi=track.startsWith("TSI"),isTpc=track.startsWith("TPC"),isAts=track==="ATS-SCI";
       const items=pathways.scientific.items.filter(item=>{
-        if(isBcpst)return /BCPST/.test(item.title)||item.title==="ECRICOME Prépas scientifiques"||item.title==="Concours Mines-Télécom";
-        if(/BCPST/.test(item.title))return false;
-        if(item.title==="Banque PT")return track==="PTSI";
-        return true;
+        if(isBcpst)return /BCPST/.test(item.title)||item.title==="ECRICOME Prépas scientifiques"||item.title==="Concours Mines-Télécom"||item.title.startsWith("ENS");
+        if(isTb)return /Agro-Véto/.test(item.title)||item.title==="ECRICOME Prépas scientifiques"||item.title==="Concours commun INP (CCINP)";
+        if(isPt)return item.title==="Banque PT"||item.title==="Concours Centrale-Supélec"||item.title==="Concours commun INP (CCINP)"||item.title==="Concours e3a-Polytech"||item.title==="ECRICOME Prépas scientifiques";
+        if(isTsi)return item.title==="Concours commun INP (CCINP)"||item.title==="Concours Centrale-Supélec"||item.title==="Concours Mines-Télécom"||item.title==="Concours e3a-Polytech"||item.title==="ECRICOME Prépas scientifiques";
+        if(isTpc)return item.title==="Concours commun INP (CCINP)"||item.title==="Concours e3a-Polytech"||item.title==="ECRICOME Prépas scientifiques";
+        if(isAts)return item.title==="Concours ATS scientifique"||item.title==="ECRICOME Prépas scientifiques";
+        return !/BCPST|Agro-Véto|G2E|Banque PT|ATS scientifique/.test(item.title);
       });
       return {...pathways.scientific,items};
     }
@@ -381,10 +387,11 @@
       if(selectedCategory==="DCG" && /^DCG3/.test(selectedTrack))note="Après validation du DCG (grade de licence), tu peux candidater au DSCG ou à des masters compatibles, notamment CCA, selon leurs prérequis et les dispenses réglementaires.";
       if(selectedCategory==="DCG" && /^DSCG1/.test(selectedTrack)){note="Tu es en DSCG1 : les étapes affichées sont les perspectives après validation du DSCG2 et obtention du diplôme. Le stage d'expertise comptable et le DEC restent soumis aux conditions réglementaires.";}
       if(selectedCategory==="DCG" && /^DSCG2/.test(selectedTrack))note="Après obtention du DSCG (grade de master), tu peux demander l'accès au stage d'expertise comptable sous réserve des conditions réglementaires. Le DEC se prépare après le stage professionnel et la validation de ses épreuves.";
-      const cpgeYearOne=/^(ECT1|ECG1|A-L1|BL1|D1-1|D2-1|MPSI|MP2I|PCSI|PTSI|BCPST1)$/.test(selectedTrack);
+      const cpgeYearOne=/^(ECT1|ECG1|A-L1|BL1|D1-1|D2-1|MPSI|MP2I|PCSI|PTSI|TSI1|TB1|TPC1|BCPST1)$/.test(selectedTrack);
       if(["MPSI","MP2I","PCSI","PTSI"].includes(selectedTrack))note="Tu es en première année : la filière de concours dépendra de ton passage en deuxième année (MPSI vers MP ou PSI ; MP2I vers MP ou MPI ; PCSI vers PC ou PSI ; PTSI vers PT ou PSI). Les banques et concours affichés sont des perspectives, pas une éligibilité acquise.";
       if(selectedTrack.startsWith("BCPST"))note=selectedTrack==="BCPST1"?"En BCPST1, ces concours sont des perspectives à préparer pour la deuxième année : la candidature intervient normalement en BCPST2. Les voies propres à la filière comprennent Agro-Véto, G2E, ECRICOME scientifiques et les concours ENS indiqués.":"En BCPST2, les voies propres à la filière comprennent Agro-Véto, G2E, ECRICOME scientifiques et les concours ENS indiqués. Le concours Mines-Télécom utilise les écrits G2E pour BCPST ; vérifie les modalités d'inscription et les écoles ouvertes dans les notices annuelles.";
-      if(cpgeYearOne && !note)note="Tu es en première année : ces concours se présentent normalement après la deuxième année de CPGE, sous réserve de remplir les conditions de la session.";
+      if(["TSI1","TB1","TPC1"].includes(selectedTrack))note="Tu es en première année : les concours propres à cette filière se présentent normalement après la deuxième année. Vérifie la banque et les écoles ouvertes dans la notice de la session.";
+      if(cpgeYearOne && !note)note="Tu es en première année : ces concours se présentent normalement après la deuxième année de CPGE, sous réserve de remplir les conditions de la session."
       if(/^D[12]-1$/.test(selectedTrack))note="Tu es en première année de D1/D2. Les concours ECRICOME D1/D2 et EDHEC Pré-Master visent les étudiants de deuxième année, après validation du niveau requis.";
       if(/^(ECT1|ECG1|A-L1|BL1)$/.test(selectedTrack))note="Tu es en première année : les concours BCE et ECRICOME Prépas se présentent en deuxième année. Cette rubrique indique les voies à préparer, pas une possibilité de candidature immédiate.";
     }
