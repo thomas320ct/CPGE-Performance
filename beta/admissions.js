@@ -328,13 +328,13 @@
       const isBcpst=track.startsWith("BCPST"),isTb=track.startsWith("TB"),isPt=track==="PT",isTsi=track.startsWith("TSI"),isTpc=track.startsWith("TPC"),isAts=track==="ATS-SCI";
       const items=pathways.scientific.items.filter(item=>{
         if(isBcpst)return /BCPST/.test(item.title)||item.title==="ECRICOME Prépas scientifiques"||item.title==="Concours Mines-Télécom"||item.title.startsWith("ENS");
-        if(isTb)return /Agro-Véto/.test(item.title)||item.title==="ECRICOME Prépas scientifiques"||item.title==="Concours commun INP (CCINP)";
-        if(isPt)return item.title==="Banque PT"||item.title==="Concours Centrale-Supélec"||item.title==="Concours commun INP (CCINP)"||item.title==="Concours e3a-Polytech";
-        if(isTsi)return item.title==="Concours commun INP (CCINP)"||item.title==="Concours Centrale-Supélec"||item.title==="Concours Mines-Télécom"||item.title==="Concours e3a-Polytech"||item.title==="ECRICOME Prépas scientifiques";
-        if(isTpc)return item.title==="Concours commun INP (CCINP)"||item.title==="Concours e3a-Polytech"||item.title==="ECRICOME Prépas scientifiques";
+        if(isTb)return /Agro-Véto/.test(item.title)||item.title==="ECRICOME Prépas scientifiques";
+        if(isPt)return item.title==="Banque PT"||item.title==="Concours commun INP (CCINP)"||item.title==="Concours Mines-Télécom"||item.title==="ECRICOME Prépas scientifiques";
+        if(isTsi)return item.title==="Concours commun INP (CCINP)"||item.title==="Concours Centrale-Supélec"||item.title==="Concours Mines-Télécom"||item.title==="ECRICOME Prépas scientifiques";
+        if(isTpc)return item.title==="Concours commun INP (CCINP)"||item.title==="ECRICOME Prépas scientifiques";
         if(isAts)return item.title==="Concours ATS scientifique"||item.title==="ECRICOME Prépas scientifiques";
         if(track==="PTSI")return !/BCPST|Agro-Véto|G2E|ATS scientifique/.test(item.title);
-        return !/BCPST|Agro-Véto|G2E|Banque PT|ATS scientifique|ECRICOME/.test(item.title);
+        return !/BCPST|Agro-Véto|G2E|Banque PT|ATS scientifique/.test(item.title);
       });
       return {...pathways.scientific,items};
     }
