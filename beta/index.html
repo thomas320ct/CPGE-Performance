@@ -2790,8 +2790,9 @@ function scienceConcoursConfig(track){
   make("ENSEA","Concours Centrale-Supélec MP — coefficients propres",csMPKeys,[10,20,10,20,10,20,10],[]),
   make("EPF","Concours Centrale-Supélec MP — coefficients propres",csMPKeys,[18,9,18,14,18,9,18],[]),
   make("ESTP","Concours Centrale-Supélec MP — coefficients propres",csMPKeys,[18,9,18,14,18,9,18],[]),
- make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,4,2,2,2,5,3],[])
- ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
+ make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,4,2,2,2,5,3],[]),
+ make("Concours Mines-Télécom — 21 écoles","Écrits Banque Mines-Ponts 2027 — mêmes coefficients",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,4,2,2,2,5,3],[])
+ ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet. Les 21 écoles Mines-Télécom utilisent les mêmes écrits et coefficients que Mines-Ponts ; leurs oraux propres ne sont pas inclus.");
  if(t==="MPI")return config("MPI",[...new Set([...mpi,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts",...e3aMPIKeys,...csMPIKeys,...insaMPIKeys,...xMPIKeys])],[
  ...schools(mpiNames,mpiW,mpi,"Banque CCINP 2027"),
   ...insaEntries(insaMPINames,insaMPIKeys,insaMPIW,"MPI"),
@@ -2801,8 +2802,9 @@ function scienceConcoursConfig(track){
   make("ENSEA","Concours Centrale-Supélec MPI — coefficients propres",csMPIKeys,[12,17,12,24,12,11,12],[]),
   make("EPF","Concours Centrale-Supélec MPI — coefficients propres",csMPIKeys,[10,20,10,20,10,20,10],[]),
   make("ESTP","Concours Centrale-Supélec MPI — coefficients propres",csMPIKeys,[16,10,16,16,16,10,16],[]),
- make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,3,3,4,5,3],[])
- ],common);
+ make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,3,3,4,5,3],[]),
+ make("Concours Mines-Télécom — 21 écoles","Écrits Banque Mines-Ponts 2027 — mêmes coefficients",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,3,3,4,5,3],[])
+ ],common+" Les 21 écoles Mines-Télécom utilisent les mêmes écrits et coefficients que Mines-Ponts ; leurs oraux propres ne sont pas inclus.");
  if(t==="PC")return config("PC",[...new Set([...pc,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts",...e3aPCKeys,...csPCKeys,...insaPCKeys,...xPCKeys])],[
  ...schools(pcNames,pcW,pc,"Banque CCINP 2027").map(s=>s.name==="Lorraine INP — EEIGM"?{...s,bonusAbove10:[]}:s),
   ...insaEntries(insaPCNames,insaPCKeys,insaPCW,"PC"),
@@ -2811,8 +2813,9 @@ function scienceConcoursConfig(track){
   make("Concours commun Centrale-Supélec / AgroParisTech / Arts et Métiers / ENSEA","Centrale-Supélec PC — coefficients communs 2027",csPCKeys,[15,17,14,14,14,11,15],[]),
   make("EPF","Concours Centrale-Supélec PC — coefficients propres",csPCKeys,[10,20,10,20,10,20,10],[]),
   make("ESTP","Concours Centrale-Supélec PC — coefficients propres",csPCKeys,[14,9,18,18,18,9,14],[]),
- make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,4,5,4,2,5,3],[])
- ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
+ make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,4,5,4,2,5,3],[]),
+ make("Concours Mines-Télécom — 21 écoles","Écrits Banque Mines-Ponts 2027 — mêmes coefficients",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,4,5,4,2,5,3],[])
+ ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet. Les 21 écoles Mines-Télécom utilisent les mêmes écrits et coefficients que Mines-Ponts ; leurs oraux propres ne sont pas inclus.");
  if(t==="PSI")return config("PSI",[...new Set([...psi,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts",...e3aPSIKeys,...csPSIKeys,...insaPSIKeys,...xPSIKeys])],[
  ...schools(psiNames,psiW,psi,"Banque CCINP 2027").map(s=>s.name==="Lorraine INP — EEIGM"?{...s,bonusAbove10:[]}:s),
   ...insaEntries(insaPSINames,insaPSIKeys,insaPSIW,"PSI"),
@@ -2821,7 +2824,8 @@ function scienceConcoursConfig(track){
   make("Concours commun Centrale-Supélec / AgroParisTech / Arts et Métiers / ENSEA","Centrale-Supélec PSI — coefficients communs 2027",csPSIKeys,[15,17,15,12,15,11,15],[]),
   make("EPF","Concours Centrale-Supélec PSI — coefficients propres",csPSIKeys,[10,20,10,20,10,20,10],[]),
   make("ESTP","Concours Centrale-Supélec PSI — coefficients propres",csPSIKeys,[14,9,18,18,18,9,14],[]),
- make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,3,4,2,4,2,5,3],[])
+ make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,3,4,2,4,2,5,3],[]),
+ make("Concours Mines-Télécom — 21 écoles","Écrits Banque Mines-Ponts 2027 — mêmes coefficients",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,3,4,2,4,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
  if(t==="TSI")return config("TSI",[...new Set([...tsi,...tsiCSKeys,...insaTSIKeys])],[...schools(tsiNames,tsiW,tsi,"Banque CCINP 2027"),
   ...insaEntries(insaTSINames,insaTSIKeys,insaTSIW,"TSI"),...schools(tsiCSNames,tsiCSW,tsiCSKeys,"Concours Centrale-Supélec TSI 2027",[])],common+" Les coefficients CCINP sont individualisés par établissement ; les concours Centrale-Supélec TSI sont calculés selon leur tableau officiel. La note de rédaction correspond à la dissertation pour les concours où le règlement le précise. Pour Mines-Ponts TSI, les coefficients complémentaires de rédaction (+3) et de S2I (+2) sont intégrés.");
