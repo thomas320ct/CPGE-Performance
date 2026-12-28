@@ -1786,7 +1786,7 @@ button#editDailyObjectives{
 <div class="card" id="settingsPushCard"><h2>🔔 Rappels du planning</h2><p class="muted tiny">Reçois une notification Push à l’heure de tes tâches planifiées, même lorsque l’application est fermée (si les notifications sont autorisées).</p><div class="feedback" id="planPushPanel"><p id="planPushStatus" aria-live="polite">Active les rappels pour recevoir une notification à l’heure des tâches planifiées.</p><button class="btn primary" id="enablePlanNotifications" type="button">Activer mes rappels</button></div></div>
 </div>
 <div class="settings-panel hidden" id="settingsPanel-school">
-<div class="card"><h2>🎓 Mon parcours scolaire</h2><p class="muted tiny">Ces informations adaptent les matières proposées, les exercices et la sélection d’actualités.</p><label for="profileCategory">Catégorie de formation</label><select id="profileCategory"><option value="">Choisir une catégorie</option><option value="CPGE">CPGE</option><option value="LICENCE">Licence</option><option value="BUT">BUT</option><option value="BTS">BTS</option><option value="DCG">DCG / DSCG</option><option value="AUTRE">Autre formation</option></select><label for="profileTrack">Ma classe</label><select id="profileTrack" disabled><option value="">Choisis d’abord une catégorie</option></select><label for="profileLvb">Ma langue vivante B (LVB)</label><select id="profileLvb"><option value="">Choisir ma LVB</option><option value="none">Aucune</option><option value="es">Espagnol</option><option value="de">Allemand</option><option value="ar">Arabe</option><option value="zh">Chinois</option><option value="it">Italien</option></select><div id="ecgOptionWrap" class="hidden"><label for="profileEcgOption">Mon option en ECG</label><select id="profileEcgOption"><option value="ESH">ESH (Économie, sociologie et histoire)</option><option value="HGG">HGG (Histoire, géographie et géopolitique)</option></select><p class="muted tiny">Cette option adapte les matières, les objectifs quotidiens et les contenus d’entraînement.</p></div><button class="btn primary" id="saveAcademicTrack" type="button">Enregistrer mon profil</button><p id="profileTrackStatus" class="muted tiny" role="status"></p></div>
+<div class="card"><h2>🎓 Mon parcours scolaire</h2><p class="muted tiny">Ces informations adaptent les matières proposées, les exercices et la sélection d’actualités.</p><label for="profileCategory">Catégorie de formation</label><select id="profileCategory"><option value="">Choisir une catégorie</option><option value="CPGE">CPGE</option><option value="LICENCE">Licence</option><option value="BUT">BUT</option><option value="BTS">BTS</option><option value="DCG">DCG / DSCG</option><option value="AUTRE">Autre formation</option></select><label for="profileTrack">Ma classe</label><select id="profileTrack" disabled><option value="">Choisis d’abord une catégorie</option></select><label for="profileLvb">Ma langue vivante B (LVB)</label><select id="profileLvb"><option value="">Choisir ma LVB</option><option value="none">Aucune</option><option value="es">Espagnol</option><option value="de">Allemand</option><option value="ar">Arabe</option><option value="zh">Chinois</option><option value="it">Italien</option></select><div id="ecgOptionWrap" class="hidden"><label for="profileEcgOption">Mon option en ECG</label><select id="profileEcgOption"><option value="ESH">ESH (Économie, sociologie et histoire)</option><option value="HGG">HGG (Histoire, géographie et géopolitique)</option></select><p class="muted tiny">Cette option adapte les matières, les objectifs quotidiens et les contenus d’entraînement.</p></div><div id="ecgMathOptionWrap" class="hidden"><label for="profileEcgMathOption">Mon option de mathématiques en ECG</label><select id="profileEcgMathOption"><option value="appliquees">Mathématiques appliquées</option><option value="approfondies">Mathématiques approfondies</option></select><p class="muted tiny">Ce choix adapte les coefficients BCE et ECRICOME utilisés pour ta moyenne.</p></div><button class="btn primary" id="saveAcademicTrack" type="button">Enregistrer mon profil</button><p id="profileTrackStatus" class="muted tiny" role="status"></p></div>
 <details class="card" id="schoolPlannerCard">
 <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px"><span><strong style="font-size:17px">🎯 Mon profil et mes écoles</strong><span class="tiny muted" style="display:block;margin-top:4px">Résultats, critères personnels et estimation des écoles</span></span><span aria-hidden="true" style="font-size:20px">⌄</span></summary>
 <div style="padding-top:14px">
@@ -2041,6 +2041,9 @@ function applyAcademicTrack(){
  const ew=$("#ecgOptionWrap"),eo=$("#profileEcgOption");
  if(ew)ew.classList.toggle("hidden",!track.startsWith("ECG"));
  if(eo)eo.value=data.ecgOption==="HGG"?"HGG":"ESH";
+ const emw=$("#ecgMathOptionWrap"),emo=$("#profileEcgMathOption");
+ if(emw)emw.classList.toggle("hidden",!track.startsWith("ECG"));
+ if(emo)emo.value=data.ecgMathOption==="approfondies"?"approfondies":"appliquees";
  renderProgramSummary();renderCurriculumSources();renderPodcastRecommendations();
 }
 function renderProgramSummary(){
@@ -2113,12 +2116,12 @@ applyColorTheme(data.colorTheme||"blue");
 applyAcademicTrack();
 const saveAcademicTrackButton=$("#saveAcademicTrack");
 if(saveAcademicTrackButton)saveAcademicTrackButton.addEventListener("click",()=>{
- const category=$("#profileCategory")?.value||"",track=$("#profileTrack")?.value||"",lvb=$("#profileLvb")?.value||"",option=$("#profileEcgOption")?.value||"ESH",status=$("#profileTrackStatus");
+ const category=$("#profileCategory")?.value||"",track=$("#profileTrack")?.value||"",lvb=$("#profileLvb")?.value||"",option=$("#profileEcgOption")?.value||"ESH",mathOption=$("#profileEcgMathOption")?.value||"appliquees",status=$("#profileTrackStatus");
  if(!category||!track||(!lvb&&category!=="LICENCE")){if(status)status.textContent="Choisis ta catégorie, ta classe et une LVB ou « Aucune » avant d’enregistrer.";return}
  const legacyTrack=category==="CPGE"?track:"";
-  const changed=category!==data.academicCategory||track!==data.academicClass||legacyTrack!==data.academicTrack||lvb!==data.lvb||(track.startsWith("ECG")&&option!==data.ecgOption);
+  const changed=category!==data.academicCategory||track!==data.academicClass||legacyTrack!==data.academicTrack||lvb!==data.lvb||(track.startsWith("ECG")&&(option!==data.ecgOption||mathOption!==(data.ecgMathOption||"appliquees")));
  const objectivesWereGenerated=Array.isArray(data.dailyObjectives)&&data.dailyObjectives.every(o=>String(o.id||"").startsWith("daily-default-"));
- data.academicCategory=category;data.academicClass=track;data.academicTrack=legacyTrack;data.lvb=lvb;data.ecgOption=track.startsWith("ECG")?option:"ESH";
+ data.academicCategory=category;data.academicClass=track;data.academicTrack=legacyTrack;data.lvb=lvb;data.ecgOption=track.startsWith("ECG")?option:"ESH";data.ecgMathOption=track.startsWith("ECG")?mathOption:"appliquees";
  applyAcademicTrack();
  if(changed){
   if(objectivesWereGenerated||!Array.isArray(data.dailyObjectives)){
@@ -2694,6 +2697,16 @@ function schoolConcoursConfig(){
  const category=String(data.academicCategory||"");
  const track=String(currentAcademicClass()||"");
  if(category!=="CPGE")return null;
+ if(/^ECT[12]$/.test(track))return {title:"Top 10 des écoles accessibles après ECT",subjects:["Étude et synthèse de textes ECT BCE","Résumé ECT BCE","LVA ECT BCE","LVB ECT BCE","Culture générale ECT BCE","Mathématiques ECT BCE","Économie-Droit ECT BCE","Management et gestion ECT BCE","Mathématiques ECT ECRICOME","Culture générale ECT ECRICOME","Management et gestion ECT ECRICOME","Économie-Droit ECT ECRICOME","LVA ECT ECRICOME","LVB ECT ECRICOME"]};
+ if(/^ECG[12]$/.test(track))return {title:"Top 10 des écoles accessibles après ECG",subjects:["Étude et synthèse de textes ECG BCE","LVA ECG BCE","LVB ECG BCE","Culture générale ECG BCE","Mathématiques 1 ECG BCE","Mathématiques 2 ECG BCE","ESH/HGG ECG BCE","Mathématiques ECG ECRICOME","ESH/HGG ECG ECRICOME","Culture générale ECG ECRICOME","Résumé ECG ECRICOME","LVA ECG ECRICOME","LVB ECG ECRICOME"]};
+ const ecricome=(route)=>[
+  {name:"EM Strasbourg",route:route,coeffs:{"Dossier académique ECRICOME":6,"Test logique ECRICOME":0,"Test anglais ECRICOME":6}},
+  {name:"KEDGE",route:route,coeffs:{"Dossier académique ECRICOME":4,"Test logique ECRICOME":5,"Test anglais ECRICOME":3}},
+  {name:"MBS",route:route,coeffs:{"Dossier académique ECRICOME":6,"Test logique ECRICOME":0,"Test anglais ECRICOME":6}},
+  {name:"NEOMA",route:route,coeffs:{"Dossier académique ECRICOME":7,"Test logique ECRICOME":5,"Test anglais ECRICOME":4}},
+  {name:"Rennes SB",route:route,coeffs:{"Dossier académique ECRICOME":6,"Test logique ECRICOME":0,"Test anglais ECRICOME":6}}
+ ];
+ const edhec={name:"EDHEC",route:"Concours Pré-Master",coeffs:{"Épreuve au choix EDHEC":5,"Synthèse EDHEC":4,"LVA EDHEC":3}};
  const ecricome=(route)=>[
   {name:"EM Strasbourg",route:route,coeffs:{"Dossier académique ECRICOME":6,"Test logique ECRICOME":0,"Test anglais ECRICOME":6}},
   {name:"KEDGE",route:route,coeffs:{"Dossier académique ECRICOME":4,"Test logique ECRICOME":5,"Test anglais ECRICOME":3}},
@@ -2756,6 +2769,8 @@ function schoolConcoursConfig(){
 
 function schoolSubjectsForTrack(){
  const track=currentAcademicClass();
+ const concoursConfig=schoolConcoursConfig();
+ if(concoursConfig)return concoursConfig.subjects;
  const concoursConfig=schoolConcoursConfig();
  if(concoursConfig)return concoursConfig.subjects;
  if(data.academicCategory==="BUT"){
@@ -2972,7 +2987,35 @@ function renderSchoolAdmissionEstimate(){
   }
   const concoursConfig=schoolConcoursConfig();
   if(concoursConfig){
-   const p=data.schoolProfile||{},g=p.grades||{};
+   if(track.startsWith("ECG")){
+  const p=data.schoolProfile||{},g=p.grades||{},deep=data.ecgMathOption==="approfondies";
+  const val=k=>parseWeightedGrade(g[k]);
+  const bceCoeffs={
+   "Audencia":deep?[3,4,3,6,9,0,5]:[3,4,3,6,8,0,6],
+   "EDHEC":deep?[2,5,2,4,8,2,7]:[3,5,2,5,5,2,8],
+   "emlyon":deep?[2,4,2,5,8,3,6]:[2,4,2,6,6,2,8],
+   "ESCP":deep?[4,4,2,4,5,5,6]:[4,4,2,5,4,3,8],
+   "ESSEC":deep?[2,4,2,5,6,5,6]:[3,4,2,6,4,4,7],
+   "Grenoble EM (GEM)":deep?[3,5,3,5,7,0,7]:[3,5,3,5,6,0,8],
+   "HEC Paris":deep?[3,4,3,4,5,5,6]:[3,4,3,6,4,3,7],
+   "SKEMA":deep?[2,6,4,5,7,0,6]:[2,6,4,5,6,0,7]
+  };
+  const bceKeys=["Étude et synthèse de textes ECG BCE","LVA ECG BCE","LVB ECG BCE","Culture générale BCE","Mathématiques 1 ECG BCE","Mathématiques 2 ECG BCE","ESH/HGG ECG BCE"];
+  const schools=Object.entries(bceCoeffs).map(([name,c])=>({name,route:"BCE",coeffs:Object.fromEntries(c.map((coef,i)=>[bceKeys[i],coef]))}));
+  const kedgeMath=deep?7:6,kedgeEsh=deep?6:7,kedgeCulture=deep?7:6,kedgeLvb=deep?3:4;
+  const neomaMath=deep?8:6,neomaEsh=deep?7:9;
+  schools.push({name:"KEDGE",route:"ECRICOME",coeffs:{"Mathématiques ECG ECRICOME":kedgeMath,"ESH/HGG ECG ECRICOME":kedgeEsh,"Culture générale ECG ECRICOME":kedgeCulture,"Résumé ECG ECRICOME":2,"LVA ECG ECRICOME":5,"LVB ECG ECRICOME":kedgeLvb}});
+  schools.push({name:"NEOMA",route:"ECRICOME",coeffs:{"Mathématiques ECG ECRICOME":neomaMath,"ESH/HGG ECG ECRICOME":neomaEsh,"Culture générale ECG ECRICOME":5,"Résumé ECG ECRICOME":2,"LVA ECG ECRICOME":5,"LVB ECG ECRICOME":3}});
+  const results=schools.map(s=>{
+   let points=0,coef=0,total=0;
+   Object.entries(s.coeffs).forEach(([key,c])=>{total+=c;if(c){const grade=val(key);if(grade!==null){points+=grade*c;coef+=c;}}});
+   return {...s,score:coef?points/coef:null,coverage:total?coef/total:0,usedCoef:coef,totalCoef:total};
+  });
+  const rows=results.map((x,i)=>'<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><strong>'+String(i+1)+'. '+escapeHtml(x.name)+'</strong><strong style="white-space:nowrap">'+(x.score===null?"Non calculable":x.score.toFixed(2).replace(".",",")+"/20")+'</strong></div><div class="tiny muted" style="margin-top:3px">'+x.route+' · coefficients renseignés : '+Math.round(x.coverage*100)+'% ('+x.usedCoef+'/'+x.totalCoef+')</div></div>').join("");
+  target.innerHTML='<strong>Top 10 indicatif des écoles accessibles après ECG</strong><p class="tiny muted" style="margin:5px 0 10px">Voie de mathématiques : '+(deep?"approfondies":"appliquées")+' · option : '+(data.ecgOption==="HGG"?"HGG":"ESH")+'. Les coefficients de chaque école sont appliqués à ses propres épreuves BCE ou ECRICOME.</p>'+rows+'<p class="tiny muted">Les moyennes sont calculées uniquement sur les notes renseignées. Les coefficients BCE 2027 et ECRICOME 2027 sont utilisés ; les oraux ne sont pas inclus.</p>';
+  return;
+ }
+ const p=data.schoolProfile||{},g=p.grades||{};
    const results=concoursConfig.schools.map(school=>{
     let points=0,usedCoef=0,totalCoef=0,used=[];
     Object.entries(school.coeffs).forEach(([key,coef])=>{
@@ -3013,28 +3056,30 @@ function renderSchoolAdmissionEstimate(){
   return;
  }
  const p=data.schoolProfile||{},g=p.grades||{};
- const val=k=>g[k]===undefined||g[k]===null||g[k]===""?null:Number(g[k]);
- const avg=keys=>{const xs=keys.map(val).filter(v=>v!==null&&Number.isFinite(v));return xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null};
- const subjectLvb=lvbSubjectName(data.lvb);
- const grades={maths:val("Mathématiques"),management:val("Management"),eco:avg(["Économie","Droit"]),lva:val("Anglais"),lvb:subjectLvb?val(subjectLvb):null,culture:avg(["Culture générale","Philosophie"]),synth:val("Synthèse BCE"),resume:val("Résumé ECRICOME")};
- const schools=[
-  {name:"HEC Paris",route:"BCE",c:[3,0,4,2,4,6,5,6]},
-  {name:"ESSEC",route:"BCE",c:[3,0,4,2,4,5,6,6]},
-  {name:"ESCP",route:"BCE",c:[4,0,5,3,4,5,4,5]},
-  {name:"EDHEC",route:"BCE",c:[3,0,4,2,4,5,6,6]},
-  {name:"emlyon",route:"BCE",c:[3,0,4,2,4,5,6,6]},
-  {name:"SKEMA",route:"BCE",c:[2,0,2,2,3,6,7,8]},
-  {name:"Audencia",route:"BCE",c:[2,0,3,2,5,4,6,8]},
-  {name:"Grenoble EM (GEM)",route:"BCE",c:[3,0,3,2,4,5,5,8]},
-  {name:"NEOMA",route:"ECRICOME",c:[0,2,3,2,5,7,6,7]},
-  {name:"KEDGE",route:"ECRICOME",c:[0,2,3,2,4,8,6,7]}
+ const val=k=>parseWeightedGrade(g[k]);
+ const ectSchools=[
+  {name:"HEC Paris",route:"BCE",coeffs:{"Étude et synthèse de textes ECT BCE":3,"LVA ECT BCE":4,"LVB ECT BCE":2,"Culture générale ECT BCE":4,"Mathématiques ECT BCE":6,"Économie-Droit ECT BCE":5,"Management et gestion ECT BCE":6}},
+  {name:"ESSEC",route:"BCE",coeffs:{"Étude et synthèse de textes ECT BCE":3,"LVA ECT BCE":4,"LVB ECT BCE":2,"Culture générale ECT BCE":4,"Mathématiques ECT BCE":5,"Économie-Droit ECT BCE":6,"Management et gestion ECT BCE":6}},
+  {name:"ESCP",route:"BCE",coeffs:{"Étude et synthèse de textes ECT BCE":4,"LVA ECT BCE":5,"LVB ECT BCE":3,"Culture générale ECT BCE":4,"Mathématiques ECT BCE":5,"Économie-Droit ECT BCE":4,"Management et gestion ECT BCE":5}},
+  {name:"EDHEC",route:"BCE",coeffs:{"Étude et synthèse de textes ECT BCE":3,"LVA ECT BCE":4,"LVB ECT BCE":2,"Culture générale ECT BCE":4,"Mathématiques ECT BCE":5,"Économie-Droit ECT BCE":6,"Management et gestion ECT BCE":6}},
+  {name:"emlyon",route:"BCE",coeffs:{"Étude et synthèse de textes ECT BCE":3,"LVA ECT BCE":4,"LVB ECT BCE":2,"Culture générale ECT BCE":4,"Mathématiques ECT BCE":5,"Économie-Droit ECT BCE":6,"Management et gestion ECT BCE":6}},
+  {name:"SKEMA",route:"BCE",coeffs:{"Étude et synthèse de textes ECT BCE":2,"LVA ECT BCE":2,"LVB ECT BCE":2,"Culture générale ECT BCE":3,"Mathématiques ECT BCE":6,"Économie-Droit ECT BCE":7,"Management et gestion ECT BCE":8}},
+  {name:"Audencia",route:"BCE",coeffs:{"Étude et synthèse de textes ECT BCE":2,"LVA ECT BCE":3,"LVB ECT BCE":2,"Culture générale ECT BCE":5,"Mathématiques ECT BCE":4,"Économie-Droit ECT BCE":6,"Management et gestion ECT BCE":8}},
+  {name:"Grenoble EM (GEM)",route:"BCE",coeffs:{"Étude et synthèse de textes ECT BCE":3,"LVA ECT BCE":3,"LVB ECT BCE":2,"Culture générale ECT BCE":4,"Mathématiques ECT BCE":5,"Économie-Droit ECT BCE":5,"Management et gestion ECT BCE":8}},
+  {name:"NEOMA",route:"ECRICOME",coeffs:{"Mathématiques ECT ECRICOME":7,"Culture générale ECT ECRICOME":5,"Management et gestion ECT ECRICOME":7,"Économie-Droit ECT ECRICOME":6,"LVA ECT ECRICOME":3,"LVB ECT ECRICOME":2}},
+  {name:"KEDGE",route:"ECRICOME",coeffs:{"Mathématiques ECT ECRICOME":8,"Culture générale ECT ECRICOME":4,"Management et gestion ECT ECRICOME":7,"Économie-Droit ECT ECRICOME":6,"LVA ECT ECRICOME":3,"LVB ECT ECRICOME":2}}
  ];
- const exam=[grades.synth,grades.resume,grades.lva,grades.lvb,grades.culture,grades.maths,grades.eco,grades.management];
- const names=["Synthèse","Résumé","Anglais (LVA)","LVB","Culture générale","Mathématiques","Économie-Droit","Management"];
- const results=schools.map(s=>{
-  let pts=0,coef=0,used=[];
-  s.c.forEach((c,i)=>{if(c&&exam[i]!==null&&Number.isFinite(exam[i])){pts+=exam[i]*c;coef+=c;used.push(names[i])}});
-  return {...s,score:coef?pts/coef:null,coverage:coef/30,used};
+ const results=ectSchools.map(s=>{
+  let points=0,coef=0,total=0,used=[];
+  Object.entries(s.coeffs).forEach(([key,c])=>{total+=c;if(c){const grade=val(key);if(grade!==null){points+=grade*c;coef+=c;used.push(key);}}});
+  return {...s,score:coef?points/coef:null,coverage:total?coef/total:0,usedCoef:coef,totalCoef:total,used};
+ });
+ const avg=keys=>{const xs=keys.map(val).filter(v=>v!==null&&Number.isFinite(v));return xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null};
+
+ const results=ectSchools.map(s=>{
+  let points=0,coef=0,total=0,used=[];
+  Object.entries(s.coeffs).forEach(([key,c])=>{total+=c;if(c){const grade=val(key);if(grade!==null){points+=grade*c;coef+=c;used.push(key);}}});
+  return {...s,score:coef?points/coef:null,coverage:total?coef/total:0,usedCoef:coef,totalCoef:total,used};
  });
  const schoolFit={
   "HEC Paris":[10,10,5,10,9],
@@ -3068,10 +3113,10 @@ function renderSchoolAdmissionEstimate(){
  }).sort((a,b)=>b.compatibility-a.compatibility||a.name.localeCompare(b.name,"fr"));
  const rows=ranked.map((x,i)=>{
   const grade=x.score===null?"Moyenne écrits non calculable":x.score.toFixed(2).replace(".",",")+"/20 de moyenne pondérée";
-  return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong>'+String(i+1)+'. '+escapeHtml(x.name)+'</strong><strong style="white-space:nowrap">'+x.compatibility+'% compatible</strong></div><div class="tiny muted" style="margin-top:3px">'+grade+' · '+x.route+'</div></div>';
+  return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong>'+String(i+1)+'. '+escapeHtml(x.name)+'</strong><strong style="white-space:nowrap">'+x.compatibility+'% compatible</strong></div><div class="tiny muted" style="margin-top:3px">'+grade+' · '+x.route+' · coefficients renseignés : '+Math.round(x.coverage*100)+'% ( '+x.usedCoef+'/'+x.totalCoef+' )</div></div>';
  }).join("");
  const criteriaSummary=schoolCriteria.map(([name])=>'<span style="display:inline-block;margin:3px 5px 3px 0;padding:4px 7px;border:1px solid var(--line);border-radius:8px;font-size:11px">'+escapeHtml(name)+' : '+(Number(p.criteriaImportance?.[name])||5)+'/10</span>').join("");
- target.innerHTML='<strong>Les écoles qui correspondent le mieux à tes critères</strong><p class="tiny muted" style="margin:5px 0 10px">Classement personnalisé, de la meilleure compatibilité à la moins élevée. Chaque critère compte en fonction de la note que tu lui as attribuée.</p>'+rows+'<p class="tiny muted" style="margin-top:10px">Tes spécialités : '+(chosenSpecialties.length?chosenSpecialties.map((name,i)=>(i+1)+'. '+(name==="__unknown__"?"Je ne sais pas":escapeHtml(name))).join(' · '):'Top 3 non renseigné — le classement repose uniquement sur tes critères')+'</p><p class="tiny muted">Pondération : 60 % pour tes critères personnels et 40 % pour les spécialités connues (choix n°1, n°2 et n°3 pondérés 3, 2 et 1). Tes critères : '+criteriaSummary+'</p>'+(allSpecialtiesUnknown?'<p class="tiny" style="color:var(--danger);font-weight:700">Attention : compatibilité biaisée. Aucune information n’est disponible sur les spécialités que tu souhaites choisir, car les trois choix sont indiqués « Je ne sais pas ». Le classement repose donc uniquement sur tes critères personnels.</p>':'')+'<p class="tiny muted">Le pourcentage est un indicateur comparatif, pas une note officielle ni une probabilité d’admission. La correspondance avec les spécialités est une grille indicative des domaines de formation et des orientations proposés par les écoles ; les intitulés, parcours et campus peuvent varier. Vérifie les catalogues de cours de chaque programme avant de choisir.</p>';
+ target.innerHTML='<strong>Top 10 indicatif des écoles accessibles après ECT</strong><p class="tiny muted" style="margin:5px 0 10px">Classement personnalisé, de la meilleure compatibilité à la moins élevée. Chaque critère compte en fonction de la note que tu lui as attribuée.</p>'+rows+'<p class="tiny muted" style="margin-top:10px">Tes spécialités : '+(chosenSpecialties.length?chosenSpecialties.map((name,i)=>(i+1)+'. '+(name==="__unknown__"?"Je ne sais pas":escapeHtml(name))).join(' · '):'Top 3 non renseigné — le classement repose uniquement sur tes critères')+'</p><p class="tiny muted">Pondération : 60 % pour tes critères personnels et 40 % pour les spécialités connues (choix n°1, n°2 et n°3 pondérés 3, 2 et 1). Tes critères : '+criteriaSummary+'</p>'+(allSpecialtiesUnknown?'<p class="tiny" style="color:var(--danger);font-weight:700">Attention : compatibilité biaisée. Aucune information n’est disponible sur les spécialités que tu souhaites choisir, car les trois choix sont indiqués « Je ne sais pas ». Le classement repose donc uniquement sur tes critères personnels.</p>':'')+'<p class="tiny muted">Le pourcentage est un indicateur comparatif, pas une note officielle ni une probabilité d’admission. La correspondance avec les spécialités est une grille indicative des domaines de formation et des orientations proposés par les écoles ; les intitulés, parcours et campus peuvent varier. Vérifie les catalogues de cours de chaque programme avant de choisir.</p>';
 }
 $("#schoolPreferenceList").addEventListener("click",e=>{
  const button=e.target.closest("[data-school-move]");if(!button)return;
@@ -3797,8 +3842,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.15.00.00";
-const BETA_BUILD_ID="beta-2026-12-28-52";
+const BETA_VERSION="1.16.00.00";
+const BETA_BUILD_ID="beta-2026-12-28-53";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
