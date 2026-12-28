@@ -1614,6 +1614,7 @@ button#editDailyObjectives{
 
 #togglePasswordChange{flex:1 1 190px;min-width:0;white-space:normal;line-height:1.25;padding:10px 12px;font-size:13px;text-align:center}
 #cloudLogout{flex:0 1 auto;white-space:nowrap}
+.curriculum-subject{border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin:8px 0;background:var(--panel)}.curriculum-subject summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}.curriculum-subject summary::-webkit-details-marker{display:none}.curriculum-subject ul{margin:9px 0 2px;padding-left:21px}.curriculum-subject li{margin:5px 0}.curriculum-sources{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px}.curriculum-sources ul{margin:6px 0;padding-left:18px}.curriculum-sources a{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1766,7 +1767,7 @@ button#editDailyObjectives{
 <div class="card" id="settingsPushCard"><h2>🔔 Rappels du planning</h2><p class="muted tiny">Reçois une notification Push à l’heure de tes tâches planifiées, même lorsque l’application est fermée (si les notifications sont autorisées).</p><div class="feedback" id="planPushPanel"><p id="planPushStatus" aria-live="polite">Active les rappels pour recevoir une notification à l’heure des tâches planifiées.</p><button class="btn primary" id="enablePlanNotifications" type="button">Activer mes rappels</button></div></div>
 </div>
 <div class="settings-panel hidden" id="settingsPanel-school">
-<div class="card"><h2>🎓 Mon parcours scolaire</h2><p class="muted tiny">Ces informations adaptent les matières proposées, les exercices et la langue de la 5e actualité quotidienne.</p><label for="profileCategory">Catégorie de formation</label><select id="profileCategory"><option value="">Choisir une catégorie</option><option value="CPGE">CPGE</option><option value="BUT">BUT</option><option value="BTS">BTS</option><option value="DCG">DCG / DSCG</option><option value="AUTRE">Autre formation</option></select><label for="profileTrack">Ma classe</label><select id="profileTrack" disabled><option value="">Choisis d’abord une catégorie</option></select><label for="profileLvb">Ma langue vivante B (LVB)</label><select id="profileLvb"><option value="">Choisir ma LVB</option><option value="es">Espagnol</option><option value="de">Allemand</option><option value="ar">Arabe</option><option value="zh">Chinois</option><option value="it">Italien</option></select><div id="ecgOptionWrap" class="hidden"><label for="profileEcgOption">Mon option en ECG</label><select id="profileEcgOption"><option value="ESH">ESH (Économie, sociologie et histoire)</option><option value="HGG">HGG (Histoire, géographie et géopolitique)</option></select><p class="muted tiny">Cette option adapte les matières, les objectifs quotidiens et les contenus d’entraînement.</p></div><button class="btn primary" id="saveAcademicTrack" type="button">Enregistrer mon profil</button><p id="profileTrackStatus" class="muted tiny" role="status"></p><div id="programSummary" class="feedback"></div></div>
+<div class="card"><h2>🎓 Mon parcours scolaire</h2><p class="muted tiny">Ces informations adaptent les matières proposées, les exercices et la langue de la 5e actualité quotidienne.</p><label for="profileCategory">Catégorie de formation</label><select id="profileCategory"><option value="">Choisir une catégorie</option><option value="CPGE">CPGE</option><option value="BUT">BUT</option><option value="BTS">BTS</option><option value="DCG">DCG / DSCG</option><option value="AUTRE">Autre formation</option></select><label for="profileTrack">Ma classe</label><select id="profileTrack" disabled><option value="">Choisis d’abord une catégorie</option></select><label for="profileLvb">Ma langue vivante B (LVB)</label><select id="profileLvb"><option value="">Choisir ma LVB</option><option value="es">Espagnol</option><option value="de">Allemand</option><option value="ar">Arabe</option><option value="zh">Chinois</option><option value="it">Italien</option></select><div id="ecgOptionWrap" class="hidden"><label for="profileEcgOption">Mon option en ECG</label><select id="profileEcgOption"><option value="ESH">ESH (Économie, sociologie et histoire)</option><option value="HGG">HGG (Histoire, géographie et géopolitique)</option></select><p class="muted tiny">Cette option adapte les matières, les objectifs quotidiens et les contenus d’entraînement.</p></div><button class="btn primary" id="saveAcademicTrack" type="button">Enregistrer mon profil</button><p id="profileTrackStatus" class="muted tiny" role="status"></p><div id="programSummary" class="feedback"></div><div id="curriculumSources" class="curriculum-sources"></div></div>
 <details class="card" id="schoolPlannerCard">
 <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px"><span><strong style="font-size:17px">🎯 Mon profil et mes écoles</strong><span class="tiny muted" style="display:block;margin-top:4px">Résultats, critères personnels et estimation des écoles</span></span><span aria-hidden="true" style="font-size:20px">⌄</span></summary>
 <div style="padding-top:14px">
@@ -2013,12 +2014,11 @@ function applyAcademicTrack(){
  const ew=$("#ecgOptionWrap"),eo=$("#profileEcgOption");
  if(ew)ew.classList.toggle("hidden",!track.startsWith("ECG"));
  if(eo)eo.value=data.ecgOption==="HGG"?"HGG":"ESH";
- renderProgramSummary();renderPodcastRecommendations();
+ renderProgramSummary();renderCurriculumSources();renderPodcastRecommendations();
 }
 function renderProgramSummary(){
  const cfg=programDetails[currentAcademicClass()],target=$("#programSummary");
- const classLabel=$("#profileTrack")?.selectedOptions?.[0]?.textContent||data.academicClass||data.academicTrack;
- if(!target)return;
+  if(!target)return;
  if(!cfg){
   target.innerHTML='<p class="muted">Renseigne ta classe dans Réglages pour afficher les matières et les axes de travail adaptés à ton parcours.</p>';
   return;
@@ -2088,8 +2088,7 @@ if(saveAcademicTrackButton)saveAcademicTrackButton.addEventListener("click",()=>
  const category=$("#profileCategory")?.value||"",track=$("#profileTrack")?.value||"",lvb=$("#profileLvb")?.value||"",option=$("#profileEcgOption")?.value||"ESH",status=$("#profileTrackStatus");
  if(!category||!track||!lvb){if(status)status.textContent="Choisis ta catégorie, ta classe et ta langue vivante B avant d’enregistrer.";return}
  const legacyTrack=category==="CPGE"?track:"";
- const previousClass=currentAcademicClass();
- const changed=category!==data.academicCategory||track!==data.academicClass||legacyTrack!==data.academicTrack||lvb!==data.lvb||(track.startsWith("ECG")&&option!==data.ecgOption);
+  const changed=category!==data.academicCategory||track!==data.academicClass||legacyTrack!==data.academicTrack||lvb!==data.lvb||(track.startsWith("ECG")&&option!==data.ecgOption);
  const objectivesWereGenerated=Array.isArray(data.dailyObjectives)&&data.dailyObjectives.every(o=>String(o.id||"").startsWith("daily-default-"));
  data.academicCategory=category;data.academicClass=track;data.academicTrack=legacyTrack;data.lvb=lvb;data.ecgOption=track.startsWith("ECG")?option:"ESH";
  applyAcademicTrack();
