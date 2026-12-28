@@ -2113,6 +2113,10 @@ function applyColorTheme(theme, persist=false){
 function localToday(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function dayPlus(n){let d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 applyColorTheme(data.colorTheme||"blue");
+// La bêta est désormais réservée à ECT : neutralise les anciens profils d’autres filières.
+if(!["ECT1","ECT2"].includes(String(data.academicClass||data.academicTrack||""))&&(data.academicClass||data.academicTrack||data.academicCategory&&data.academicCategory!=="CPGE")){
+ data.academicCategory="CPGE";data.academicClass="";data.academicTrack="";save();
+}
 applyAcademicTrack();
 const saveAcademicTrackButton=$("#saveAcademicTrack");
 if(saveAcademicTrackButton)saveAcademicTrackButton.addEventListener("click",()=>{
@@ -4030,8 +4034,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.24.00.00";
-const BETA_BUILD_ID="beta-2026-12-28-71";
+const BETA_VERSION="1.24.01.00";
+const BETA_BUILD_ID="beta-2026-12-28-72";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
