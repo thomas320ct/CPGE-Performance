@@ -2778,7 +2778,7 @@ function scienceConcoursConfig(track){
 
 
  const schools=(names,weights,keys,route,bonus=["LVB"])=>names.map((n,i)=>make(n,route,keys,weights[i],n.includes("EEIGM")?[]:bonus));
- if(t==="MP")return config("MP",[...new Set([...mp,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts",...e3aMPKeys,...csMPKeys,...insaMPKeys])],[
+ if(t==="MP")return config("MP",[...new Set([...mp,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts",...e3aMPKeys,...csMPKeys,...insaMPKeys,...xMPKeys,...xMPInfoKeys])],[
  ...schools(mpNames,mpW,mp,"Banque CCINP 2027",["LVB"]).map(s=>s.name==="Lorraine INP — EEIGM"?{...s,bonusAbove10:[]}:s),
   ...insaEntries(insaMPNames,insaMPKeys,insaMPW,"MP"),
   make("École Polytechnique — MP option SI","Banque X-ENS 2027 — écrits d’admissibilité (épreuves écrites d’admission exclues)",xMPKeys,[8,7,6,6,6,6],[]),
@@ -2792,7 +2792,7 @@ function scienceConcoursConfig(track){
   make("ESTP","Concours Centrale-Supélec MP — coefficients propres",csMPKeys,[18,9,18,14,18,9,18],[]),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,4,2,2,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
- if(t==="MPI")return config("MPI",[...new Set([...mpi,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts",...e3aMPIKeys,...csMPIKeys,...insaMPIKeys])],[
+ if(t==="MPI")return config("MPI",[...new Set([...mpi,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts",...e3aMPIKeys,...csMPIKeys,...insaMPIKeys,...xMPIKeys])],[
  ...schools(mpiNames,mpiW,mpi,"Banque CCINP 2027"),
   ...insaEntries(insaMPINames,insaMPIKeys,insaMPIW,"MPI"),
   make("École Polytechnique — MPI","Banque X-ENS 2027 — écrits d’admissibilité",xMPIKeys,[6,6,6,9,6,6],[]),
@@ -2803,7 +2803,7 @@ function scienceConcoursConfig(track){
   make("ESTP","Concours Centrale-Supélec MPI — coefficients propres",csMPIKeys,[16,10,16,16,16,10,16],[]),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,3,3,4,5,3],[])
  ],common);
- if(t==="PC")return config("PC",[...new Set([...pc,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts",...e3aPCKeys,...csPCKeys,...insaPCKeys])],[
+ if(t==="PC")return config("PC",[...new Set([...pc,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts",...e3aPCKeys,...csPCKeys,...insaPCKeys,...xPCKeys])],[
  ...schools(pcNames,pcW,pc,"Banque CCINP 2027").map(s=>s.name==="Lorraine INP — EEIGM"?{...s,bonusAbove10:[]}:s),
   ...insaEntries(insaPCNames,insaPCKeys,insaPCW,"PC"),
   make("École Polytechnique — PC","Banque X-ENS 2027 — écrits d’admissibilité",xPCKeys,[9,6,6,6,6,6],[]),
@@ -2813,7 +2813,7 @@ function scienceConcoursConfig(track){
   make("ESTP","Concours Centrale-Supélec PC — coefficients propres",csPCKeys,[14,9,18,18,18,9,14],[]),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,4,5,4,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
- if(t==="PSI")return config("PSI",[...new Set([...psi,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts",...e3aPSIKeys,...csPSIKeys,...insaPSIKeys])],[
+ if(t==="PSI")return config("PSI",[...new Set([...psi,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts",...e3aPSIKeys,...csPSIKeys,...insaPSIKeys,...xPSIKeys])],[
  ...schools(psiNames,psiW,psi,"Banque CCINP 2027").map(s=>s.name==="Lorraine INP — EEIGM"?{...s,bonusAbove10:[]}:s),
   ...insaEntries(insaPSINames,insaPSIKeys,insaPSIW,"PSI"),
   make("École Polytechnique — PSI","Banque X-ENS 2027 — écrits d’admissibilité",xPSIKeys,[10,6,6,6,5],[]),
@@ -2823,7 +2823,7 @@ function scienceConcoursConfig(track){
   make("ESTP","Concours Centrale-Supélec PSI — coefficients propres",csPSIKeys,[14,9,18,18,18,9,14],[]),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,3,4,2,4,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
- if(t==="TSI")return config("TSI",[...new Set([...tsi,...tsiCSKeys])],[...schools(tsiNames,tsiW,tsi,"Banque CCINP 2027"),
+ if(t==="TSI")return config("TSI",[...new Set([...tsi,...tsiCSKeys,...insaTSIKeys])],[...schools(tsiNames,tsiW,tsi,"Banque CCINP 2027"),
   ...insaEntries(insaTSINames,insaTSIKeys,insaTSIW,"TSI"),...schools(tsiCSNames,tsiCSW,tsiCSKeys,"Concours Centrale-Supélec TSI 2027",[])],common+" Les coefficients CCINP sont individualisés par établissement ; les concours Centrale-Supélec TSI sont calculés selon leur tableau officiel. La note de rédaction correspond à la dissertation pour les concours où le règlement le précise. Pour Mines-Ponts TSI, les coefficients complémentaires de rédaction (+3) et de S2I (+2) sont intégrés.");
  if(t==="TPC")return config("TPC",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[
  make("Écoles du concours CCINP","CCINP TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[10,12,12,9,4,4,2,7]),
