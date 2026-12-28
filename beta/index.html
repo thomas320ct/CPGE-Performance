@@ -3143,25 +3143,25 @@ function renderSchoolAdmissionEstimate(){
   }else if(category==="CPGE"&&/^D2-/.test(track)){
    route="D2 : ENS Paris-Saclay — Économie et gestion, concours ECRICOME D1/D2 (EM Strasbourg, KEDGE, MBS, NEOMA, Rennes School of Business) et concours EDHEC Pré-Master.";
   }else if(category==="CPGE"&&track.startsWith("BCPST")){
-   route="BCPST : banque Agro-Véto, concours G2E, concours ENS ouverts à la filière et ECRICOME Prépas scientifiques. Pour certaines écoles de Mines-Télécom, les écrits BCPST s’appuient sur G2E selon les modalités annuelles.";
+   route="BCPST : banques AGRO-VÉTO, CentraleSupélec, PC BIO, Polytech et ENSTIB ; G2E pour les écoles d’eau, d’environnement et de géosciences ; X-ENS pour Polytechnique, ENPC/Mines de Paris et le groupe des Écoles Centrale. La grille de coefficients G2E affichée reste à confirmer pour la session 2027.";
   }else if(category==="CPGE"&&/^TB/.test(track)){
-   route="TB : concours Agro-Véto et voies scientifiques ouvertes à la filière dans les notices annuelles, dont ECRICOME Prépas scientifiques.";
+   route="TB : concours AGRO-VÉTO et voie ingénieur ENSTIB. Le calcul distingue les coefficients écrits obligatoires et le bonus d’anglais à l’admission pour AGRO/VÉTO.";
   }else if(category==="CPGE"&&/^TPC/.test(track)){
-   route="TPC : concours d’écoles d’ingénieurs par les banques ouvertes à la filière, notamment CCINP et ECRICOME Prépas scientifiques selon la session.";
+   route="TPC : concours CCINP et Groupe INSA ; le calcul Groupe INSA porte sur les écrits par domaine et ne comprend pas le dossier ni l’entretien.";
   }else if(category==="CPGE"&&/^TSI/.test(track)){
-   route="TSI : concours d’écoles d’ingénieurs par les banques ouvertes à la filière, notamment CCINP, Centrale-Supélec, Mines-Télécom et ECRICOME Prépas scientifiques selon les écoles.";
+   route="TSI : banques CCINP et Centrale-Supélec, avec les voies Mines-Télécom et Groupe INSA adaptées à cette filière.";
   }else if(category==="CPGE"&&track==="ATS-SCI"){
    route="ATS scientifique : concours ATS et admissions sur titre d’écoles d’ingénieurs, selon le diplôme initial, la spécialité suivie et les conditions propres à chaque établissement.";
   }else if(category==="CPGE"&&["MP","MPI","PC","PSI","MPSI","MP2I","PCSI"].includes(track)){
-   route="MP, MPI, PC et PSI : concours Mines-Ponts, Centrale-Supélec, CCINP, e3a-Polytech et Mines-Télécom selon la filière ; ECRICOME Scientifiques est également une voie à examiner pour les élèves issus des prépas éligibles. En première année, les possibilités dépendront de l’orientation en deuxième année.";
+   route="MP, MPI, PC et PSI : banques Mines-Ponts, Mines-Télécom, Centrale-Supélec, CCINP, e3a-Polytech et X-ENS (Polytechnique), ainsi que les voies Groupe INSA par domaine. Les banques exactes varient selon la filière et l’option.";
   }else if(category==="CPGE"&&["PT","PTSI"].includes(track)){
-   route="PT : Banque PT, CCINP et concours Mines-Télécom (qui utilise les écrits de la Banque PT). Pour PTSI, l’orientation en deuxième année conditionne les banques accessibles. ECRICOME Scientifiques est à vérifier selon la filière d’origine et le règlement 2027.";
+   route="PT : Banque PT, CCINP et Mines-Télécom (qui utilise les écrits de la Banque PT), avec les coefficients propres par école ; l’École polytechnique dispose aussi d’une voie PT dans la Banque PT.";
   }else if(category==="CPGE"&&track.startsWith("TSI")){
-   route="TSI : CCINP, Centrale-Supélec et Mines-Télécom (écrits mutualisés avec Centrale-Supélec), ainsi que le concours ECRICOME Scientifiques pour les candidats éligibles. La Banque e3a-Polytech n’est pas affichée pour cette filière.";
+   route="TSI : CCINP, Centrale-Supélec et Mines-Télécom via les écrits Centrale-Supélec, ainsi que Groupe INSA par domaine. La Banque e3a-Polytech n’est pas ouverte à cette filière dans la grille intégrée.";
   }else if(category==="CPGE"&&track.startsWith("TPC")){
-   route="TPC : CCINP et ECRICOME Scientifiques, sous réserve des conditions d’inscription et de la session. La Banque e3a-Polytech n’est pas présentée comme un concours distinct ouvert à cette filière.";
+   route="TPC : CCINP et Groupe INSA. La simulation ne présente pas de Banque e3a-Polytech distincte pour cette filière.";
   }else if(category==="CPGE"&&track.startsWith("TB")){
-   route="TB : concours Agro-Véto et ECRICOME Scientifiques. Les concours d’ingénieurs généralistes ne sont pas ajoutés sans confirmation de l’éligibilité TB dans leur règlement.";
+   route="TB : concours AGRO-VÉTO et ENSTIB. Les voies de recrutement sans épreuves écrites communes ne sont pas classées par moyenne pondérée.";
   }else if(isLiteraryBceTrack){
    route="Les CPGE littéraires peuvent viser des écoles de management par les voies adaptées à leur filière. Aucune estimation d’admission n’est calculée : les épreuves et coefficients diffèrent de la voie ECT/ECG.";
   }
