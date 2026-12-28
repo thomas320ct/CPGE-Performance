@@ -14,9 +14,11 @@
     ecricomeAST: "https://www.ecricome.org/concours-ecricome-tremplin-2027/",
     ccinp: "https://www.concours-commun-inp.fr/",
     mines: "https://www.concours-mines-telecom.fr/",
+    minesPonts: "https://www.concoursminesponts.fr/",
     agro: "https://www.concours-agro-veto.net/",
     g2e: "https://www.concoursg2e.org/",
     ens: "https://www.ens.psl.eu/",
+    ensLyon: "https://www.ens-lyon.fr/formation/admission/procedures-dadmission/concours-sciences-exactes-et-experimentales",
     ensSaclay: "https://ens-paris-saclay.fr/admission/concours",
     skema: "https://www.skema.edu/fr/programmes/programme-grande-ecole",
     edhec: "https://www.edhec.edu/fr/programmes/grande-ecole/admissions-et-financement/voies-admission/admission-cycle-master",
@@ -93,11 +95,15 @@
       intro: "Les concours se passent après la deuxième année et dépendent de la filière suivie (MP, MPI, PC, PSI, PT, TSI ou BCPST). En première année, la spécialisation de deuxième année n’est pas encore toujours déterminée.",
       items: [
         {title:"Concours commun INP (CCINP)",detail:"Banque d’accès à de nombreuses écoles d’ingénieurs. Les filières admissibles et les écoles recrutées sont précisées dans la notice annuelle.",url:links.ccinp},
-        {title:"Concours Mines-Télécom",detail:"Concours d’accès à des écoles d’ingénieurs, avec des modalités qui dépendent de la filière et de la banque utilisée.",url:links.mines},
-        {title:"Concours Centrale-Supélec",detail:"Voie majeure d’accès à plusieurs écoles d’ingénieurs pour les filières scientifiques concernées, selon le règlement annuel.",url:links.centrale},
+        {title:"Concours commun Mines-Ponts",detail:"Voie ouverte aux filières MP, MPI, PC et PSI en deuxième année. Elle ne concerne pas directement la voie PT.",url:links.minesPonts},
+        {title:"Concours Mines-Télécom",detail:"Concours de deuxième année accessible selon la filière : MP, MPI, PC, PSI, PT et BCPST. Pour BCPST, les écrits s'appuient sur G2E.",url:links.mines},
+        {title:"Concours Centrale-Supélec",detail:"Concours et banques associés selon la filière de deuxième année. Vérifier les écoles ouvertes et les épreuves dans la notice annuelle.",url:links.centrale},
+        {title:"ECRICOME Prépas scientifiques",detail:"Concours de deuxième année ouvert à plusieurs filières scientifiques, dont MP2I, MPSI, PCSI, PTSI et BCPST, selon le règlement 2027.",url:links.ecricomeSci},
         {title:"Banque PT",detail:"Banque spécifique aux étudiants de deuxième année PT, après une première année PTSI ou un parcours équivalent autorisé.",url:links.pt},
         {title:"Banque Agro-Véto — BCPST",detail:"Concours d’accès aux écoles vétérinaires et agronomiques pour les étudiants de BCPST, selon les conditions de la session.",url:links.agro},
-        {title:"Concours G2E — BCPST",detail:"Concours d’accès à des écoles de géologie et d’environnement ouvert aux étudiants de BCPST, selon le règlement annuel.",url:links.g2e}
+        {title:"Concours G2E — BCPST",detail:"Concours d’accès à des écoles de géologie et d’environnement ouvert aux étudiants de BCPST, selon le règlement annuel. Il sert également de banque écrite au concours Mines-Télécom pour les candidats BCPST.",url:links.g2e},
+        {title:"ENS de Lyon — concours BCPST",detail:"Concours d'admission en première année ouvert aux étudiants de BCPST, avec des épreuves spécifiques.",url:links.ensLyon},
+        {title:"ENS Paris-Saclay — concours BCPST",detail:"Concours d'admission en première année ouvert aux étudiants de BCPST, selon le règlement de la session.",url:links.ensSaclay}
       ]
     },
     d1: {
@@ -106,7 +112,7 @@
       items: [
         {title:"ENS Rennes — département Droit-Économie",detail:"Concours et voies universitaires propres à la D1. Vérifier les conditions et le statut du parcours auprès de l’ENS Rennes.",url:links.ensRennes},
         {title:"ECRICOME D1/D2",detail:"Concours commun destiné aux étudiants de deuxième année des CPGE D1 et D2 éligibles.",url:links.ecricomeD},
-        {title:"EDHEC — voie Pré-Master",detail:"Une voie d’admission dédiée à certains profils de CPGE ENS D1/D2 est indiquée par l’école ; vérifier les conditions de la session.",url:links.edhecPreMaster}
+        {title:"EDHEC — concours Pré-Master",detail:"Concours accessible en deuxième année de CPGE ENS D1 ou D2. L'école publie un nombre de places dédié et ses conditions propres.",url:"https://www.edhec.edu/fr/programmes/grande-ecole/admissions-et-financement/voies-admission/admission-pre-master"}
       ]
     },
     d2: {
@@ -115,7 +121,7 @@
       items: [
         {title:"ENS Paris-Saclay — département Économie et gestion",detail:"Concours et voies d’admission propres à la D2. Vérifier les conditions, options et épreuves de la session.",url:links.ensSaclay},
         {title:"ECRICOME D1/D2",detail:"Concours commun destiné aux étudiants de deuxième année des CPGE D1 et D2 éligibles.",url:links.ecricomeD},
-        {title:"EDHEC — voie Pré-Master",detail:"Une voie d’admission dédiée à certains profils de CPGE ENS D1/D2 est indiquée par l’école ; vérifier les conditions de la session.",url:links.edhecPreMaster}
+        {title:"EDHEC — concours Pré-Master",detail:"Concours accessible en deuxième année de CPGE ENS D1 ou D2. L'école publie un nombre de places dédié et ses conditions propres.",url:"https://www.edhec.edu/fr/programmes/grande-ecole/admissions-et-financement/voies-admission/admission-pre-master"}
       ]
     }
   };
@@ -255,7 +261,7 @@
         {title:"Licence professionnelle Informatique",detail:"Poursuite possible en développement, systèmes, réseaux, cybersécurité ou administration, selon l'option."},
         {title:"Licence Informatique — L2 ou L3",detail:"L'université examine les acquis et les équivalences ; l'admission directe en L3 n'est pas garantie."},
         {title:"Écoles d'ingénieurs ou écoles spécialisées",detail:"Certaines écoles recrutent à bac+2 sur dossier, tests et entretien ; vérifier la compatibilité SISR/SLAM.",url:"https://avenirs.onisep.fr/formation/apres-le-bac-les-etudes-superieures/les-principales-filieres-d-etudes-superieures/le-bts-et-le-btsa/que-faire-apres-un-bts-et-un-btsa"},
-        {title:"Prépa ATS scientifique",detail:"Envisageable pour certaines écoles et spécialités, sous réserve des conditions d'admission."}
+        {title:"Écoles d'ingénieurs et formations spécialisées",detail:"Certaines écoles recrutent des titulaires du BTS SIO sur dossier, tests et entretien, selon l'option SISR ou SLAM et les compétences techniques. Vérifier les prérequis de chaque établissement."}
       ]},
       GPME: {title:"Après un BTS Gestion de la PME",intro:"Les poursuites cohérentes se situent en gestion, administration, comptabilité, ressources humaines et management des organisations.",items:[
         {title:"Licences professionnelles Gestion, RH ou Comptabilité",detail:"Candidature sur dossier dans une spécialité liée aux compétences acquises.",url:"https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-gestion-de-la-pme2"},
@@ -352,12 +358,30 @@
       if(selectedTrack.startsWith("LIC-AUTRE"))note="Précise la mention exacte de ta licence pour obtenir des poursuites d’études fiables : l’intitulé « autre licence » ne permet pas de déterminer les masters adaptés.";
     }else{
       displayedItems=path.items;
-      if(selectedCategory==="BUT" && /^BUT[12]-/.test(selectedTrack))note="Tu n'as pas encore validé le BUT3 : les candidatures en master et la plupart des admissions sur titre se préparent généralement à l'approche de l'obtention du diplôme. Certaines voies ATS économie-gestion peuvent toutefois être accessibles après un BUT2 tertiaire.";
-      if(selectedCategory==="BTS")note="Le BTS est un diplôme conçu d'abord pour l'insertion professionnelle. Les poursuites existent, mais les admissions en licence, école ou prépa ATS dépendent du dossier, de la spécialité et des places disponibles.";
-      if(selectedCategory==="DCG" && /^DCG[12]/.test(selectedTrack))note="Le parcours normal consiste à valider les UE du DCG avant de candidater au DSCG ou à un master compatible. Les dispenses d'épreuves sont fixées par les textes officiels.";
-      if(selectedCategory==="DCG" && /^DSCG1/.test(selectedTrack))note="Le DEC n'est pas accessible immédiatement après le DSCG1 : il faut remplir les conditions réglementaires d'accès au stage, effectuer le stage professionnel et valider les épreuves.";
-      if(["MPSI","MP2I","PCSI","PTSI"].includes(selectedTrack))note="Tu es en première année : les concours seront choisis après l’orientation en deuxième année (MP, MPI, PC, PSI ou PT). Cette liste présente les grandes banques possibles, pas une éligibilité définitive.";
-      if(selectedTrack.startsWith("BCPST"))note="Les concours Agro-Véto et G2E sont propres à la voie BCPST. Les autres concours éventuellement accessibles dépendent du règlement annuel et du projet.";
+      if(selectedCategory==="BUT"){
+        const year=Number((selectedTrack.match(/^BUT([123])-/)||[])[1]||0);
+        if(year===1){displayedItems=[];note="Après le BUT1, la poursuite normale est en BUT2. Les masters, admissions en école et concours post-BUT ne concernent qu'une étape ultérieure ; certaines préparations se préparent à partir du BUT2.";}
+        if(year===2){
+          displayedItems=path.items.filter(item=>/Prépa ATS économie-gestion|Écoles de management — admissions sur titre|Écoles d'ingénieurs — admissions parallèles/.test(item.title));
+          note="Après validation du BUT2, la poursuite en BUT3 reste la voie habituelle. Selon la spécialité et les conditions d'admission, certaines prépas ATS ou admissions à bac+2 peuvent être envisagées. Les masters sont à candidater après obtention du BUT3.";
+        }
+        if(year===3)note="Ces voies s'envisagent après obtention du BUT3 (180 ECTS). L'accès en master, IAE ou école reste sélectif et dépend des prérequis et du dossier.";
+      }
+      if(selectedCategory==="BTS"){
+        const year=Number((selectedTrack.match(/([12])$/)||[])[1]||0);
+        if(year===1){displayedItems=[];note="Après la première année, la poursuite normale est en deuxième année de BTS. Les poursuites présentées ici ne deviennent pertinentes qu'après l'obtention du BTS, sous réserve du dossier et des conditions d'admission.";}
+        if(year===2)note="Ces possibilités concernent l'après-BTS, une fois le diplôme obtenu. La licence professionnelle est une poursuite fréquente ; les admissions en licence générale, école ou prépa ATS restent sélectives. Pour l'ATS économie-gestion, l'Onisep indique notamment les BTS tertiaires.";
+      }
+      if(selectedCategory==="DCG" && /^DCG[12]/.test(selectedTrack)){displayedItems=[];note="À ce stade, la priorité est de valider les UE de l'année puis de poursuivre en DCG. Le DSCG et les masters présentés dans cette rubrique sont des perspectives après obtention du DCG (bac+3), pas après le DCG1 ou DCG2.";}
+      if(selectedCategory==="DCG" && /^DCG3/.test(selectedTrack))note="Après validation du DCG (grade de licence), tu peux candidater au DSCG ou à des masters compatibles, notamment CCA, selon leurs prérequis et les dispenses réglementaires.";
+      if(selectedCategory==="DCG" && /^DSCG1/.test(selectedTrack)){displayedItems=[];note="La poursuite normale est en DSCG2. Le stage d'expertise comptable et le DEC ne sont des étapes accessibles qu'après obtention du DSCG et satisfaction des conditions réglementaires.";}
+      if(selectedCategory==="DCG" && /^DSCG2/.test(selectedTrack))note="Après obtention du DSCG (grade de master), tu peux demander l'accès au stage d'expertise comptable sous réserve des conditions réglementaires. Le DEC se prépare après le stage professionnel et la validation de ses épreuves.";
+      const cpgeYearOne=/^(ECT1|ECG1|A-L1|BL1|D1-1|D2-1|MPSI|MP2I|PCSI|PTSI|BCPST1)$/.test(selectedTrack);
+      if(["MPSI","MP2I","PCSI","PTSI"].includes(selectedTrack))note="Tu es en première année : la filière de concours dépendra de ton passage en deuxième année (MPSI vers MP ou PSI ; MP2I vers MP ou MPI ; PCSI vers PC ou PSI ; PTSI vers PT ou PSI). Les banques et concours affichés sont des perspectives, pas une éligibilité acquise.";
+      if(selectedTrack.startsWith("BCPST"))note="Les voies propres à BCPST comprennent Agro-Véto, G2E et les concours ENS indiqués. Le concours Mines-Télécom utilise les écrits G2E pour BCPST ; vérifie les modalités d'inscription et les écoles ouvertes dans les notices annuelles.";
+      if(cpgeYearOne && !note)note="Tu es en première année : ces concours se présentent normalement après la deuxième année de CPGE, sous réserve de remplir les conditions de la session.";
+      if(/^D[12]-1$/.test(selectedTrack))note="Tu es en première année de D1/D2. Les concours ECRICOME D1/D2 et EDHEC Pré-Master visent les étudiants de deuxième année, après validation du niveau requis.";
+      if(/^(ECT1|ECG1|A-L1|BL1)$/.test(selectedTrack))note="Tu es en première année : les concours BCE et ECRICOME Prépas se présentent en deuxième année. Cette rubrique indique les voies à préparer, pas une possibilité de candidature immédiate.";
     }
     target.innerHTML=`<p style="font-weight:750;margin:4px 0">${esc(label)}</p><h3 style="margin-top:8px">${esc(path.title)}</h3><p class="tiny muted">${esc(path.intro)}</p>${displayedItems.map(linkItem).join("")}${note?'<p class="tiny muted" style="margin-top:12px">'+esc(note)+'</p>':""}<p class="tiny muted" style="margin-top:12px">Les règlements officiels de la session et les prérequis des établissements font foi. Cette sélection donne les voies principales ; elle ne garantit aucune admission.</p>`;
   }
