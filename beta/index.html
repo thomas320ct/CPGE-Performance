@@ -2831,8 +2831,8 @@ function scienceConcoursConfig(track){
   ...insaEntries(insaTSINames,insaTSIKeys,insaTSIW,"TSI"),...schools(tsiCSNames,tsiCSW,tsiCSKeys,"Concours Centrale-Supélec TSI 2027",[])],common+" Coefficients CCINP TSI repris de la notice officielle 2027, établissement par établissement. ENS Paris-Saclay et ENS Rennes : le français (coef. 4) compte uniquement pour l’admission et n’est donc pas intégré à la moyenne écrite d’admissibilité affichée. La LVB est facultative lorsque son coefficient est indiqué : seuls les points au-dessus de 10 sont retenus. Les concours Centrale-Supélec TSI et Groupe INSA sont présentés séparément avec leurs grilles propres.");
  if(t==="TPC")return config("TPC",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[
  ...["ENSICAEN","Clermont Auvergne INP — SIGMA","Grenoble INP — Pagora","ENSCL Lille","CPE Lyon","ENSCM Montpellier","ENSCMu Mulhouse","Lorraine INP — ENSEM","Lorraine INP — ENSIC","Chimie ParisTech","ENSGTI Pau","ECPM Strasbourg","SeaTech Toulon","Toulouse INP — ENSIACET"].map(name=>make(name,"Concours commun CCINP TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[10,12,12,9,4,4,2,7])),
- make("Groupe INSA — Biotechnologies-santé (INSA Toulouse)","Groupe INSA TPC 2027 — domaine Biotechnologies-santé ; écrit seul, dossier et entretien exclus",["Mathématiques","Physique","Chimie","Français-Philosophie","LVA"],[6,4,5,2.5,2.5],[])
- ],common+" TPC 2027 : 14 écoles du concours commun CCINP partagent la grille écrite indiquée. Le Groupe INSA n’ouvre ici que le domaine Biotechnologies-santé (INSA Toulouse), avec sa grille spécifique. Les écoles en banque d’épreuves sont EIL Côte d’Opale, ESCOM Chimie, ITECH Lyon et Lorraine INP — ENSTIB ; elles ne sont pas classées par moyenne ici car leurs coefficients propres ne figurent pas dans la grille commune. LVB facultative : seuls les points au-dessus de 10 comptent. Sources : règlement CCINP 2027 et liste officielle des places TPC.");
+ make("Groupe INSA — Biotechnologies-santé","Groupe INSA TPC 2027 — domaine Biotechnologies-santé ; écrit seul, dossier et entretien exclus",["Mathématiques","Physique","Chimie","Français-Philosophie","LVA"],[6,4,5,2.5,2.5],[])
+ ],common+" TPC 2027 : 14 écoles du concours commun CCINP partagent la grille écrite indiquée. Le Groupe INSA recrute ici dans le domaine Biotechnologies-santé, avec sa grille spécifique. Les écoles en banque d’épreuves sont EIL Côte d’Opale, ESCOM Chimie, ITECH Lyon et Lorraine INP — ENSTIB ; elles ne sont pas classées par moyenne ici car leurs coefficients propres ne figurent pas dans la grille commune. LVB facultative : seuls les points au-dessus de 10 comptent. Sources : règlement CCINP 2027 et liste officielle des places TPC.");
  if(t==="BCPST")return config("BCPST",[...new Set([...bcp,...bcpG2EKeys,...bcpXKeys])],[
  make("Écoles d’ingénieurs agronomes (AGRO)","Concours commun BCPST AGRO",bcp,[4,4,4,4,4,4,4,3],["Anglais"]),
  make("Écoles nationales vétérinaires (VÉTO)","Concours commun BCPST VÉTO",bcp,[5,5,2,2,4,4,4,2],["Anglais"]),
@@ -4029,8 +4029,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.23.04.00";
-const BETA_BUILD_ID="beta-2026-12-28-67";
+const BETA_VERSION="1.23.05.00";
+const BETA_BUILD_ID="beta-2026-12-28-68";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
