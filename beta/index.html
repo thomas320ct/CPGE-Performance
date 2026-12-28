@@ -3178,7 +3178,7 @@ function renderSchoolAdmissionEstimate(){
     });
     return {...school,average:usedCoef?(points+bonusPoints)/usedCoef:null,coverage:totalCoef?usedCoef/totalCoef:0,usedCoef,totalCoef,bonusPoints};
    });
-   const hasAnyGrade=Object.values(g).some(value=>parseWeightedGrade(value)!==null);
+   const hasAnyGrade=concoursConfig.subjects.some(subject=>parseWeightedGrade(g[subject])!==null);
    const rankedResults=results.slice().sort((a,b)=>{
     if(a.average===null&&b.average!==null)return 1;
     if(a.average!==null&&b.average===null)return -1;
