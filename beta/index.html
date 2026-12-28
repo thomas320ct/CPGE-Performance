@@ -2001,7 +2001,7 @@ function renderPodcastRecommendations(){
  target.innerHTML=renderGroup("Anglais · LVA",english)+(selections[lvb]?renderGroup(lvbName+" · LVB",selections[lvb]):'<div class="podcast-group"><p class="podcast-group-title">Ta LVB</p><div class="podcast-empty">Choisis ta langue vivante B dans Réglages → Parcours pour afficher les chaînes adaptées.</div></div>');
 }
 function applyAcademicTrack(){const cfg=programDetails[data.academicTrack];subjects=[...new Set((cfg?cfg.subjects.slice():baseSubjects.slice()).map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s))];["planSubject","errorSubject","workSubject","coachSubject"].forEach(id=>{const el=$("#"+id);if(!el)return;const previous=el.value,isCoach=id==="coachSubject";el.innerHTML=(isCoach?'<option value="auto">Choix automatique selon mes résultats</option>':"")+subjects.map(s=>'<option value="'+escapeHtml(s)+'">'+escapeHtml(s)+'</option>').join("")+(id==="planSubject"?'<option value="Autres">Autres</option>':"");if(isCoach&&previous==="auto")el.value="auto";else if(subjects.includes(previous)||id==="planSubject"&&previous==="Autres")el.value=previous;});const p=$("#profileTrack");if(p)configureAcademicPicker("profile",data.academicCategory||academicCategoryForLegacyTrack(data.academicTrack),data.academicClass||(data.academicTrack||""));const l=$("#profileLvb");if(l)l.value=data.lvb||"";const ew=$("#ecgOptionWrap"),eo=$("#profileEcgOption");if(ew)ew.classList.toggle("hidden",!String(data.academicTrack||"").startsWith("ECG"));if(eo)eo.value=data.ecgOption==="HGG"?"HGG":"ESH";renderProgramSummary();renderPodcastRecommendations();}
-function renderProgramSummary(){const cfg=programDetails[data.academicTrack],target=$("#programSummary");if(target)target.innerHTML=cfg?'<p><strong>Parcours : '+cfg.label+'</strong></p><p class="muted tiny">'+escapeHtml(cfg.focus)+'</p><ul>'+cfg.axes.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul><p class="tiny muted">Repères pédagogiques généraux, à affiner selon la progression de ton établissement.</p>':data.academicCategory&&data.academicClass?'<p><strong>Parcours enregistré : '+escapeHtml(data.academicCategory)+' · '+escapeHtml(data.academicClass)+'</strong></p><p class="muted tiny">La sélection de formation est disponible. Les matières et contenus pédagogiques spécifiques à cette filière seront ajoutés progressivement.</p>':'<p class="muted">Renseigne ta classe dans Réglages pour afficher les matières et les axes de travail adaptés à ton parcours.</p>';const home=$("#homeProgramNotice");if(home)home.classList.toggle("hidden",!!cfg);}
+function renderProgramSummary(){const cfg=programDetails[data.academicTrack],target=$("#programSummary"),classLabel=$("#profileTrack")?.selectedOptions?.[0]?.textContent||data.academicClass||data.academicTrack;if(target)target.innerHTML=cfg?'<p><strong>Parcours : '+cfg.label+'</strong></p><p class="muted tiny">'+escapeHtml(cfg.focus)+'</p><ul>'+cfg.axes.map(x=>'<li>'+escapeHtml(x)+'</li>').join("")+'</ul><p class="tiny muted">Repères pédagogiques généraux, à affiner selon la progression de ton établissement.</p>':data.academicCategory&&data.academicClass?'<p><strong>Parcours enregistré : '+escapeHtml(data.academicCategory)+' · '+escapeHtml(classLabel)+'</strong></p><p class="muted tiny">La sélection de formation est disponible. Les matières et contenus pédagogiques spécifiques à cette filière seront ajoutés progressivement.</p>':'<p class="muted">Renseigne ta classe dans Réglages pour afficher les matières et les axes de travail adaptés à ton parcours.</p>';const home=$("#homeProgramNotice");if(home)home.classList.toggle("hidden",!!cfg);}
 
 const defaultTasks=[["Droit","30 min : notions, qualification juridique et cas pratique"],["Économie","30 min : mécanismes, analyse et actualité économique"],["Management","30 min : diagnostic, décisions et applications"],["Anglais","30 min : vocabulaire, grammaire ou expression"],["LVB","25 min : compréhension et expression"],["Lettres et Philosophie","25 min : problématique, argumentation et références"],["Mathématiques","30 min : exercices, calcul et méthodes"]];
 let data=load();
@@ -2917,7 +2917,17 @@ async function activateCloudUser(user){
   const betaAllowed=await betaCheckAccess(user);
   if(!betaAllowed){cloudReady=false;return;}
   cloudPullingUserId=user.id;
-  try{await pullCloudData()}finally{if(cloudPullingUserId===user.id)cloudPullingUserId=null}
+  try{
+    await pullCloudData();
+    const metadata=user.user_metadata||{};
+    if(!data.academicCategory&&!data.academicTrack&&metadata.academicCategory&&metadata.academicClass){
+      data.academicCategory=String(metadata.academicCategory);
+      data.academicClass=String(metadata.academicClass);
+      data.academicTrack=data.academicCategory==="CPGE"?String(metadata.track||metadata.academicClass):"";
+      if(metadata.lvb)data.lvb=String(metadata.lvb);
+      applyAcademicTrack();save();
+    }
+  }finally{if(cloudPullingUserId===user.id)cloudPullingUserId=null}
 }
 async function ensureSupabaseLibrary(){
   if(window.supabase&&typeof window.supabase.createClient==="function")return window.supabase;
