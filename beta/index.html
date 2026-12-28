@@ -2645,10 +2645,8 @@ function renderSchoolTools(){
  if(estimateHeading)estimateHeading.textContent=isBceTrack?"4. Niveau d’école et estimation d’admission":isSpecializedCpge?"4. Concours et établissements correspondant à ma filière":"4. Lecture de mon parcours et voies d’admission";
  const estimateIntro=$("#schoolAdmissionEstimateIntro");
  if(estimateIntro)estimateIntro.textContent=isBceTrack?"L’outil croise tes moyennes, notes par matière, concours blanc, rang et évolution pour estimer quelles écoles semblent cohérentes avec ton niveau actuel.":isSpecializedCpge?"Les établissements et voies ci-dessous correspondent à ta filière. Ce n’est ni un classement ni une prédiction d’admission.":"Les voies ci-dessous indiquent à quel niveau certaines admissions parallèles deviennent envisageables. Pour les AST, je n’invente pas de probabilité d’admission : les tests, le dossier et les oraux varient selon les écoles.";
- const specialtySection=$("#schoolSpecialtyChoices")?.closest("div"),criteriaSection=$("#schoolCriteriaSummary")?.closest("div"),preferenceSection=$("#schoolPreferenceList")?.closest("div");
+ const specialtySection=$("#schoolSpecialtyChoices")?.parentElement,criteriaSection=$("#schoolCriteriaSummary")?.parentElement,preferenceSection=$("#schoolPreferenceList")?.parentElement;
  [specialtySection,criteriaSection,preferenceSection].forEach(el=>{if(el)el.classList.toggle("hidden",isSpecializedCpge)});
- const mockWrap=$("#schoolMock")?.parentElement;if(mockWrap)mockWrap.classList.toggle("hidden",!isBceTrack);
- const bceExtraWrap=$("#schoolSynthesis")?.parentElement?.parentElement;if(bceExtraWrap)bceExtraWrap.classList.toggle("hidden",!isBceTrack);
  const p=data.schoolProfile;
  $("#schoolAvg").value=p.avg??"";
  $("#schoolMock").value=p.mock??"";
