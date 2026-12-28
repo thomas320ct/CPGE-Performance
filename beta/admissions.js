@@ -204,7 +204,7 @@
     try { return JSON.parse(localStorage.getItem("ectPerformanceBeta") || "{}"); } catch (_) { return {}; }
   }
   function cardMarkup(){
-    return '<section class="card" id="admissionsPathwaysCard" style="margin-top:14px"><h2>🎓 Concours et poursuites d’études</h2><p class="tiny muted">Cet espace affiche les voies correspondant à ton parcours. Les conditions définitives restent celles des règlements officiels de chaque session.</p><div id="admissionsPathwaysContent"></div></section>';
+    return '<section class="card" id="admissionsPathwaysCard" style="margin-top:14px"><details id="admissionsPathwaysToggle" open><summary style="cursor:pointer;list-style:revert;font-size:16px;font-weight:780;letter-spacing:-.025em;color:var(--ink);padding:0 0 10px">🎓 Concours et poursuites d’études</summary><p class="tiny muted">Cet espace affiche les voies correspondant à ton parcours. Les conditions définitives restent celles des règlements officiels de chaque session.</p><div id="admissionsPathwaysContent"></div></details></section>';
   }
   function linkItem(item){
     return '<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>'+esc(item.title)+'</strong><p class="tiny muted" style="margin:5px 0 7px">'+esc(item.detail)+'</p>'+(item.url?'<a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:750;color:var(--blue)">Consulter les conditions officielles ↗</a>':"")+"</div>";
