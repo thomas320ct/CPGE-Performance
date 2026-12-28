@@ -3054,13 +3054,6 @@ function renderSchoolAdmissionEstimate(){
   Object.entries(s.coeffs).forEach(([key,c])=>{total+=c;if(c){const grade=val(key);if(grade!==null){points+=grade*c;coef+=c;used.push(key);}}});
   return {...s,score:coef?points/coef:null,coverage:total?coef/total:0,usedCoef:coef,totalCoef:total,used};
  });
- const avg=keys=>{const xs=keys.map(val).filter(v=>v!==null&&Number.isFinite(v));return xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null};
-
- const results=ectSchools.map(s=>{
-  let points=0,coef=0,total=0,used=[];
-  Object.entries(s.coeffs).forEach(([key,c])=>{total+=c;if(c){const grade=val(key);if(grade!==null){points+=grade*c;coef+=c;used.push(key);}}});
-  return {...s,score:coef?points/coef:null,coverage:total?coef/total:0,usedCoef:coef,totalCoef:total,used};
- });
  const schoolFit={
   "HEC Paris":[10,10,5,10,9],
   "ESSEC":[9,10,9,10,9],
@@ -3822,8 +3815,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.17.00.00";
-const BETA_BUILD_ID="beta-2026-12-28-54";
+const BETA_VERSION="1.18.00.00";
+const BETA_BUILD_ID="beta-2026-12-28-55";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
