@@ -1,17 +1,23 @@
-const CACHE = "ect-performance-beta-v63";
-const FILES = ["./", "./index.html", "./curricula.js", "./admissions.js", "./manifest.webmanifest", "./icon.svg"];
+const CACHE = "ect-performance-beta-restored-v1";
+const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE)
       .then(cache => cache.addAll(FILES))
+      .then(() => undefined)
   );
 });
 
 self.addEventListener("activate", event => {
-  // Do not claim or reload already-open tabs. They keep working on their current version.
-  // Older beta caches are retained so those tabs keep an offline fallback until they close.
-  event.waitUntil(caches.open(CACHE));
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys.filter(key => key.startsWith("ect-performance-") && !key.startsWith("ect-performance-beta-") && key !== CACHE)
+          .map(key => caches.delete(key))
+      ))
+      .then(() => undefined)
+  );
 });
 
 self.addEventListener("fetch", event => {
