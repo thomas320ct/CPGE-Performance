@@ -94,11 +94,11 @@
     },
     scientific: {
       title: "Concours après une CPGE scientifique",
-      intro: "Les concours se passent après la deuxième année et dépendent de la filière suivie (MP, MPI, PC, PSI, PT, TSI ou BCPST). En première année, la spécialisation de deuxième année n’est pas encore toujours déterminée.",
+      intro: "Les concours se passent après la deuxième année et dépendent de la filière suivie. Les listes ci-dessous sont filtrées par voie ; les conditions précises figurent dans les notices annuelles.",
       items: [
         {title:"Concours commun INP (CCINP)",detail:"Banque d’accès à de nombreuses écoles d’ingénieurs. Les filières admissibles et les écoles recrutées sont précisées dans la notice annuelle.",url:links.ccinp},
         {title:"Concours commun Mines-Ponts",detail:"Voie ouverte aux filières MP, MPI, PC et PSI en deuxième année. Elle ne concerne pas directement la voie PT.",url:links.minesPonts},
-        {title:"Concours Mines-Télécom",detail:"Concours de deuxième année accessible aux filières MP, MPI, PC, PSI, PT, TSI et BCPST. Les écrits s’appuient respectivement sur Mines-Ponts, la Banque PT, Centrale-Supélec ou G2E selon la filière.",url:links.mines},
+        {title:"Concours Mines-Télécom",detail:"Concours de deuxième année accessible aux filières MP, MPI, PC, PSI, PT, TSI et BCPST. Les épreuves écrites reprennent la banque correspondant à la filière ; les modalités d’inscription et les écoles ouvertes sont précisées dans la notice annuelle.",url:links.mines},
         {title:"Concours Centrale-Supélec",detail:"Concours et banques associés selon la filière de deuxième année. Vérifier les écoles ouvertes et les épreuves dans la notice annuelle.",url:links.centrale},
         {title:"Concours e3a-Polytech",detail:"Banque d’accès à plusieurs écoles d’ingénieurs. Les filières admissibles et les écoles participantes sont précisées dans la notice annuelle.",url:links.e3a},
         {title:"ECRICOME Prépas scientifiques",detail:"Concours de deuxième année ouvert à plusieurs filières scientifiques, notamment MP2I, MPSI, PCSI, PTSI, TB, TPC, TSI et ATS scientifique selon le règlement 2027.",url:links.ecricomeSci},
