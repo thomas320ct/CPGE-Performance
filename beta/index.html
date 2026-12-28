@@ -815,7 +815,7 @@ nav button.active, body .btn.primary, body button.primary, body a.btn.primary {
 .install-guide[hidden]{display:none}
 
 /* Critères des écoles : texte noir dans tous les thèmes */
-#schoolCriteriaSummary,#schoolCriteriaSummary *{color:#111827!important;-webkit-text-fill-color:#111827!important}
+#schoolCriteriaSummary,#schoolCriteriaSummary *,#trackOrientationPanel,#trackOrientationPanel *{color:#111827!important;-webkit-text-fill-color:#111827!important}
 #schoolCriteriaSummary input[type="range"]{accent-color:#356fe0!important}
 #schoolAdmissionEstimate{color:var(--ink)}
 @media(prefers-color-scheme:dark){#schoolAdmissionEstimate{color:#e8eef8}#schoolAdmissionEstimate .muted{color:#aab9cf!important}}
@@ -3544,8 +3544,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.09.03.01";
-const BETA_BUILD_ID="beta-2026-12-28-42";
+const BETA_VERSION="1.09.03.02";
+const BETA_BUILD_ID="beta-2026-12-28-43";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
