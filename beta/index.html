@@ -2618,6 +2618,7 @@ function isCommerceSchoolTrack(category=data.academicCategory,track=currentAcade
 function schoolDimensionsForTrack(category=data.academicCategory,track=currentAcademicClass()){
  const t=String(track||""),c=String(category||"");
  const ect={specialties:["Finance, audit et contrôle de gestion","Conseil et stratégie","Marketing, luxe et communication","Entrepreneuriat et innovation","Data, IA et transformation digitale","Commerce international et géopolitique","Ressources humaines et management","Supply chain, achats et opérations"],criteria:[["Réputation et excellence académique","Reconnaissance du diplôme et niveau académique."],["Débouchés, salaires et réseau","Insertion, rémunération et réseau des diplômés."],["Alternance et coût des études","Alternance, frais de scolarité et reste à financer."],["Ouverture et parcours académiques","International, doubles diplômes et spécialisations."],["Vie étudiante et environnement","Campus, ville, associations et accompagnement."]]};
+ if(c==="CPGE"&&/^ECG/.test(t))return {specialties:["Finance et économie","Conseil et stratégie","Marketing et luxe","Entrepreneuriat et innovation","Data et transformation digitale","Commerce international et géopolitique","Ressources humaines","Supply chain et opérations"],criteria:[["Réputation et excellence académique","Reconnaissance du diplôme et niveau académique."],["Débouchés, salaires et réseau","Insertion, rémunération et réseau des diplômés."],["Alternance et coût des études","Alternance, frais de scolarité et reste à financer."],["Ouverture et parcours académiques","International, doubles diplômes et spécialisations."],["Vie étudiante et environnement","Campus, ville, associations et accompagnement."]]};
  if(c==="CPGE"&&/^D1-/.test(t))return {specialties:["Finance et banque","Audit et expertise comptable","Droit des affaires","Conseil et stratégie","Management et entrepreneuriat","Ressources humaines","Affaires publiques et administration","Commerce international"],criteria:[["Équilibre droit-économie-management","Adéquation avec les enseignements et les acquis de D1."],["Concours et voies accessibles","Adéquation avec les concours et admissions réellement ouverts en D1."],["Débouchés et insertion","Secteurs professionnels, métiers et réseau."],["Alternance et coût des études","Possibilités d’apprentissage et coût restant à financer."],["Poursuite universitaire et doubles diplômes","Possibilités de poursuite en droit, économie et gestion."]]};
  if(c==="CPGE"&&/^D2-/.test(t))return {specialties:["Économie et finance","Analyse économique et politiques publiques","Data et économétrie","Audit et contrôle de gestion","Conseil et stratégie","Management et entrepreneuriat","Banque et assurance","Commerce international"],criteria:[["Économie quantitative et gestion","Place des méthodes quantitatives, de l’économie et de la gestion."],["Concours et voies accessibles","Adéquation avec les concours et admissions réellement ouverts en D2."],["Débouchés et insertion","Secteurs professionnels, métiers et réseau."],["Alternance et coût des études","Possibilités d’apprentissage et coût restant à financer."],["Poursuite universitaire et doubles diplômes","Possibilités de poursuite en économie, finance et gestion."]]};
  if(c==="CPGE"&&/^A-L/.test(t))return {specialties:["Conseil et stratégie","Marketing et communication","Management international","Ressources humaines","Culture et industries créatives","Affaires publiques","Entrepreneuriat","Commerce international"],criteria:[["Reconnaissance académique","Qualité et reconnaissance du diplôme."],["Voies d’admission adaptées à A/L","Prise en compte des concours et voies accessibles aux littéraires."],["Débouchés et insertion","Diversité des secteurs, métiers et réseau."],["Alternance et coût des études","Possibilités d’apprentissage et coût restant à financer."],["International et ouverture culturelle","Échanges, langues, doubles diplômes et campus."]]};
@@ -2639,7 +2640,9 @@ function activateSchoolProfileForTrack(){
   data.schoolProfilesByTrack[activeSchoolProfileKey]=data.schoolProfile;
  }
  if(!data.schoolProfilesByTrack[key]){
-  data.schoolProfilesByTrack[key]=(key==="CPGE::ECT1"||key==="CPGE::ECT2"||key==="CPGE::ECG1"||key==="CPGE::ECG2")?(data.schoolProfile||{}):{};
+  const isLegacyCommerce=/^CPGE::(ECT|ECG)[12]$/.test(key);
+  const legacy=data.schoolProfile||{};
+  data.schoolProfilesByTrack[key]=isLegacyCommerce?{...legacy,preferences:Array.isArray(legacy.preferences)?legacy.preferences.slice():(Array.isArray(data.schoolPreferences)?data.schoolPreferences.slice():[])}:{};
  }
  data.schoolProfile=data.schoolProfilesByTrack[key];
  data.schoolPreferences=Array.isArray(data.schoolProfile.preferences)?data.schoolProfile.preferences.slice():[];
@@ -2656,6 +2659,7 @@ function schoolDataInit(){
  const track=String(data.academicClass||data.academicTrack||"ECT1");
  data.schoolPreferences=Array.isArray(data.schoolPreferences)?data.schoolPreferences.filter(n=>schoolNames.includes(n)):[];
  schoolNames.forEach(n=>{if(!data.schoolPreferences.includes(n))data.schoolPreferences.push(n)});
+ data.schoolProfile.preferences=data.schoolPreferences.slice();
 }
 function schoolSubjectsForTrack(){
  const track=currentAcademicClass();
@@ -2931,6 +2935,7 @@ $("#schoolPreferenceList").addEventListener("click",e=>{
  const i=Number(button.dataset.schoolMove),j=i+Number(button.dataset.direction);
  if(j<0||j>=data.schoolPreferences.length)return;
  [data.schoolPreferences[i],data.schoolPreferences[j]]=[data.schoolPreferences[j],data.schoolPreferences[i]];
+ data.schoolProfile.preferences=data.schoolPreferences.slice();
  save();renderSchoolTools();
 });
 renderSchoolTools();
