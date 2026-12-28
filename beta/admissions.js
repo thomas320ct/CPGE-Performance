@@ -98,12 +98,13 @@
       items: [
         {title:"Concours commun INP (CCINP)",detail:"Banque d’accès à de nombreuses écoles d’ingénieurs. Les filières admissibles et les écoles recrutées sont précisées dans la notice annuelle.",url:links.ccinp},
         {title:"Concours commun Mines-Ponts",detail:"Voie ouverte aux filières MP, MPI, PC et PSI en deuxième année. Elle ne concerne pas directement la voie PT.",url:links.minesPonts},
-        {title:"Concours Mines-Télécom",detail:"Concours de deuxième année accessible selon la filière : MP, MPI, PC, PSI, PT et BCPST. Pour BCPST, les écrits s'appuient sur G2E.",url:links.mines},
+        {title:"Concours Mines-Télécom",detail:"Concours de deuxième année accessible aux filières MP, MPI, PC, PSI, PT, TSI et BCPST. Les écrits s’appuient respectivement sur Mines-Ponts, la Banque PT, Centrale-Supélec ou G2E selon la filière.",url:links.mines},
         {title:"Concours Centrale-Supélec",detail:"Concours et banques associés selon la filière de deuxième année. Vérifier les écoles ouvertes et les épreuves dans la notice annuelle.",url:links.centrale},
         {title:"Concours e3a-Polytech",detail:"Banque d’accès à plusieurs écoles d’ingénieurs. Les filières admissibles et les écoles participantes sont précisées dans la notice annuelle.",url:links.e3a},
         {title:"ECRICOME Prépas scientifiques",detail:"Concours de deuxième année ouvert à plusieurs filières scientifiques, notamment MP2I, MPSI, PCSI, PTSI, TB, TPC, TSI et ATS scientifique selon le règlement 2027.",url:links.ecricomeSci},
         {title:"Banque PT",detail:"Banque spécifique aux étudiants de deuxième année PT, après une première année PTSI ou un parcours équivalent autorisé.",url:links.pt},
         {title:"Banque Agro-Véto — BCPST",detail:"Concours d’accès aux écoles vétérinaires et agronomiques pour les étudiants de BCPST, selon les conditions de la session.",url:links.agro},
+        {title:"Banque Agro-Véto — TB",detail:"Concours commun de la voie TB pour l’accès aux écoles agronomiques et vétérinaires, selon les conditions de la session.",url:links.agro},
         {title:"Concours G2E — BCPST",detail:"Concours d’accès à des écoles de géologie et d’environnement ouvert aux étudiants de BCPST, selon le règlement annuel. Il sert également de banque écrite au concours Mines-Télécom pour les candidats BCPST.",url:links.g2e},
         {title:"ENS de Lyon — concours BCPST",detail:"Concours d'admission en première année ouvert aux étudiants de BCPST, avec des épreuves spécifiques.",url:links.ensLyon},
         {title:"ENS Paris-Saclay — concours BCPST",detail:"Concours d'admission en première année ouvert aux étudiants de BCPST, selon le règlement de la session.",url:links.ensSaclay},
@@ -328,7 +329,7 @@
       const isBcpst=track.startsWith("BCPST"),isTb=track.startsWith("TB"),isPt=track==="PT",isTsi=track.startsWith("TSI"),isTpc=track.startsWith("TPC"),isAts=track==="ATS-SCI";
       const items=pathways.scientific.items.filter(item=>{
         if(isBcpst)return /BCPST/.test(item.title)||item.title==="ECRICOME Prépas scientifiques"||item.title==="Concours Mines-Télécom"||item.title.startsWith("ENS");
-        if(isTb)return /Agro-Véto/.test(item.title)||item.title==="ECRICOME Prépas scientifiques";
+        if(isTb)return item.title==="Banque Agro-Véto — TB"||item.title==="ECRICOME Prépas scientifiques";
         if(isPt)return item.title==="Banque PT"||item.title==="Concours commun INP (CCINP)"||item.title==="Concours Mines-Télécom"||item.title==="ECRICOME Prépas scientifiques";
         if(isTsi)return item.title==="Concours commun INP (CCINP)"||item.title==="Concours Centrale-Supélec"||item.title==="Concours Mines-Télécom"||item.title==="ECRICOME Prépas scientifiques";
         if(isTpc)return item.title==="Concours commun INP (CCINP)"||item.title==="ECRICOME Prépas scientifiques";
