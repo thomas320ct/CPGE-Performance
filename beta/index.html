@@ -2733,7 +2733,7 @@ function scienceConcoursConfig(track){
  const insaTSIKeys=["Mathématiques INSA","Physique-Chimie INSA","Modélisation INSA","Sciences industrielles INSA","Informatique INSA","Français INSA","LVA INSA"];
  const insaTSINames=["Informatique, mathématiques, modélisation","Électrique, électronique, automatique","Génie physique et matériaux","Génie mécanique, génie industriel et mécatronique","Génie civil, urbanisme, topographie"];
  const insaTSIW=[[8,1,1,1,4,2.5,2.5],[5,3,1,3,3,2.5,2.5],[6,4,1,3,1,2.5,2.5],[6,5,1,2,1,2.5,2.5],[6,5,1,2,1,2.5,2.5]];
- const insaEntries=(names,keys,weights,track)=>names.map((n,i)=>make("Groupe INSA — "+n,"Groupe INSA "+track+" — coefficients par domaine 2027",keys,weights[i],[]));
+ const insaEntries=(names,keys,weights,track)=>names.map((n,i)=>make("Groupe INSA — "+n,"Groupe INSA "+track+" — coefficients écrits par domaine 2027 (dossier et entretien exclus)",keys,weights[i],[]));
 
  const bcpG2EKeys=["Biologie G2E","Géologie G2E","Mathématiques G2E","Physique G2E","Chimie G2E","Français G2E"];
  const atsKeys=["Anglais ATS","Français ATS","Mathématiques ATS","Sciences industrielles ATS","Sciences physiques ATS"];
@@ -2809,20 +2809,20 @@ function scienceConcoursConfig(track){
  make("Groupe INSA","Groupe INSA TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","LVA"],[6,4,5,2.5,2.5],[])
  ],common+" En TPC, les destinations documentées ici sont CCINP et Groupe INSA.");
  if(t==="BCPST")return config("BCPST",[...new Set([...bcp,...bcpG2EKeys])],[
- make("Écoles d’ingénieurs agronomes (AGRO)","Concours commun BCPST AGRO",bcp,[4,4,4,4,4,4,4]),
- make("Écoles nationales vétérinaires (VÉTO)","Concours commun BCPST VÉTO",bcp,[5,5,2,2,4,4,4]),
- make("Écoles de chimie et biotechnologies (PC BIO)","Concours commun BCPST PC BIO",bcp,[2,2,4,4,4,4,4]),
- make("Concours commun Centrale-Supélec","Centrale-Supélec BCPST 2027",bcp,[4,4,4,4,4,4,4]),
- make("Concours Polytech BCPST","Polytech BCPST 2027",bcp,[4,0,0,4,1.5,1.5,3,2]),
- make("Lorraine INP — ENSTIB","Concours ENSTIB BCPST",bcp,[2,2,1,2,1.5,1.5,2,2]),
- make("Concours G2E — écoles d’ingénieurs eau, environnement et géosciences","Banque G2E BCPST 2027",bcpG2EKeys,[3,3,5,4,4,5],[])
- ],"Coefficients écrits 2027. AGRO regroupe les écoles agronomiques ; VÉTO les quatre écoles nationales vétérinaires. PC BIO ouvre des écoles de chimie/biotechnologies. Centrale-Supélec, Polytech et ENSTIB ont leurs coefficients propres. G2E regroupe notamment ENGEES, EILCO, EIVP, ENM, ENSEGID, ENSG, ENSIL-ENSCI, ENSIP, EOST, Géodata Paris, ESGT, ENTPE et IMT Mines. Pour AGRO, VÉTO, PC BIO et Centrale-Supélec, l’anglais compte à l’admission et n’est pas inclus dans la moyenne écrite ; les oraux G2E varient selon les écoles et ne sont pas inclus.");
- if(t==="TB")return config("TB",tb,[
- make("Écoles d’ingénieurs agronomes (AGRO)","Concours commun TB AGRO",tb,[3,3,3,1,3,2]),
- make("Écoles nationales vétérinaires (VÉTO)","Concours commun TB VÉTO",tb,[3,3,2,1,3,2]),
- make("Lorraine INP — ENSTIB","Concours ENSTIB TB",tb,[3,1,2,1,3,2,2],[]),
+ make("Écoles d’ingénieurs agronomes (AGRO)","Concours commun BCPST AGRO",bcp,[4,4,4,4,4,4,4,3],["Anglais"]),
+ make("Écoles nationales vétérinaires (VÉTO)","Concours commun BCPST VÉTO",bcp,[5,5,2,2,4,4,4,2],["Anglais"]),
+ make("Écoles de chimie et biotechnologies (PC BIO)","Concours commun BCPST PC BIO",bcp,[2,2,4,4,4,4,4,3],["Anglais"]),
+ make("Concours commun Centrale-Supélec","Centrale-Supélec BCPST 2027",bcp,[4,4,4,4,4,4,4,3],["Anglais"]),
+ make("Concours Polytech BCPST","Polytech BCPST 2027",bcp,[4,2,1,4,1.5,1.5,3,2],[]),
+ make("Lorraine INP — ENSTIB","Concours ENSTIB BCPST",bcp,[2,2,2,2,1.5,1.5,2,2],[]),
+ make("Concours G2E — 15 écoles d’ingénieurs","Banque G2E BCPST 2027",bcpG2EKeys,[3,3,5,4,4,5],[])
+ ],"Coefficients écrits 2027. AGRO, VÉTO, PC BIO et Centrale-Supélec : l’anglais apporte uniquement des points au-dessus de 10 à l’admission. Polytech et ENSTIB comptent l’anglais à l’admissibilité. G2E donne les mêmes coefficients écrits aux 15 écoles ; ses coefficients oraux varient selon les groupes d’écoles et ne sont pas simulés ici.");
 
- ],"Coefficients écrits 2027 du règlement TB. AGRO et VÉTO sont deux concours séparés ; l’anglais compte à l’admission pour ces voies. ENSTIB est une voie d’ingénieur distincte et son anglais compte à l’admissibilité.");
+ if(t==="TB")return config("TB",tb,[
+ make("Écoles d’ingénieurs agronomes (AGRO)","Concours commun TB AGRO",tb,[3,3,3,1,3,2,2],["Anglais"]),
+ make("Écoles nationales vétérinaires (VÉTO)","Concours commun TB VÉTO",tb,[3,3,2,1,3,2,2],["Anglais"]),
+ make("Lorraine INP — ENSTIB","Concours ENSTIB TB",tb,[3,1,2,1,3,2,2],[])
+ ],"Coefficients écrits 2027 du règlement TB. AGRO et VÉTO : l’anglais apporte uniquement des points au-dessus de 10 à l’admission. ENSTIB compte l’anglais à l’admissibilité. Les oraux, l’épreuve pratique et le TIPE ne sont pas inclus.");
  if(t==="ATS-SCI")return config("ATS-SCI",atsKeys,[make("Concours ATS — Ingénierie industrielle","Banque ATS 2027",atsKeys,[2,2,3,4,3],[])],"Banque ATS 2027, filière Ingénierie industrielle. Les écrits communs sont anglais (2), français (2), mathématiques (3), sciences industrielles (4) et sciences physiques (3). Les oraux et les sélections spécifiques par école ne sont pas inclus.");
  if(t==="PT")return config("PT",pt,[
  ptEntry("Concours Centrale-Supélec",[8,8,8,8,8,10,0,0,17,11,0,16,6,0]),
@@ -2832,7 +2832,7 @@ function scienceConcoursConfig(track){
  ptEntry("École Polytechnique",[6,0,6,6,0,4,0,4,0,0,0,10,0,0]),
  ptEntry("Concours Mines-Télécom",[0,3,4,4,3,2,0,0,5,3,0,6,0,0]),
  ptEntry("BULDERS — Concours Avenir Prépas",[2,0,2,4,0,4,0,0,3,3,0,4,0,0]),
- ptEntry("ESIX Normandie — Concours Polytech",[0,0,3,3,0,2,0,2,2,2,0,2,2,0]),
+ ptEntry("ESIX Normandie — Concours Polytech",[0,0,3,3,0,2,0,2,2,0,2,2,0,0]),
  ptEntry("Aflokkat — MIRA",[3,0,3,3,0,4,0,0,2,2,0,3,3,0]),
  ptEntry("3iL Ingénieurs",[5,5,0,3,0,5,0,3,0,3,0,2,2,0]),
  ptEntry("Centrale Lyon ENISE",[0,3,3,3,0,3,0,0,4,0,3,3,3,0]),
