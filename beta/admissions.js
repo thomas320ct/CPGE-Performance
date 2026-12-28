@@ -75,7 +75,8 @@
       items: [
         {title:"Concours commun INP (CCINP)",detail:"Banque d'accès à un ensemble d'écoles d'ingénieurs. Filières et écoles recrutées à vérifier dans la notice annuelle.",url:links.ccinp},
         {title:"Concours Mines-Télécom",detail:"Recrutement via plusieurs banques selon la filière : Mines-Ponts, Banque PT, Centrale-Supélec ou G2E. Vérifier la filière de deuxième année.",url:links.mines},
-        {title:"Banque Agro-Véto et G2E",detail:"Voies majeures pour les étudiants de BCPST visant les écoles du vivant, vétérinaires, agronomiques, géologiques et environnementales.",url:links.agro},
+        {title:"Banque Agro-Véto",detail:"Concours pour les écoles vétérinaires et agronomiques accessibles aux étudiants de BCPST, selon les conditions de la session.",url:links.agro},
+        {title:"Concours G2E",detail:"Banque d’accès aux écoles de géologie et d’environnement ouverte aux étudiants de BCPST, selon le règlement annuel.",url:links.g2e},
         {title:"ECRICOME Prépas Scientifiques",detail:"Voie spécifique pour rejoindre les cinq écoles de management ECRICOME après une CPGE scientifique, sous réserve des filières éligibles précisées au règlement.",url:links.ecricomeSci}
       ]
     },
