@@ -200,6 +200,91 @@
       l3:[]
     }
   };
+
+  const postBacPathways = {
+    BUT: {
+      GEA: {title:"Après un BUT GEA",intro:"Le BUT GEA confère le grade de licence. Les poursuites en bac+5 dépendent du parcours, du dossier et des prérequis.",items:[
+        {title:"Masters Gestion, Finance, Comptabilité, Contrôle ou RH",detail:"Candidature en M1 après le BUT3 selon les acquis et les attendus.",url:links.monmaster},
+        {title:"IAE et écoles universitaires de management",detail:"Admissions sélectives sur dossier, entretien et parfois test.",url:links.iae},
+        {title:"Écoles de management — admissions sur titre",detail:"Certaines écoles recrutent après BUT2 ou BUT3 ; places et épreuves variables.",url:links.ecricomeAST},
+        {title:"Prépa ATS économie-gestion",detail:"Possible après un BUT2 ou BUT3 tertiaire pour préparer les admissions parallèles, avec une L3 universitaire en parallèle.",url:"https://www.onisep.fr/formation/apres-le-bac/les-prepas-ats-economie-gestion"}
+      ]},
+      TC: {title:"Après un BUT Techniques de commercialisation",intro:"Le BUT TC confère le grade de licence. Les poursuites cohérentes concernent marketing, vente, commerce, communication et management.",items:[
+        {title:"Masters Marketing, Vente, Commerce et Management",detail:"Candidature en M1 après le BUT3 selon le parcours et les prérequis.",url:links.monmaster},
+        {title:"Écoles de management — admissions sur titre",detail:"Admissions possibles après BUT2 ou BUT3 dans certaines écoles, selon leurs critères.",url:links.ecricomeAST},
+        {title:"IAE — masters Marketing et Management",detail:"Sélection sur dossier et parfois test ou entretien.",url:links.iae},
+        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après BUT2 ou BUT3 tertiaire, avec une L3 universitaire en parallèle.",url:"https://www.onisep.fr/formation/apres-le-bac/les-prepas-ats-economie-gestion"}
+      ]},
+      INFO: {title:"Après un BUT Informatique",intro:"Le BUT Informatique confère le grade de licence. Une poursuite en master ou école d'ingénieurs est possible si le dossier et les compétences correspondent aux prérequis.",items:[
+        {title:"Masters Informatique, Systèmes, Réseaux, Cybersécurité ou Data",detail:"Candidature en M1 après le BUT3 ; les spécialités exigent des acquis techniques précis.",url:links.monmaster},
+        {title:"Écoles d'ingénieurs — admissions parallèles",detail:"Certaines écoles recrutent des diplômés de BUT sur dossier, épreuves et/ou entretien. Les spécialités et places varient.",url:"https://www.onisep.fr/formation/apres-le-bac/les-but-bachelors-universitaires-de-technologie"},
+        {title:"Écoles spécialisées en informatique",detail:"Admission selon le niveau technique, les projets et les conditions propres à l'établissement."}
+      ]},
+      GMP: {title:"Après un BUT Génie mécanique et productique",intro:"Le BUT GMP confère le grade de licence. Les poursuites cohérentes concernent mécanique, production, industrialisation, matériaux et ingénierie.",items:[
+        {title:"Masters Mécanique, Génie industriel et Matériaux",detail:"Candidature en M1 après le BUT3 selon les acquis scientifiques.",url:links.monmaster},
+        {title:"Écoles d'ingénieurs — admissions parallèles",detail:"Certaines écoles recrutent des diplômés de BUT GMP sur dossier, épreuves et/ou entretien.",url:"https://www.onisep.fr/formation/apres-le-bac/les-but-bachelors-universitaires-de-technologie"},
+        {title:"Prépa ATS scientifique",detail:"Une ATS orientée ingénierie industrielle peut constituer une préparation complémentaire, sous réserve des conditions d'admission."}
+      ]},
+      GACO: {title:"Après un BUT GACO",intro:"Le BUT GACO confère le grade de licence. Sa polyvalence ouvre des poursuites en gestion, management, marketing, entrepreneuriat et gestion de projet.",items:[
+        {title:"Masters Gestion, Management, Marketing ou Entrepreneuriat",detail:"Candidature en M1 après le BUT3 selon les enseignements et le projet.",url:links.monmaster},
+        {title:"IAE — masters de gestion",detail:"Sélection sur dossier et parfois test ou entretien.",url:links.iae},
+        {title:"Écoles de management — admissions sur titre",detail:"Certaines écoles recrutent après BUT2 ou BUT3, selon les places et critères.",url:links.ecricomeAST},
+        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après BUT2 ou BUT3 tertiaire pour viser des admissions parallèles.",url:"https://www.onisep.fr/formation/apres-le-bac/les-prepas-ats-economie-gestion"}
+      ]}
+    },
+    BTS: {
+      CG: {title:"Après un BTS Comptabilité et gestion",intro:"Le BTS CG vise d'abord l'insertion professionnelle. Une poursuite est possible avec un bon dossier, en privilégiant la comptabilité et la gestion.",items:[
+        {title:"DCG — Diplôme de comptabilité et de gestion",detail:"Poursuite naturelle vers la filière expertise comptable. Des dispenses de certaines UE peuvent exister : vérifier les textes applicables.",url:"https://www.education.gouv.fr/bo/14/Hebdo46/MENS1424911A.htm"},
+        {title:"Licence professionnelle Comptabilité, Gestion ou Finance",detail:"Admission sur dossier dans une spécialité compatible."},
+        {title:"Licence Gestion, Économie-Gestion ou AES",detail:"Admission en L2 ou L3 éventuellement étudiée par l'université selon les équivalences et le dossier."},
+        {title:"Écoles de management — admissions parallèles",detail:"Certaines écoles acceptent des titulaires de BTS ; places et modalités variables.",url:links.ecricomeAST}
+      ]},
+      MCO: {title:"Après un BTS Management commercial opérationnel",intro:"Les poursuites cohérentes concernent commerce, distribution, marketing et management.",items:[
+        {title:"Licence professionnelle Commerce, Distribution ou Marketing",detail:"Poursuite fréquente après un bon dossier dans une spécialité liée au commerce.",url:"https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-management-commercial-operationnel"},
+        {title:"Licence Gestion ou Économie-Gestion",detail:"Admission en L2 ou L3 éventuellement étudiée par l'université."},
+        {title:"Écoles de commerce et de management",detail:"Certaines écoles proposent des admissions parallèles aux titulaires de BTS.",url:links.ecricomeAST},
+        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après un BTS tertiaire, avec une L3 universitaire en parallèle.",url:"https://www.onisep.fr/formation/apres-le-bac/les-prepas-ats-economie-gestion"}
+      ]},
+      NDRC: {title:"Après un BTS NDRC",intro:"Les poursuites cohérentes concernent vente, négociation, commerce, marketing digital et relation client.",items:[
+        {title:"Licences professionnelles Commerce, Vente et Marketing digital",detail:"Candidature sur dossier dans une spécialité correspondant aux compétences du BTS."},
+        {title:"Licence Gestion ou Économie-Gestion",detail:"Admission en L2 ou L3 éventuellement étudiée selon les équivalences."},
+        {title:"Écoles de commerce — admissions parallèles",detail:"Certaines écoles recrutent des titulaires de BTS, selon le dossier et les places.",url:links.ecricomeAST},
+        {title:"Prépa ATS économie-gestion",detail:"Voie de préparation possible après un BTS tertiaire.",url:"https://www.onisep.fr/formation/apres-le-bac/les-prepas-ats-economie-gestion"}
+      ]},
+      SIO: {title:"Après un BTS Services informatiques aux organisations",intro:"Les poursuites dépendent fortement de l'option suivie : SISR (infrastructures, systèmes et réseaux) ou SLAM (développement).",items:[
+        {title:"Licence professionnelle Informatique",detail:"Poursuite possible en développement, systèmes, réseaux, cybersécurité ou administration, selon l'option."},
+        {title:"Licence Informatique — L2 ou L3",detail:"L'université examine les acquis et les équivalences ; l'admission directe en L3 n'est pas garantie."},
+        {title:"Écoles d'ingénieurs ou écoles spécialisées",detail:"Certaines écoles recrutent à bac+2 sur dossier, tests et entretien ; vérifier la compatibilité SISR/SLAM.",url:"https://avenirs.onisep.fr/formation/apres-le-bac-les-etudes-superieures/les-principales-filieres-d-etudes-superieures/le-bts-et-le-btsa/que-faire-apres-un-bts-et-un-btsa"},
+        {title:"Prépa ATS scientifique",detail:"Envisageable pour certaines écoles et spécialités, sous réserve des conditions d'admission."}
+      ]},
+      GPME: {title:"Après un BTS Gestion de la PME",intro:"Les poursuites cohérentes se situent en gestion, administration, comptabilité, ressources humaines et management des organisations.",items:[
+        {title:"Licences professionnelles Gestion, RH ou Comptabilité",detail:"Candidature sur dossier dans une spécialité liée aux compétences acquises.",url:"https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-gestion-de-la-pme2"},
+        {title:"Licence AES ou Gestion",detail:"Admission en L2 ou L3 éventuellement étudiée selon les équivalences."},
+        {title:"Écoles de management — admissions parallèles",detail:"Certaines écoles acceptent des titulaires de BTS, avec sélection.",url:links.ecricomeAST},
+        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après un BTS tertiaire aux admissions parallèles.",url:"https://www.onisep.fr/formation/apres-le-bac/les-prepas-ats-economie-gestion"}
+      ]},
+      SAM: {title:"Après un BTS Support à l'action managériale",intro:"Les poursuites cohérentes concernent l'assistanat de direction, la gestion administrative, les ressources humaines, la communication et la gestion de projet.",items:[
+        {title:"Licences professionnelles Administration, RH ou Gestion de projet",detail:"Candidature sur dossier dans une spécialité liée aux missions exercées."},
+        {title:"Licence AES ou Gestion",detail:"Admission en L2 ou L3 éventuellement étudiée selon le dossier et les équivalences."},
+        {title:"Écoles de management — admissions parallèles",detail:"Possibilité dans certains établissements selon les diplômes admis et les places.",url:links.ecricomeAST},
+        {title:"Prépa ATS économie-gestion",detail:"Préparation possible après un BTS tertiaire pour viser des admissions parallèles.",url:"https://www.onisep.fr/formation/apres-le-bac/les-prepas-ats-economie-gestion"}
+      ]}
+    }
+  };
+  const diplomaPathways = {
+    DCG: {title:"Après le DCG",intro:"Le DCG confère le grade de licence (bac+3). Il permet de poursuivre dans la filière expertise comptable ou de candidater à des formations de niveau master.",items:[
+      {title:"DSCG — Diplôme supérieur de comptabilité et de gestion",detail:"Poursuite de référence après le DCG. Le DSCG confère le grade de master ; vérifier les conditions et éventuelles dispenses.",url:"https://www.education.gouv.fr/bo/19/Hebdo30/ESRS1921080N.htm"},
+      {title:"Master Comptabilité, contrôle, audit (CCA)",detail:"Candidature en M1 sur dossier ; prérequis et dispenses dépendent de l'université.",url:links.monmaster},
+      {title:"Masters Finance, Contrôle de gestion ou Gestion",detail:"Candidatures possibles dans les parcours compatibles avec les acquis du DCG.",url:links.monmaster},
+      {title:"Écoles de management — admissions sur titre",detail:"Candidature possible à certaines admissions parallèles, sous réserve des critères et épreuves.",url:links.ecricomeAST}
+    ]},
+    DSCG: {title:"Après le DSCG",intro:"Le DSCG confère le grade de master (bac+5). Il constitue l'étape académique majeure avant le stage professionnel et le diplôme d'expertise comptable.",items:[
+      {title:"Stage d'expertise comptable",detail:"Accès au stage professionnel de trois ans sous réserve de satisfaire aux conditions réglementaires et formalités auprès de l'Ordre.",url:"https://www.experts-comptables.fr/"},
+      {title:"DEC — Diplôme d'expertise comptable",detail:"Après le stage réglementaire et la validation des épreuves du DEC, possibilité d'obtenir le diplôme donnant accès à la profession réglementée.",url:"https://www.experts-comptables.fr/"},
+      {title:"Spécialisations et insertion professionnelle",detail:"Débouchés en audit, expertise comptable, consolidation, contrôle de gestion, finance et direction administrative et financière."}
+    ]}
+  };
+
   function currentProfile(){
     try { return JSON.parse(localStorage.getItem("ectPerformanceBeta") || "{}"); } catch (_) { return {}; }
   }
@@ -216,6 +301,10 @@
       const path=licencePathways[match[1]];
       return path?{...path,level:match[2]}:null;
     }
+    if(category==="BUT"){const m=String(track||"").match(/^BUT[123]-(GEA|TC|INFO|GMP|GACO)$/);return m?postBacPathways.BUT[m[1]]:null;}
+    if(category==="BTS"){const m=String(track||"").match(/^BTS-(CG|MCO|NDRC|SIO|GPME|SAM)[12]$/);return m?postBacPathways.BTS[m[1]]:null;}
+    if(category==="DCG"){if(/^DSCG/.test(track))return diplomaPathways.DSCG;if(/^DCG/.test(track))return diplomaPathways.DCG;return null;}
+    if(category==="AUTRE")return {title:"À personnaliser selon ta formation",intro:"L'intitulé « Autre formation » ne suffit pas pour déterminer des concours ou passerelles fiables. Il faut connaître le diplôme préparé, la spécialité et le niveau.",items:[{title:"Construire un parcours adapté",detail:"Les concours, équivalences et poursuites d'études seront ajoutés lorsque la formation exacte sera renseignée. Aucune admission générique n'est supposée."}]};
     if(category!=="CPGE") return null;
     if(/^ECT/.test(track)) return pathways.economicECT;
     if(/^ECG/.test(track)) return pathways.economicECG;
@@ -243,10 +332,10 @@
     const track=$("#profileTrack")?.value || profile.academicClass || "";
     const selectedCategory=category || profile.academicCategory || "";
     const selectedTrack=track || profile.academicClass || "";
-    const card=$("#admissionsPathwaysCard");if(card)card.style.display=(selectedCategory==="CPGE"||selectedCategory==="LICENCE")?"":"none";
+    const card=$("#admissionsPathwaysCard");if(card)card.style.display=(["CPGE","LICENCE","BUT","BTS","DCG","AUTRE"].includes(selectedCategory))?"":"none";
     const path=resolvePath(selectedCategory,selectedTrack);
     if(!path){
-      target.innerHTML='<p class="tiny muted">Sélectionne une CPGE ou une licence pour afficher les voies correspondant à ta filière. Les autres catégories conservent leur fonctionnement actuel.</p>';
+      target.innerHTML='<p class="tiny muted">Sélectionne ta formation et ta classe pour afficher les voies adaptées à ton parcours. Si tu as choisi « Autre formation », précise son intitulé pour obtenir des informations fiables.</p>';
       return;
     }
     const label=$("#profileTrack")?.selectedOptions?.[0]?.textContent || selectedTrack;
@@ -263,6 +352,10 @@
       if(selectedTrack.startsWith("LIC-AUTRE"))note="Précise la mention exacte de ta licence pour obtenir des poursuites d’études fiables : l’intitulé « autre licence » ne permet pas de déterminer les masters adaptés.";
     }else{
       displayedItems=path.items;
+      if(selectedCategory==="BUT" && /^BUT[12]-/.test(selectedTrack))note="Tu n'as pas encore validé le BUT3 : les candidatures en master et la plupart des admissions sur titre se préparent généralement à l'approche de l'obtention du diplôme. Certaines voies ATS économie-gestion peuvent toutefois être accessibles après un BUT2 tertiaire.";
+      if(selectedCategory==="BTS")note="Le BTS est un diplôme conçu d'abord pour l'insertion professionnelle. Les poursuites existent, mais les admissions en licence, école ou prépa ATS dépendent du dossier, de la spécialité et des places disponibles.";
+      if(selectedCategory==="DCG" && /^DCG[12]/.test(selectedTrack))note="Le parcours normal consiste à valider les UE du DCG avant de candidater au DSCG ou à un master compatible. Les dispenses d'épreuves sont fixées par les textes officiels.";
+      if(selectedCategory==="DCG" && /^DSCG1/.test(selectedTrack))note="Le DEC n'est pas accessible immédiatement après le DSCG1 : il faut remplir les conditions réglementaires d'accès au stage, effectuer le stage professionnel et valider les épreuves.";
       if(["MPSI","MP2I","PCSI","PTSI"].includes(selectedTrack))note="Tu es en première année : les concours seront choisis après l’orientation en deuxième année (MP, MPI, PC, PSI ou PT). Cette liste présente les grandes banques possibles, pas une éligibilité définitive.";
       if(selectedTrack.startsWith("BCPST"))note="Les concours Agro-Véto et G2E sont propres à la voie BCPST. Les autres concours éventuellement accessibles dépendent du règlement annuel et du projet.";
     }
