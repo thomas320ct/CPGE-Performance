@@ -2712,6 +2712,7 @@ function renderSchoolAdmissionEstimate(){
  const category=String(data.academicCategory||"");
  const track=currentAcademicClass();
  const isBceTrack=["ECT1","ECT2","ECG1","ECG2"].includes(track);
+ const isLiteraryBceTrack=/^(A-L|BL)[12]$/.test(track);
  if(!isBceTrack){
   let route="";
   if(category==="LICENCE"){
@@ -3382,7 +3383,7 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.08.00.10";
+const BETA_VERSION="1.08.00.11";
 const BETA_BUILD_ID="beta-2026-12-28-37";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
