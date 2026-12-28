@@ -2828,7 +2828,7 @@ function scienceConcoursConfig(track){
  if(t==="TPC")return config("TPC",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[
  make("Écoles du concours CCINP","CCINP TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[10,12,12,9,4,4,2,7]),
  make("Groupe INSA","Groupe INSA TPC 2027 — écrit seul, dossier et entretien exclus",["Mathématiques","Physique","Chimie","Français-Philosophie","LVA"],[6,4,5,2.5,2.5],[])
- ],common+" En TPC, les destinations documentées ici sont CCINP et Groupe INSA.");
+ ],common+" En TPC, les destinations documentées ici sont CCINP et Groupe INSA. Pour le Groupe INSA, les coefficients écrits par domaine sont appliqués ; le dossier et l’entretien ne sont pas simulés.");
  if(t==="BCPST")return config("BCPST",[...new Set([...bcp,...bcpG2EKeys,...bcpXKeys])],[
  make("Écoles d’ingénieurs agronomes (AGRO)","Concours commun BCPST AGRO",bcp,[4,4,4,4,4,4,4,3],["Anglais"]),
  make("Écoles nationales vétérinaires (VÉTO)","Concours commun BCPST VÉTO",bcp,[5,5,2,2,4,4,4,2],["Anglais"]),
