@@ -2740,7 +2740,7 @@ function scienceConcoursConfig(track){
 
  const tsiCSKeys=["Mathématiques 1 Centrale TSI","Mathématiques 2 Centrale TSI","Physique-Chimie 1 Centrale TSI","Physique-Chimie 2 Centrale TSI","S2I Centrale TSI","Rédaction Centrale TSI","LVA Centrale TSI"];
  const tsiCSNames=["Concours commun Centrale-Supélec","CC Arts et Métiers","Concours commun Mines-Ponts TSI","ESIX Normandie","ISMANS CESI","Concours Mines-Télécom","EPF / ESTP"];
- const tsiCSW=[[14,14,12,12,20,17,11],[5,4,3,3,6,5,3],[15,15,10,10,22,23,10],[15,15,15,15,15,10,15],[5,3,4,4,6,5,3],[10,10,10,10,20,20,20],[18,14,18,18,18,9,9]];
+ const tsiCSW=[[14,14,12,12,20,17,11],[5,4,3,3,6,5,3],[15,15,10,10,20,20,10],[15,15,15,15,15,10,15],[5,3,4,4,6,5,3],[10,10,10,10,20,20,20],[18,14,18,18,18,9,9]];
 
  const csMPKeys=["Mathématiques 1 Centrale","Rédaction Centrale","Physique-Chimie 1 Centrale","Option S2I ou Informatique Centrale","Physique-Chimie 2 Centrale","LVA Centrale","Mathématiques 2 Centrale"];
  const csMPIKeys=["Mathématiques 1 Centrale","Rédaction Centrale","Physique-Chimie 1 Centrale","Informatique Centrale","Physique-Chimie 2 Centrale","LVA Centrale","Mathématiques 2 Centrale"];
@@ -2772,7 +2772,7 @@ function scienceConcoursConfig(track){
 
  const schools=(names,weights,keys,route,bonus=["LVB"])=>names.map((n,i)=>make(n,route,keys,weights[i],n.includes("EEIGM")?[]:bonus));
  if(t==="MP")return config("MP",[...new Set([...mp,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts",...e3aMPKeys,...csMPKeys,...insaMPKeys])],[
- ...schools(mpNames,mpW,mp,"Banque CCINP 2027",["LVB"]),
+ ...schools(mpNames,mpW,mp,"Banque CCINP 2027",["LVB"]).map(s=>s.name==="Lorraine INP — EEIGM"?{...s,bonusAbove10:[]}:s),
   ...insaEntries(insaMPNames,insaMPKeys,insaMPW,"MP"),
   ...e3aSchools(e3aMPNames,e3aMPKeys,e3aMPW),...e3aSchools(e3aMPExtraNames,e3aMPKeys,e3aMPExtraW),
   make("Concours commun Centrale-Supélec","Centrale-Supélec — écrits 2027",csMPKeys,[19,17,12,10,12,11,19],[]),
@@ -2794,7 +2794,7 @@ function scienceConcoursConfig(track){
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1","Mathématiques 2","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts","Français-Philosophie","LVA"],[4,5,3,3,3,4,5,3],[])
  ],common);
  if(t==="PC")return config("PC",[...new Set([...pc,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts",...e3aPCKeys,...csPCKeys,...insaPCKeys])],[
- ...schools(pcNames,pcW,pc,"Banque CCINP 2027"),
+ ...schools(pcNames,pcW,pc,"Banque CCINP 2027").map(s=>s.name==="Lorraine INP — EEIGM"?{...s,bonusAbove10:[]}:s),
   ...insaEntries(insaPCNames,insaPCKeys,insaPCW,"PC"),
   ...e3aSchools(e3aPCNames,e3aPCKeys,e3aPCW),...e3aSchools(e3aPCExtraNames,e3aPCKeys,e3aPCExtraW),
   make("Concours commun Centrale-Supélec / AgroParisTech / Arts et Métiers / ENSEA","Centrale-Supélec PC — coefficients communs 2027",csPCKeys,[15,17,14,14,14,11,15],[]),
@@ -2803,7 +2803,7 @@ function scienceConcoursConfig(track){
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,4,5,4,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
  if(t==="PSI")return config("PSI",[...new Set([...psi,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts",...e3aPSIKeys,...csPSIKeys,...insaPSIKeys])],[
- ...schools(psiNames,psiW,psi,"Banque CCINP 2027"),
+ ...schools(psiNames,psiW,psi,"Banque CCINP 2027").map(s=>s.name==="Lorraine INP — EEIGM"?{...s,bonusAbove10:[]}:s),
   ...insaEntries(insaPSINames,insaPSIKeys,insaPSIW,"PSI"),
   ...e3aSchools(e3aPSINames,e3aPSIKeys,e3aPSIW),...e3aSchools(e3aPSIExtraNames,e3aPSIKeys,e3aPSIExtraW),
   make("Concours commun Centrale-Supélec / AgroParisTech / Arts et Métiers / ENSEA","Centrale-Supélec PSI — coefficients communs 2027",csPSIKeys,[15,17,15,12,15,11,15],[]),
@@ -4007,8 +4007,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.22.02.00";
-const BETA_BUILD_ID="beta-2026-12-28-60";
+const BETA_VERSION="1.22.03.00";
+const BETA_BUILD_ID="beta-2026-12-28-61";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
