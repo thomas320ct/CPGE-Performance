@@ -113,6 +113,7 @@
     const level=selectedTrack.match(/([123])$/)?.[1];
     const licenceItems=level==="2"?path.items.filter(item=>/Bac\+2|AST1/.test(item.title+" "+item.detail)):level==="3"?path.items.filter(item=>/Bac\+3|AST2/.test(item.title+" "+item.detail)):[];
     const displayedItems=selectedCategory==="LICENCE"?licenceItems:path.items;
+    target.innerHTML=`<p style="font-weight:750;margin:4px 0">${esc(label)}</p><h3 style="margin-top:8px">${esc(path.title)}</h3><p class="tiny muted">${esc(path.intro)}</p>${displayedItems.map(linkItem).join("")}${selectedCategory==="LICENCE"&&level==="1"?'<p class="tiny muted" style="margin-top:12px">En L1, concentre-toi sur la validation de l’année et la construction du dossier : les concours Bac+2 et Bac+3 ne sont pas encore accessibles.</p>':""}<p class="tiny muted" style="margin-top:12px">Important : cette première version est un répertoire d’orientation sourcé. Elle ne prétend pas encore calculer les chances d’admission ni reproduire tous les coefficients, options et calendriers école par école.</p>`;
   }
   function init(){
     const settings=$("#settingsPanel-school");
