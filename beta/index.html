@@ -2611,7 +2611,7 @@ function isCommerceSchoolTrack(category=data.academicCategory,track=currentAcade
  if(c==="CPGE")return /^(ECT|ECG)[12]$/.test(t)||/^(A-L|BL)[12]$/.test(t)||/^D[12]-[12]$/.test(t);
  if(c==="BUT")return /^BUT[123]-(GEA|GACO|TC|GEMA)$/.test(t);
  if(c==="BTS")return /^BTS-(CG|MCO|NDRC|GPME|SAM)[12]$/.test(t);
- if(c==="LICENCE")return /^LIC-(ECONOM|GESTION|AES)[123]$/.test(t);
+ if(c==="LICENCE")return /^LIC-(EG|AES)[123]$/.test(t);
  if(c==="DCG")return /^(DCG[123]|DSCG[12])$/.test(t);
  return false;
 }
@@ -2659,8 +2659,6 @@ function schoolDataInit(){
 }
 function schoolSubjectsForTrack(){
  const track=currentAcademicClass();
- const cfg=programDetails[track];
- if(cfg&&!["ECT1","ECT2","ECG1","ECG2"].includes(track))return cfg.subjects.filter(s=>!(data.lvb==="none"&&(s==="LVB"||s==="Espagnol"))).map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s);
  if(data.academicCategory==="BUT"){
   if(/-(GEA|GACO|GEMA)$/.test(track))return ["Comptabilité","Finance","Contrôle de gestion","Marketing","Management","Droit","Économie","Anglais"];
   if(/-TC$/.test(track))return ["Marketing","Négociation","Vente","Commerce international","Économie","Droit","Anglais","Communication"];
@@ -2671,6 +2669,8 @@ function schoolSubjectsForTrack(){
  }
  if(data.academicCategory==="LICENCE")return ["Économie","Gestion","Mathématiques","Statistiques","Comptabilité","Finance","Droit","Anglais"];
  if(data.academicCategory==="DCG")return ["Comptabilité","Droit","Fiscalité","Économie","Finance","Management","Anglais"];
+ const cfg=programDetails[track];
+ if(cfg&&!["ECT1","ECT2","ECG1","ECG2"].includes(track))return cfg.subjects.filter(s=>!(data.lvb==="none"&&(s==="LVB"||s==="Espagnol"))).map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s);
  if(/^A-L/.test(track))return schoolSubjectSets.AL;
  if(/^BL/.test(track))return schoolSubjectSets.BL;
  if(/^D1-/.test(track))return schoolSubjectSets.D1;
