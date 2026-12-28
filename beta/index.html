@@ -2718,6 +2718,13 @@ function scienceConcoursConfig(track){
  const pt=["Mathématiques A","Mathématiques B","Mathématiques C","Physique A","Physique B","Informatique","Modélisation","Français A","Français B","LVA","LVB","Sciences industrielles A","Sciences industrielles B","Sciences industrielles C"];
  const ptEntry=(name,values)=>make(name,"Banque PT 2027 — coefficients écrits propres",pt,values,[]);
  const common="Session 2027 — coefficients écrits officiels. Les moyennes simulées n’incluent pas les oraux, le TIPE ni les éventuels dossiers. La LVB facultative est traitée comme un bonus au-dessus de 10/20, sauf lorsqu’elle est obligatoire.";
+ const xMPKeys=["Mathématiques A X-ENS","Mathématiques B X-ENS","Physique X-ENS","Physique-SI X-ENS","Français X-ENS","LVA X-ENS"];
+ const xMPInfoKeys=["Mathématiques A X-ENS","Mathématiques B X-ENS","Physique X-ENS","Informatique A X-ENS","Français X-ENS","LVA X-ENS"];
+ const xMPIKeys=["Mathématiques MPI X-ENS","Mathématiques 2 MPI X-ENS","Physique MPI X-ENS","Informatique C X-ENS","Français X-ENS","LVA X-ENS"];
+ const xPCKeys=["Mathématiques PC X-ENS","Physique A X-ENS","Physique B X-ENS","Chimie X-ENS","Français X-ENS","LVA X-ENS"];
+ const xPSIKeys=["Mathématiques PSI X-ENS","Français PSI X-ENS","Sciences industrielles PSI X-ENS","Physique PSI X-ENS","Modélisation PSI X-ENS"];
+ const bcpXKeys=["Biologie X-ENS","Physique X-ENS","Français X-ENS","Chimie X-ENS","Mathématiques X-ENS","Géologie X-ENS","Anglais X-ENS"];
+
  const insaMPKeys=["Mathématiques 1 INSA","Mathématiques 2 INSA","Physique INSA","Option SII ou Informatique INSA","Français INSA","LVA INSA"];
  const insaMPNames=["Informatique, mathématiques, modélisation","Électrique, électronique, automatique","Biotechnologies-santé","Génie physique et matériaux","Énergétique, génie chimique, environnement","Génie civil, urbanisme, topographie","Génie mécanique, génie industriel et mécatronique"];
  const insaMPW=[[4,4,4,3,2.5,2.5],[4,3,4,4,2.5,2.5],[3,3,7,2,2.5,2.5],[3.5,3.5,5,3,2.5,2.5],[4,4,4,3,2.5,2.5],[3.5,3.5,6,2,2.5,2.5],[3.5,3.5,6,2,2.5,2.5]];
@@ -2774,6 +2781,8 @@ function scienceConcoursConfig(track){
  if(t==="MP")return config("MP",[...new Set([...mp,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts",...e3aMPKeys,...csMPKeys,...insaMPKeys])],[
  ...schools(mpNames,mpW,mp,"Banque CCINP 2027",["LVB"]).map(s=>s.name==="Lorraine INP — EEIGM"?{...s,bonusAbove10:[]}:s),
   ...insaEntries(insaMPNames,insaMPKeys,insaMPW,"MP"),
+  make("École Polytechnique — MP option SI","Banque X-ENS 2027 — écrits d’admissibilité (épreuves écrites d’admission exclues)",xMPKeys,[8,7,6,6,6,6],[]),
+  make("École Polytechnique — MP option Informatique","Banque X-ENS 2027 — écrits d’admissibilité",xMPInfoKeys,[8,7,6,6,6,6],[]),
   ...e3aSchools(e3aMPNames,e3aMPKeys,e3aMPW),...e3aSchools(e3aMPExtraNames,e3aMPKeys,e3aMPExtraW),
   make("Concours commun Centrale-Supélec","Centrale-Supélec — écrits 2027",csMPKeys,[19,17,12,10,12,11,19],[]),
   make("AgroParisTech","Concours Centrale-Supélec MP — coefficients propres",csMPKeys,[25,4,17,12,17,0,25],[]),
@@ -2786,6 +2795,7 @@ function scienceConcoursConfig(track){
  if(t==="MPI")return config("MPI",[...new Set([...mpi,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Informatique 1 Mines-Ponts","Informatique 2 Mines-Ponts",...e3aMPIKeys,...csMPIKeys,...insaMPIKeys])],[
  ...schools(mpiNames,mpiW,mpi,"Banque CCINP 2027"),
   ...insaEntries(insaMPINames,insaMPIKeys,insaMPIW,"MPI"),
+  make("École Polytechnique — MPI","Banque X-ENS 2027 — écrits d’admissibilité",xMPIKeys,[6,6,6,9,6,6],[]),
   ...e3aSchools(e3aMPINames,e3aMPIKeys,e3aMPIW),...e3aSchools(e3aMPIExtraNames,e3aMPIKeys,e3aMPIExtraW),
   make("Concours commun Centrale-Supélec","Centrale-Supélec — écrits 2027",csMPIKeys,[18,17,10,16,10,11,18],[]),
   make("ENSEA","Concours Centrale-Supélec MPI — coefficients propres",csMPIKeys,[12,17,12,24,12,11,12],[]),
@@ -2796,6 +2806,7 @@ function scienceConcoursConfig(track){
  if(t==="PC")return config("PC",[...new Set([...pc,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Informatique commune Mines-Ponts",...e3aPCKeys,...csPCKeys,...insaPCKeys])],[
  ...schools(pcNames,pcW,pc,"Banque CCINP 2027").map(s=>s.name==="Lorraine INP — EEIGM"?{...s,bonusAbove10:[]}:s),
   ...insaEntries(insaPCNames,insaPCKeys,insaPCW,"PC"),
+  make("École Polytechnique — PC","Banque X-ENS 2027 — écrits d’admissibilité",xPCKeys,[9,6,6,6,6,6],[]),
   ...e3aSchools(e3aPCNames,e3aPCKeys,e3aPCW),...e3aSchools(e3aPCExtraNames,e3aPCKeys,e3aPCExtraW),
   make("Concours commun Centrale-Supélec / AgroParisTech / Arts et Métiers / ENSEA","Centrale-Supélec PC — coefficients communs 2027",csPCKeys,[15,17,14,14,14,11,15],[]),
   make("EPF","Concours Centrale-Supélec PC — coefficients propres",csPCKeys,[10,20,10,20,10,20,10],[]),
@@ -2805,6 +2816,7 @@ function scienceConcoursConfig(track){
  if(t==="PSI")return config("PSI",[...new Set([...psi,"Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts",...e3aPSIKeys,...csPSIKeys,...insaPSIKeys])],[
  ...schools(psiNames,psiW,psi,"Banque CCINP 2027").map(s=>s.name==="Lorraine INP — EEIGM"?{...s,bonusAbove10:[]}:s),
   ...insaEntries(insaPSINames,insaPSIKeys,insaPSIW,"PSI"),
+  make("École Polytechnique — PSI","Banque X-ENS 2027 — écrits d’admissibilité",xPSIKeys,[10,6,6,6,5],[]),
   ...e3aSchools(e3aPSINames,e3aPSIKeys,e3aPSIW),...e3aSchools(e3aPSIExtraNames,e3aPSIKeys,e3aPSIExtraW),
   make("Concours commun Centrale-Supélec / AgroParisTech / Arts et Métiers / ENSEA","Centrale-Supélec PSI — coefficients communs 2027",csPSIKeys,[15,17,15,12,15,11,15],[]),
   make("EPF","Concours Centrale-Supélec PSI — coefficients propres",csPSIKeys,[10,20,10,20,10,20,10],[]),
@@ -2817,14 +2829,17 @@ function scienceConcoursConfig(track){
  make("Écoles du concours CCINP","CCINP TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[10,12,12,9,4,4,2,7]),
  make("Groupe INSA","Groupe INSA TPC 2027 — écrit seul, dossier et entretien exclus",["Mathématiques","Physique","Chimie","Français-Philosophie","LVA"],[6,4,5,2.5,2.5],[])
  ],common+" En TPC, les destinations documentées ici sont CCINP et Groupe INSA.");
- if(t==="BCPST")return config("BCPST",[...new Set([...bcp,...bcpG2EKeys])],[
+ if(t==="BCPST")return config("BCPST",[...new Set([...bcp,...bcpG2EKeys,...bcpXKeys])],[
  make("Écoles d’ingénieurs agronomes (AGRO)","Concours commun BCPST AGRO",bcp,[4,4,4,4,4,4,4,3],["Anglais"]),
  make("Écoles nationales vétérinaires (VÉTO)","Concours commun BCPST VÉTO",bcp,[5,5,2,2,4,4,4,2],["Anglais"]),
  make("Écoles de chimie et biotechnologies (PC BIO)","Concours commun BCPST PC BIO",bcp,[2,2,4,4,4,4,4,3],["Anglais"]),
  make("Concours commun Centrale-Supélec","Centrale-Supélec BCPST 2027",bcp,[4,4,4,4,4,4,4,3],["Anglais"]),
  make("Concours Polytech BCPST","Polytech BCPST 2027",bcp,[4,0,0,4,1.5,1.5,3,2],[]),
  make("Lorraine INP — ENSTIB","Concours ENSTIB BCPST",bcp,[2,4,1,2,1.5,1.5,2,2],[]),
- make("Concours G2E — 15 écoles d’ingénieurs","G2E BCPST — coefficients officiels courants, grille 2027 à confirmer",bcpG2EKeys,[3,3,5,4,4,5],[])
+ make("Concours G2E — 15 écoles d’ingénieurs","G2E BCPST — coefficients officiels courants, grille 2027 à confirmer",bcpG2EKeys,[3,3,5,4,4,5],[]),
+ make("École Polytechnique — X-ENS BCPST","InterENS BCPST 2027 — écrit admissibilité et admission",bcpXKeys,[6,5,6,5,13,4,4],[]),
+ make("ENPC / Mines de Paris — BCPST","InterENS BCPST 2027 — écrit admissibilité et admission",bcpXKeys,[3,8,6,3,14,3,3],[]),
+ make("Groupe Écoles Centrale — BCPST","InterENS BCPST 2027 — écrit admissibilité et admission",bcpXKeys,[3,8,6,3,14,3,3],[])
  ],"Coefficients écrits 2027. AGRO, VÉTO, PC BIO et Centrale-Supélec : l’anglais apporte uniquement des points au-dessus de 10 à l’admission. Polytech et ENSTIB comptent l’anglais à l’admissibilité. G2E donne les mêmes coefficients écrits aux 15 écoles ; le rapport officiel 2027 confirme les six épreuves, mais la grille de coefficients publiée en ligne n’est pas datée 2027 : elle reste à confirmer pour cette session. Les coefficients oraux varient selon les groupes d’écoles et ne sont pas simulés ici.");
 
  if(t==="TB")return config("TB",tb,[
