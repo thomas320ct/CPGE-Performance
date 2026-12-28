@@ -113,7 +113,10 @@
     if(/^ECT|^ECG/.test(track)) return pathways.economic;
     if(/^A-L|^BL/.test(track)) return pathways.literary;
     if(/^D[12]-/.test(track)) return pathways.d;
-    if(["MPSI","MP2I","PCSI","PTSI","BCPST1","BCPST2"].includes(track)) return pathways.scientific;
+    if(["MPSI","MP2I","PCSI","PTSI","BCPST1","BCPST2"].includes(track)){
+      const isBcpst=track.startsWith("BCPST");
+      return {...pathways.scientific,items:pathways.scientific.items.filter(item=>isBcpst?/Agro-Véto|G2E|ECRICOME/.test(item.title):!/Agro-Véto|G2E/.test(item.title))};
+    }
     return null;
   }
   function render(){
