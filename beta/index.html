@@ -2664,6 +2664,27 @@ function schoolDataInit(){
  schoolNames.forEach(n=>{if(!data.schoolPreferences.includes(n))data.schoolPreferences.push(n)});
  data.schoolProfile.preferences=data.schoolPreferences.slice();
 }
+function parseWeightedGrade(value){
+ const normalized=String(value??"").trim().replaceAll(" ","").replaceAll(",",".");
+ if(normalized==="")return null;
+ const n=Number(normalized);
+ return Number.isFinite(n)&&n>=0&&n<=20?n:null;
+}
+function refreshWeightedAverage(root,gradeSelector,weightSelector,outputSelector){
+ if(!root)return null;
+ let weighted=0,total=0;
+ root.querySelectorAll(gradeSelector).forEach(input=>{
+  const grade=parseWeightedGrade(input.value);
+  const key=input.dataset.weightKey||input.dataset.schoolGrade||input.dataset.trackWeightKey;
+  const weightInput=[...root.querySelectorAll(weightSelector)].find(x=>(x.dataset.weightKey||x.dataset.schoolWeight||x.dataset.trackWeightKey)===key);
+  const weight=weightInput?Number(String(weightInput.value).replace(",",".")):1;
+  if(grade!==null&&Number.isFinite(weight)&&weight>0){weighted+=grade*weight;total+=weight;}
+ });
+ const average=total?weighted/total:null;
+ const output=root.querySelector(outputSelector);
+ if(output)output.textContent=average===null?"Renseigne au moins une note et un coefficient valide.":"Moyenne pondérée indicative : "+average.toFixed(2).replace(".",",")+"/20";
+ return average;
+}
 function schoolSubjectsForTrack(){
  const track=currentAcademicClass();
  if(data.academicCategory==="BUT"){
@@ -2732,8 +2753,16 @@ function renderSchoolTools(){
   subjectBox.innerHTML=subjectsForTrack.map((subject,i)=>{
    const key=subject==="LVB"?"LVB":subject;
    const val=p.grades[key]??"";
-   return '<div><label for="schoolGrade'+i+'">'+escapeHtml(subject)+' (/20)</label><input id="schoolGrade'+i+'" data-school-grade="'+escapeHtml(key)+'" type="text" inputmode="decimal" autocomplete="off" placeholder="Facultatif" value="'+val+'"></div>';
+   const weight=Number(p.gradeWeights?.[key]??1);
+   return '<div style="padding:8px;border:1px solid var(--line);border-radius:10px"><label for="schoolGrade'+i+'">'+escapeHtml(subject)+' (/20)</label><input id="schoolGrade'+i+'" data-school-grade="'+escapeHtml(key)+'" data-weight-key="'+escapeHtml(key)+'" type="text" inputmode="decimal" autocomplete="off" placeholder="Note facultative" value="'+val+'">'+(!isBceTrack?'<label for="schoolWeight'+i+'" class="tiny muted">Coefficient personnel</label><input id="schoolWeight'+i+'" data-school-weight data-weight-key="'+escapeHtml(key)+'" type="number" min="0.1" max="20" step="0.1" value="'+(Number.isFinite(weight)&&weight>0?weight:1)+'">':'')+'</div>';
   }).join("");
+  const weightedOutputId="schoolWeightedAverage";
+  let weightedOutput=$("#"+weightedOutputId);
+  if(!isBceTrack){
+   if(!weightedOutput){weightedOutput=document.createElement("p");weightedOutput.id=weightedOutputId;weightedOutput.className="tiny muted";weightedOutput.style.gridColumn="1 / -1";subjectBox.appendChild(weightedOutput);}
+   subjectBox.querySelectorAll("[data-school-grade],[data-school-weight]").forEach(el=>el.addEventListener("input",()=>refreshWeightedAverage(subjectBox,"[data-school-grade]","[data-school-weight]","#"+weightedOutputId)));
+   refreshWeightedAverage(subjectBox,"[data-school-grade]","[data-school-weight]","#"+weightedOutputId);
+  }else if(weightedOutput)weightedOutput.remove();
  }
  const specialtyBox=$("#schoolSpecialtyChoices");
  if(specialtyBox)specialtyBox.innerHTML=[0,1,2].map((i)=>{
@@ -2757,13 +2786,16 @@ $("#saveSchoolProfile").onclick=()=>{
  const rank=$("#schoolRank").value===""?null:Number($("#schoolRank").value);
  const classsize=$("#schoolClassSize").value===""?null:Number($("#schoolClassSize").value);
  const subjectGrades=[...document.querySelectorAll("[data-school-grade]")].map(el=>({key:el.dataset.schoolGrade,value:parseFrenchGrade(el.value)}));
+ const subjectWeights=[...document.querySelectorAll("[data-school-weight]")].map(el=>({key:el.dataset.weightKey,value:Number(String(el.value).replace(",","."))}));
  const synthesis=parseFrenchGrade($("#schoolSynthesis")?.value);
  const summary=parseFrenchGrade($("#schoolSummary")?.value);
- if([avg,mock,synthesis,summary,...subjectGrades.map(x=>x.value)].some(v=>v!==null&&(!Number.isFinite(v)||v<0||v>20))||[rank,classsize].some(v=>v!==null&&(!Number.isInteger(v)||v<1))){$("#schoolProfileStatus").textContent="Vérifie les notes (de 0 à 20) et les rangs saisis. Les virgules sont acceptées.";return}
+ if([avg,mock,synthesis,summary,...subjectGrades.map(x=>x.value)].some(v=>v!==null&&(!Number.isFinite(v)||v<0||v>20))||subjectWeights.some(x=>!Number.isFinite(x.value)||x.value<=0||x.value>20)||[rank,classsize].some(v=>v!==null&&(!Number.isInteger(v)||v<1))){$("#schoolProfileStatus").textContent="Vérifie les notes (de 0 à 20) et les rangs saisis. Les virgules sont acceptées.";return}
  if(rank!==null&&classsize!==null&&rank>classsize){$("#schoolProfileStatus").textContent="Le rang ne peut pas dépasser l’effectif de la classe.";return}
  data.schoolProfile.avg=avg;data.schoolProfile.mock=mock;data.schoolProfile.rank=rank;data.schoolProfile.classsize=classsize;data.schoolProfile.trend=$("#schoolTrend").value;
  data.schoolProfile.grades={};
  subjectGrades.forEach(({key,value})=>{if(value!==null)data.schoolProfile.grades[key]=value});
+ data.schoolProfile.gradeWeights={};
+ subjectWeights.forEach(({key,value})=>{data.schoolProfile.gradeWeights[key]=value});
  if(synthesis!==null)data.schoolProfile.grades["Synthèse BCE"]=synthesis;
  if(summary!==null)data.schoolProfile.grades["Résumé ECRICOME"]=summary;
  save();$("#schoolProfileStatus").textContent="Profil académique enregistré.";renderSchoolTools();
@@ -3013,16 +3045,35 @@ renderSchoolTools();
   if(commerce||!cfg)return;
   const key=String(data.academicCategory||"")+"::"+track;
   data.trackOrientationProfiles=data.trackOrientationProfiles||{};
-  const profile=data.trackOrientationProfiles[key]||{specialties:[],importance:{}};
+  planner.classList.remove("hidden");
+  const profile=data.trackOrientationProfiles[key]||{specialties:[],importance:{},grades:{},gradeWeights:{}};
+  profile.grades=profile.grades||{};profile.gradeWeights=profile.gradeWeights||{};
   cfg.criteria.forEach(([n])=>{if(!Number.isFinite(Number(profile.importance[n])))profile.importance[n]=5;});
   const chosen=Array.isArray(profile.specialties)?profile.specialties:[];
-  panel.innerHTML='<div class="track-white-copy" style="font-weight:800;margin-bottom:5px">2. Mes domaines d’intérêt</div><p class="tiny muted track-white-copy">Choisis jusqu’à trois domaines dans cette filière. Ils servent à organiser tes pistes d’orientation ; ils ne constituent pas une condition d’admission.</p>'+
+  const trackSubjects=schoolSubjectsForTrack();
+  const gradePanel='<div style="border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:16px"><div class="track-white-copy" style="font-weight:800;margin-bottom:5px">1. Mes notes et ma moyenne pondérée</div><p class="tiny muted track-white-copy">Saisis tes notes et les coefficients indiqués sur ton bulletin ou dans ton règlement de formation. Si aucun coefficient n’est fourni, laisse 1 : le résultat sera une estimation personnelle, pas une moyenne officielle.</p><div id="trackWeightedGrades" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:10px">'+trackSubjects.map((subject,i)=>{const key=subject==="LVB"?"LVB":subject;const grade=profile.grades[key]??"";const weight=Number(profile.gradeWeights[key]??1);return '<div style="padding:8px;border:1px solid var(--line);border-radius:10px"><label class="track-white-copy" for="trackGrade'+i+'">'+safe(subject)+' (/20)</label><input id="trackGrade'+i+'" data-track-grade data-track-weight-key="'+safe(key)+'" type="text" inputmode="decimal" placeholder="Note facultative" value="'+safe(grade)+'"><label class="tiny muted track-white-copy" for="trackWeight'+i+'">Coefficient</label><input id="trackWeight'+i+'" data-track-weight data-track-weight-key="'+safe(key)+'" type="number" min="0.1" max="20" step="0.1" value="'+(Number.isFinite(weight)&&weight>0?weight:1)+'"></div>';}).join("")+'</div><p class="tiny muted track-white-copy" id="trackWeightedAverage" aria-live="polite"></p><button class="btn primary" id="saveTrackGrades" type="button">Enregistrer mes notes</button><p class="tiny muted track-white-copy" id="trackGradesStatus" aria-live="polite"></p></div>';
+  panel.innerHTML=gradePanel+'<div class="track-white-copy" style="font-weight:800;margin-bottom:5px">2. Mes domaines d’intérêt</div><p class="tiny muted track-white-copy">Choisis jusqu’à trois domaines dans cette filière. Ils servent à organiser tes pistes d’orientation ; ils ne constituent pas une condition d’admission.</p>'+
    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin:10px 0">'+[0,1,2].map((i)=>'<div><label class="track-white-copy" for="trackInterest'+i+'">Domaine n°'+(i+1)+'</label><select id="trackInterest'+i+'" data-track-interest="'+i+'"><option value="">Choisir un domaine</option>'+cfg.domains.map(d=>'<option value="'+safe(d)+'" '+(chosen[i]===d?'selected':'')+'>'+safe(d)+'</option>').join("")+'</select></div>').join("")+'</div>'+
    '<div class="tiny muted" id="trackInterestStatus" aria-live="polite"></div>'+
    '<div class="track-white-copy" style="font-weight:800;margin:18px 0 5px">3. L’importance de mes critères</div><p class="tiny muted track-white-copy">Les critères sont propres à cette filière. Note leur importance de 1 à 10 ; ils t’aident à comparer les pistes sans prétendre mesurer tes chances d’admission.</p>'+
    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:10px">'+cfg.criteria.map(([n,d],i)=>'<div style="padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--panel)"><strong>'+ (i+1)+'. '+safe(n)+'</strong><p class="tiny muted" style="margin:5px 0 8px">'+safe(d)+'</p><div style="display:flex;align-items:center;gap:10px"><input type="range" min="1" max="10" value="'+Number(profile.importance[n])+'" data-track-criterion="'+safe(n)+'" style="padding:0;flex:1"><strong data-track-value="'+safe(n)+'">'+Number(profile.importance[n])+'/10</strong></div></div>').join("")+'</div>'+
    '<button class="btn primary" id="saveTrackOrientation" type="button" style="margin-top:12px">Enregistrer mes choix</button><p class="tiny muted" id="trackOrientationStatus" aria-live="polite"></p>'+
    '<div style="border-top:1px solid var(--line);margin-top:18px;padding-top:15px"><strong class="track-white-copy">4. Mes pistes de poursuite d’études</strong><p class="tiny muted track-white-copy">Pistes cohérentes avec la filière sélectionnée. Les admissions restent conditionnées aux résultats, prérequis et procédures de chaque établissement.</p>'+cfg.dest.map(([name,desc])=>'<div class="track-white-copy" style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>'+safe(name)+'</strong><p class="tiny muted" style="margin:4px 0 0">'+safe(desc)+'</p></div>').join("")+'</div>';
+  const gradeRoot=$("#trackWeightedGrades");
+  if(gradeRoot){
+   gradeRoot.querySelectorAll("[data-track-grade],[data-track-weight]").forEach(el=>el.addEventListener("input",()=>refreshWeightedAverage(gradeRoot,"[data-track-grade]","[data-track-weight]","#trackWeightedAverage")));
+   refreshWeightedAverage(gradeRoot,"[data-track-grade]","[data-track-weight]","#trackWeightedAverage");
+  }
+  $("#saveTrackGrades").onclick=()=>{
+   const grades={},weights={};let invalid=false;
+   gradeRoot.querySelectorAll("[data-track-grade]").forEach(el=>{const key=el.dataset.trackWeightKey;const val=parseWeightedGrade(el.value);if(el.value.trim()!==""&&val===null)invalid=true;else if(val!==null)grades[key]=val;});
+   gradeRoot.querySelectorAll("[data-track-weight]").forEach(el=>{const key=el.dataset.trackWeightKey;const val=Number(String(el.value).replace(",","."));if(!Number.isFinite(val)||val<=0||val>20)invalid=true;else weights[key]=val;});
+   if(invalid){$("#trackGradesStatus").textContent="Vérifie les notes (0 à 20) et les coefficients (supérieurs à 0 et jusqu’à 20).";return;}
+   const current=data.trackOrientationProfiles[key]||{};
+   data.trackOrientationProfiles[key]={...current,grades,gradeWeights:weights};
+   save();$("#trackGradesStatus").textContent="Notes et coefficients enregistrés.";
+   refreshWeightedAverage(gradeRoot,"[data-track-grade]","[data-track-weight]","#trackWeightedAverage");
+  };
   panel.querySelectorAll("[data-track-interest]").forEach(el=>el.addEventListener("change",()=>{
    const vals=[...panel.querySelectorAll("[data-track-interest]")].map(x=>x.value).filter(Boolean);
    const unique=new Set(vals);
@@ -3036,7 +3087,7 @@ renderSchoolTools();
    const vals=[...panel.querySelectorAll("[data-track-interest]")].map(x=>x.value);
    const known=vals.filter(Boolean);
    if(new Set(known).size!==known.length){$("#trackOrientationStatus").textContent="Choisis trois domaines différents ou laisse une position vide.";return;}
-   const next={specialties:vals.filter(Boolean),importance:{}};
+   const next={...(data.trackOrientationProfiles[key]||{}),specialties:vals.filter(Boolean),importance:{}};
    panel.querySelectorAll("[data-track-criterion]").forEach(el=>next.importance[el.dataset.trackCriterion]=Math.max(1,Math.min(10,Number(el.value)||5)));
    data.trackOrientationProfiles[key]=next;save();
    $("#trackOrientationStatus").textContent="Tes choix d’orientation ont été enregistrés.";
@@ -3626,7 +3677,7 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.11.00.00";
+const BETA_VERSION="1.12.00.00";
 const BETA_BUILD_ID="beta-2026-12-28-47";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
