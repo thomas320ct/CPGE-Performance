@@ -243,7 +243,8 @@
         {title:"DCG — Diplôme de comptabilité et de gestion",detail:"Poursuite naturelle vers la filière expertise comptable. Des dispenses de certaines UE peuvent exister : vérifier les textes applicables.",url:"https://www.education.gouv.fr/bo/14/Hebdo46/MENS1424911A.htm"},
         {title:"Licence professionnelle Comptabilité, Gestion ou Finance",detail:"Admission sur dossier dans une spécialité compatible."},
         {title:"Licence Gestion, Économie-Gestion ou AES",detail:"Admission en L2 ou L3 éventuellement étudiée par l'université selon les équivalences et le dossier."},
-        {title:"Écoles de management — admissions parallèles",detail:"Certaines écoles acceptent des titulaires de BTS ; places et modalités variables.",url:links.ecricomeAST}
+        {title:"Écoles de management — admissions parallèles",detail:"Certaines écoles acceptent des titulaires de BTS ; places et modalités variables.",url:links.ecricomeAST},
+        {title:"Prépa ATS économie-gestion",detail:"Une année de préparation est proposée à certains titulaires de BTS tertiaires pour préparer les admissions parallèles en école de management, avec validation d'une L3 universitaire. Les places et lycées proposant cette voie sont limités.",url:"https://www.onisep.fr/formation/apres-le-bac/les-etudes-superieures/les-principales-filieres-d-etudes-superieures/les-cpge-classes-preparatoires-aux-grandes-ecoles/les-prepas-economiques-et-commerciales/la-prepa-ats-economie-gestion"}
       ]},
       MCO: {title:"Après un BTS Management commercial opérationnel",intro:"Les poursuites cohérentes concernent commerce, distribution, marketing et management.",items:[
         {title:"Licence professionnelle Commerce, Distribution ou Marketing",detail:"Poursuite fréquente après un bon dossier dans une spécialité liée au commerce.",url:"https://www.onisep.fr/ressources/univers-formation/formations/post-bac/bts-management-commercial-operationnel"},
@@ -321,7 +322,7 @@
     if(["MPSI","MP2I","PCSI","PTSI","BCPST1","BCPST2"].includes(track)){
       const isBcpst=track.startsWith("BCPST");
       const items=pathways.scientific.items.filter(item=>{
-        if(isBcpst)return /BCPST/.test(item.title);
+        if(isBcpst)return /BCPST/.test(item.title)||item.title==="ECRICOME Prépas scientifiques"||item.title==="Concours Mines-Télécom";
         if(/BCPST/.test(item.title))return false;
         if(item.title==="Banque PT")return track==="PTSI";
         return true;
@@ -362,7 +363,7 @@
         const year=Number((selectedTrack.match(/^BUT([123])-/)||[])[1]||0);
         if(year===1){displayedItems=[];note="Après le BUT1, la poursuite normale est en BUT2. Les masters, admissions en école et concours post-BUT ne concernent qu'une étape ultérieure ; certaines préparations se préparent à partir du BUT2.";}
         if(year===2){
-          displayedItems=path.items.filter(item=>/Prépa ATS économie-gestion|Écoles de management — admissions sur titre|Écoles d'ingénieurs — admissions parallèles/.test(item.title));
+          displayedItems=path.items.filter(item=>/Prépa ATS économie-gestion|Prépa ATS scientifique|Écoles de management — admissions sur titre|Écoles d'ingénieurs — admissions parallèles/.test(item.title));
           note="Après validation du BUT2, la poursuite en BUT3 reste la voie habituelle. Selon la spécialité et les conditions d'admission, certaines prépas ATS ou admissions à bac+2 peuvent être envisagées. Les masters sont à candidater après obtention du BUT3.";
         }
         if(year===3)note="Ces voies s'envisagent après obtention du BUT3 (180 ECTS). L'accès en master, IAE ou école reste sélectif et dépend des prérequis et du dossier.";
@@ -378,7 +379,7 @@
       if(selectedCategory==="DCG" && /^DSCG2/.test(selectedTrack))note="Après obtention du DSCG (grade de master), tu peux demander l'accès au stage d'expertise comptable sous réserve des conditions réglementaires. Le DEC se prépare après le stage professionnel et la validation de ses épreuves.";
       const cpgeYearOne=/^(ECT1|ECG1|A-L1|BL1|D1-1|D2-1|MPSI|MP2I|PCSI|PTSI|BCPST1)$/.test(selectedTrack);
       if(["MPSI","MP2I","PCSI","PTSI"].includes(selectedTrack))note="Tu es en première année : la filière de concours dépendra de ton passage en deuxième année (MPSI vers MP ou PSI ; MP2I vers MP ou MPI ; PCSI vers PC ou PSI ; PTSI vers PT ou PSI). Les banques et concours affichés sont des perspectives, pas une éligibilité acquise.";
-      if(selectedTrack.startsWith("BCPST"))note="Les voies propres à BCPST comprennent Agro-Véto, G2E et les concours ENS indiqués. Le concours Mines-Télécom utilise les écrits G2E pour BCPST ; vérifie les modalités d'inscription et les écoles ouvertes dans les notices annuelles.";
+      if(selectedTrack.startsWith("BCPST"))note=selectedTrack==="BCPST1"?"En BCPST1, ces concours sont des perspectives à préparer pour la deuxième année : la candidature intervient normalement en BCPST2. Les voies propres à la filière comprennent Agro-Véto, G2E, ECRICOME scientifiques et les concours ENS indiqués.":"En BCPST2, les voies propres à la filière comprennent Agro-Véto, G2E, ECRICOME scientifiques et les concours ENS indiqués. Le concours Mines-Télécom utilise les écrits G2E pour BCPST ; vérifie les modalités d'inscription et les écoles ouvertes dans les notices annuelles.";
       if(cpgeYearOne && !note)note="Tu es en première année : ces concours se présentent normalement après la deuxième année de CPGE, sous réserve de remplir les conditions de la session.";
       if(/^D[12]-1$/.test(selectedTrack))note="Tu es en première année de D1/D2. Les concours ECRICOME D1/D2 et EDHEC Pré-Master visent les étudiants de deuxième année, après validation du niveau requis.";
       if(/^(ECT1|ECG1|A-L1|BL1)$/.test(selectedTrack))note="Tu es en première année : les concours BCE et ECRICOME Prépas se présentent en deuxième année. Cette rubrique indique les voies à préparer, pas une possibilité de candidature immédiate.";
