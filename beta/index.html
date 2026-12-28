@@ -3041,11 +3041,18 @@ renderSchoolTools();
   const oldCriteria=$("#schoolCriteriaSummary")?.parentElement;
   const oldPrefs=$("#schoolPreferenceList")?.parentElement;
   [oldSpecialty,oldCriteria,oldPrefs].forEach(el=>{if(el)el.classList.toggle("hidden",!commerce)});
-  panel.classList.toggle("hidden",commerce||!cfg);
-  if(commerce||!cfg)return;
+  const plannerBody=planner.querySelector(":scope > div");
+  if(commerce){
+   [...plannerBody.children].forEach(child=>{child.hidden=false;});
+   panel.classList.add("hidden");
+   return;
+  }
+  if(!cfg){panel.classList.add("hidden");return;}
   const key=String(data.academicCategory||"")+"::"+track;
   data.trackOrientationProfiles=data.trackOrientationProfiles||{};
   planner.classList.remove("hidden");
+  [...plannerBody.children].forEach(child=>{if(child!==panel)child.hidden=true;});
+  panel.classList.remove("hidden");
   const profile=data.trackOrientationProfiles[key]||{specialties:[],importance:{},grades:{},gradeWeights:{}};
   profile.grades=profile.grades||{};profile.gradeWeights=profile.gradeWeights||{};
   cfg.criteria.forEach(([n])=>{if(!Number.isFinite(Number(profile.importance[n])))profile.importance[n]=5;});
