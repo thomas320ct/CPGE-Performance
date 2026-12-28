@@ -6,6 +6,7 @@
     bce: "https://www.concours-bce.com/",
     bceEcg: "https://www.concours-bce.com/la-voie-generale-2027",
     bceBL: "https://www.concours-bce.com/la-voie-bl-2027",
+    bel: "https://www.concours-bel.fr/",
     ecricomeEC: "https://www.ecricome.org/concours-ecricome-ecole-de-commerce-apres-prepa/",
     ecricomeLit: "https://www.ecricome.org/concours-khagne-prepa-litteraires-esc/",
     ecricomeSci: "https://www.ecricome.org/concours-ecricome-scientifiques/",
@@ -61,7 +62,8 @@
       title: "Écoles après une CPGE littéraire",
       intro: "Les candidatures aux écoles de management s'appuient sur les banques littéraires : BEL pour A/L et BL-SES pour B/L. Les modalités ne sont pas interchangeables.",
       items: [
-        {title:"Banque d’épreuves littéraires (BEL) / BCE littéraire",detail:"Pour A/L, candidatures aux écoles partenaires à partir des résultats de la banque ENS. En B/L, utiliser la voie BL-SES et les modalités BCE propres à cette filière.",url:links.bceBL},
+        {title:"Banque BEL — voie A/L",detail:"Inscription à la banque BEL via le portail dédié, avec inscription obligatoire à l’un des concours ENS. Les écoles partenaires BCE utilisent les résultats ENS et leurs épreuves spécifiques.",url:links.bel},
+        {title:"BCE — voie B/L",detail:"La filière B/L s’inscrit directement à la BCE et suit les épreuves ainsi que les coefficients spécifiques de cette voie.",url:links.bceBL},
         {title:"ECRICOME Prépas Littéraires",detail:"Pour les étudiants de 2e année A/L, B/L-SES ou ENS Lyon. Accès à EM Strasbourg, KEDGE, MBS, NEOMA et Rennes School of Business, selon les modalités BEL ou BL-SES.",url:links.ecricomeLit}
       ]
     },
