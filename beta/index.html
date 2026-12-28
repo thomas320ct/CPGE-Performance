@@ -1618,8 +1618,6 @@ button#editDailyObjectives{
 
   #admissionsPathwaysToggle > summary::-webkit-details-marker{display:none}
   #admissionsPathwaysToggle > summary::marker{content:""}
-  #admissionsPathwaysToggle > summary span:first-child{transform:rotate(0deg)}
-  #admissionsPathwaysToggle:not([open]) > summary span:first-child{transform:rotate(-90deg)}
 </style>
 </head>
 <body>
@@ -1862,7 +1860,7 @@ button#editDailyObjectives{
 /* Démarrage indépendant : build visible même si le script principal rencontre une erreur. */
 (()=>{
   const label=document.getElementById("appBuildLabel");
-  if(label)label.textContent="Version bêta : 1.08.00.02";
+  if(label)label.textContent="Version bêta : 1.08.00.03";
   window.betaShowStartupDiagnostic=(message)=>{
     const portal=document.getElementById("authPortal");
     if(!portal)return;
@@ -3326,7 +3324,7 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.08.00.02";
+const BETA_VERSION="1.08.00.03";
 const BETA_BUILD_ID="beta-2026-12-28-34";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
