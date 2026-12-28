@@ -2825,15 +2825,15 @@ function scienceConcoursConfig(track){
  ],"Coefficients écrits 2027 du règlement TB. AGRO et VÉTO sont deux concours séparés ; l’anglais compte à l’admission pour ces voies. ENSTIB est une voie d’ingénieur distincte et son anglais compte à l’admissibilité.");
  if(t==="ATS-SCI")return config("ATS-SCI",atsKeys,[make("Concours ATS — Ingénierie industrielle","Banque ATS 2027",atsKeys,[2,2,3,4,3],[])],"Banque ATS 2027, filière Ingénierie industrielle. Les écrits communs sont anglais (2), français (2), mathématiques (3), sciences industrielles (4) et sciences physiques (3). Les oraux et les sélections spécifiques par école ne sont pas inclus.");
  if(t==="PT")return config("PT",pt,[
- ptEntry("Concours Centrale-Supélec",[8,8,8,8,8,10,0,17,0,11,0,16,6,0]),
+ ptEntry("Concours Centrale-Supélec",[8,8,8,8,8,10,0,0,17,11,0,16,6,0]),
  ptEntry("Concours commun Mines-Ponts",[0,3,4,4,3,1,0,0,5,3,0,4,0,2]),
- ptEntry("Concours commun Arts et Métiers",[0,4,4,4,4,4,5,5,0,4,3,4,4,0]),
- ptEntry("Concours commun INP / CCINP",[0,8,7,8,6,4,5,4,2,2,2,7,4,3]),
- ptEntry("École Polytechnique",[6,0,6,6,0,4,0,4,0,6,0,10,0,0]),
- ptEntry("Concours Mines-Télécom",[0,3,4,4,3,2,0,5,3,0,6,0,0,0]),
- ptEntry("BULDERS — Concours Avenir Prépas",[2,0,2,4,0,4,0,3,3,0,4,0,0,0]),
- ptEntry("ESIX Normandie — Concours Polytech",[0,0,3,3,0,2,0,2,2,0,2,2,0,0]),
- ptEntry("Aflokkat — MIRA",[3,0,3,3,0,0,0,0,2,2,0,3,3,0]),
+ ptEntry("Concours commun Arts et Métiers",[0,4,4,4,4,4,5,0,0,0,4,3,4,4]),
+ ptEntry("Concours commun INP / CCINP",[0,8,7,8,6,4,5,0,4,2,2,7,4,3]),
+ ptEntry("École Polytechnique",[6,0,6,6,0,4,0,4,0,0,0,10,0,0]),
+ ptEntry("Concours Mines-Télécom",[0,3,4,4,3,2,0,0,5,3,0,6,0,0]),
+ ptEntry("BULDERS — Concours Avenir Prépas",[2,0,2,4,0,4,0,0,3,3,0,4,0,0]),
+ ptEntry("ESIX Normandie — Concours Polytech",[0,0,3,3,0,2,0,2,2,2,0,2,2,0]),
+ ptEntry("Aflokkat — MIRA",[3,0,3,3,0,4,0,0,2,2,0,3,3,0]),
  ptEntry("3iL Ingénieurs",[5,5,0,3,0,5,0,3,0,3,0,2,2,0]),
  ptEntry("Centrale Lyon ENISE",[0,3,3,3,0,3,0,0,4,0,3,3,3,0]),
  ptEntry("EFREI",[3,0,3,4,0,4,0,0,3,3,0,4,0,0]),
@@ -2867,7 +2867,7 @@ function scienceConcoursConfig(track){
  ptEntry("PAOLI TECH",[0,4,4,4,4,4,0,5,0,0,4,3,4,4]),
  ptEntry("UniLaSalle Amiens",[3,0,2,3,0,3,0,0,3,2,0,2,2,0]),
  ptEntry("UniLaSalle Beauvais",[3,0,2,3,0,3,0,0,3,2,0,2,2,0])
- ],"Banque PT 2027 : coefficients écrits individualisés par concours et par école. La LVB est une épreuve obligatoire dans cette banque et est donc intégrée normalement, pas traitée comme un bonus. Les épreuves Français A/B signalées comme comptant pour l’admission sont incluses dans cette simulation écrite. Le Groupe INSA n’est pas simulé ici : son règlement renvoie à des coefficients propres par domaine. Les ENS ne sont pas incluses car cette liste est limitée aux écoles d’ingénieurs.");
+ ],"Banque PT 2027 : coefficients écrits individualisés par concours et par école. La LVB est une épreuve obligatoire dans cette banque et est donc intégrée normalement, pas traitée comme un bonus. Les épreuves marquées d’un astérisque comme comptant pour l’admission sont exclues de la moyenne d’admissibilité simulée. Le Groupe INSA n’est pas simulé ici : son règlement renvoie à des coefficients propres par domaine. Les ENS ne sont pas incluses car cette liste est limitée aux écoles d’ingénieurs.");
  return null;
 }
 
