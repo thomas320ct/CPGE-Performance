@@ -2770,7 +2770,7 @@ function scienceConcoursConfig(track){
  const e3aPSIExtraW=[[3,5,3,2,5,5,4],[3,2,3,1,5,5,4],[3,4,2,1,3,4,4],[5,4,3,2,6,6,6],[5,4,5,2,6,6,6],[3,3,3,1,5,8,5],[7,2,6,0,8,6,6],[6,5,3,2,8,9,9],[3,3,3,2,2,5,5],[4,2,3,0,5,5,5],[3,5,3,1,5,5,5],[3,3,3,1,5,8,5],[3,3,3,1,5,8,5],[2,4,2,1,4,4,3],[3,2,4,0,5,5,5],[4,4,4,1,5,5,5],[4,4,4,1,5,5,5],[3,2,3,0,4,4,4],[3,3,2,1,3,4,4]];
 
 
- const schools=(names,weights,keys,route,bonus=["LVB"])=>names.map((n,i)=>make(n,route,keys,weights[i],bonus));
+ const schools=(names,weights,keys,route,bonus=["LVB"])=>names.map((n,i)=>make(n,route,keys,weights[i],n.includes("EEIGM")?[]:bonus));
  if(t==="MP")return config("MP",[...new Set([...mp,"Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","Option MP Mines-Ponts","Informatique commune Mines-Ponts",...e3aMPKeys,...csMPKeys,...insaMPKeys])],[
  ...schools(mpNames,mpW,mp,"Banque CCINP 2027",["LVB"]),
   ...insaEntries(insaMPNames,insaMPKeys,insaMPW,"MP"),
@@ -2815,7 +2815,7 @@ function scienceConcoursConfig(track){
   ...insaEntries(insaTSINames,insaTSIKeys,insaTSIW,"TSI"),...schools(tsiCSNames,tsiCSW,tsiCSKeys,"Concours Centrale-Supélec TSI 2027",[])],common+" Les coefficients CCINP sont individualisés par établissement ; les concours Centrale-Supélec TSI sont calculés selon leur tableau officiel. La note de rédaction correspond à la dissertation pour les concours où le règlement le précise. Pour Mines-Ponts TSI, les coefficients complémentaires de rédaction (+3) et de S2I (+2) sont intégrés.");
  if(t==="TPC")return config("TPC",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[
  make("Écoles du concours CCINP","CCINP TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[10,12,12,9,4,4,2,7]),
- make("Groupe INSA","Groupe INSA TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","LVA"],[6,4,5,2.5,2.5],[])
+ make("Groupe INSA","Groupe INSA TPC 2027 — écrit seul, dossier et entretien exclus",["Mathématiques","Physique","Chimie","Français-Philosophie","LVA"],[6,4,5,2.5,2.5],[])
  ],common+" En TPC, les destinations documentées ici sont CCINP et Groupe INSA.");
  if(t==="BCPST")return config("BCPST",[...new Set([...bcp,...bcpG2EKeys])],[
  make("Écoles d’ingénieurs agronomes (AGRO)","Concours commun BCPST AGRO",bcp,[4,4,4,4,4,4,4,3],["Anglais"]),
@@ -2824,8 +2824,8 @@ function scienceConcoursConfig(track){
  make("Concours commun Centrale-Supélec","Centrale-Supélec BCPST 2027",bcp,[4,4,4,4,4,4,4,3],["Anglais"]),
  make("Concours Polytech BCPST","Polytech BCPST 2027",bcp,[4,0,0,4,1.5,1.5,3,2],[]),
  make("Lorraine INP — ENSTIB","Concours ENSTIB BCPST",bcp,[2,4,1,2,1.5,1.5,2,2],[]),
- make("Concours G2E — 15 écoles d’ingénieurs","Banque G2E BCPST 2027",bcpG2EKeys,[3,3,5,4,4,5],[])
- ],"Coefficients écrits 2027. AGRO, VÉTO, PC BIO et Centrale-Supélec : l’anglais apporte uniquement des points au-dessus de 10 à l’admission. Polytech et ENSTIB comptent l’anglais à l’admissibilité. G2E donne les mêmes coefficients écrits aux 15 écoles ; ses coefficients oraux varient selon les groupes d’écoles et ne sont pas simulés ici.");
+ make("Concours G2E — 15 écoles d’ingénieurs","G2E BCPST — coefficients officiels courants, grille 2027 à confirmer",bcpG2EKeys,[3,3,5,4,4,5],[])
+ ],"Coefficients écrits 2027. AGRO, VÉTO, PC BIO et Centrale-Supélec : l’anglais apporte uniquement des points au-dessus de 10 à l’admission. Polytech et ENSTIB comptent l’anglais à l’admissibilité. G2E donne les mêmes coefficients écrits aux 15 écoles ; le rapport officiel 2027 confirme les six épreuves, mais la grille de coefficients publiée en ligne n’est pas datée 2027 : elle reste à confirmer pour cette session. Les coefficients oraux varient selon les groupes d’écoles et ne sont pas simulés ici.");
 
  if(t==="TB")return config("TB",tb,[
  make("Écoles d’ingénieurs agronomes (AGRO)","Concours commun TB AGRO",tb,[3,3,3,1,3,2,2],["Anglais"]),
@@ -2876,7 +2876,7 @@ function scienceConcoursConfig(track){
  ptEntry("PAOLI TECH",[0,4,4,4,4,4,0,5,0,0,4,3,4,4]),
  ptEntry("UniLaSalle Amiens",[3,0,2,3,0,3,0,0,3,2,0,2,2,0]),
  ptEntry("UniLaSalle Beauvais",[3,0,2,3,0,3,0,0,3,2,0,2,2,0])
- ],"Banque PT 2027 : coefficients écrits individualisés par concours et par école. La LVB est une épreuve obligatoire dans cette banque et est donc intégrée normalement, pas traitée comme un bonus. Les épreuves marquées d’un astérisque comme comptant pour l’admission sont exclues de la moyenne d’admissibilité simulée. Le Groupe INSA n’est pas simulé ici : son règlement renvoie à des coefficients propres par domaine. Les ENS ne sont pas incluses car cette liste est limitée aux écoles d’ingénieurs.");
+ ],"Banque PT 2027 : coefficients écrits individualisés par concours et par école. La LVB est une épreuve obligatoire dans cette banque et est donc intégrée normalement, pas traitée comme un bonus. Les épreuves marquées d’un astérisque comme comptant pour l’admission sont exclues de la moyenne d’admissibilité simulée. Le Groupe INSA n’est pas simulé ici : son règlement renvoie à des coefficients propres par domaine, qui ne sont pas intégrés à la grille Banque PT consultée. Les ENS ne sont pas incluses car cette liste est limitée aux écoles d’ingénieurs.");
  return null;
 }
 
