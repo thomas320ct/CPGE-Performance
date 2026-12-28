@@ -2695,8 +2695,16 @@ function schoolSubjectsForTrack(){
   if(/-CG[12]$/.test(track))return ["Comptabilité","Gestion","Fiscalité","Droit","Économie","Mathématiques appliquées","Anglais"];
   if(/-(MCO|NDRC|GPME|SAM)[12]$/.test(track))return ["Management","Commerce","Marketing","Gestion","Économie","Droit","Anglais"];
  }
- if(data.academicCategory==="LICENCE")return ["Économie","Gestion","Mathématiques","Statistiques","Comptabilité","Finance","Droit","Anglais"];
- if(data.academicCategory==="DCG")return ["Comptabilité","Droit","Fiscalité","Économie","Finance","Management","Anglais"];
+ if(data.academicCategory==="LICENCE"){
+  if(/DROIT/.test(track))return ["Droit civil","Droit constitutionnel","Histoire du droit","Institutions juridictionnelles","Droit européen","Science politique","Méthodologie juridique","Anglais"];
+  if(/MATH|INFO/.test(track))return ["Analyse","Algèbre","Probabilités et statistiques","Algorithmique","Programmation","Informatique","Logique","Anglais"];
+  if(/SHS|LETTRES|HISTOIRE|AUTRE/.test(track))return ["Discipline principale","Histoire","Sociologie","Philosophie","Langue vivante","Méthodologie","Culture générale","Enseignement complémentaire"];
+  return ["Économie","Gestion","Mathématiques","Statistiques","Comptabilité","Finance","Droit","Anglais"];
+ }
+ if(data.academicCategory==="DCG"){
+  if(/^DSCG/.test(track))return ["Gestion juridique, fiscale et sociale","Finance","Management et contrôle de gestion","Comptabilité et audit","Management des systèmes d'information","Anglais des affaires","Mémoire professionnel"];
+  return ["Fondamentaux du droit","Droit des sociétés","Droit social","Droit fiscal","Économie contemporaine","Finance d'entreprise","Management","Systèmes d'information","Comptabilité","Comptabilité approfondie","Contrôle de gestion","Anglais des affaires"];
+ }
  const cfg=programDetails[track];
  if(cfg&&!["ECT1","ECT2","ECG1","ECG2"].includes(track))return cfg.subjects.filter(s=>!(data.lvb==="none"&&(s==="LVB"||s==="Espagnol"))).map(s=>(s==="LVB"||s==="Espagnol")?lvbSubjectName(data.lvb):s==="ESH / HGG"?(data.ecgOption==="HGG"?"HGG":"ESH"):s);
  if(/^A-L/.test(track))return schoolSubjectSets.AL;
