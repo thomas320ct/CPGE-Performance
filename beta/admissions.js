@@ -227,7 +227,9 @@
       const isBcpst=track.startsWith("BCPST");
       const items=pathways.scientific.items.filter(item=>{
         if(isBcpst)return /BCPST/.test(item.title);
-        return !/BCPST/.test(item.title);
+        if(/BCPST/.test(item.title))return false;
+        if(item.title==="Banque PT")return track==="PTSI";
+        return true;
       });
       return {...pathways.scientific,items};
     }
