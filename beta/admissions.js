@@ -241,7 +241,8 @@
     const track=$("#profileTrack")?.value || profile.academicClass || "";
     const selectedCategory=category || profile.academicCategory || "";
     const selectedTrack=track || profile.academicClass || "";
-    const card=$("#admissionsPathwaysCard");if(card)card.style.display=(selectedCategory==="CPGE"||selectedCategory==="LICENCE")?"":"none";\n    const path=resolvePath(selectedCategory,selectedTrack);
+    const card=$("#admissionsPathwaysCard");if(card)card.style.display=(selectedCategory==="CPGE"||selectedCategory==="LICENCE")?"":"none";
+    const path=resolvePath(selectedCategory,selectedTrack);
     if(!path){
       target.innerHTML='<p class="tiny muted">Sélectionne une CPGE ou une licence pour afficher les voies correspondant à ta filière. Les autres catégories conservent leur fonctionnement actuel.</p>';
       return;
