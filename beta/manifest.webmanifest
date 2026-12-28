@@ -1,17 +1,12 @@
 {
-  "name": "CPGE Performance – Bêta",
-  "short_name": "CPGE Bêta",
+  "name": "CPGE Perf",
+  "short_name": "CPGE Perf",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#071b43",
   "theme_color": "#071b43",
-  "description": "Version de test de CPGE Performance",
+  "description": "Espace personnel de progression en prépa ECT",
   "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
   ]
 }
