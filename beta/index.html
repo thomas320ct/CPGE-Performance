@@ -2753,14 +2753,14 @@ function scienceConcoursConfig(track){
  ],"Coefficients écrits 2027 du règlement TB. AGRO et VÉTO sont deux concours séparés ; l’anglais compte à l’admission pour ces voies. ENSTIB et ENS ont leurs propres coefficients.");
  if(t==="PT")return config("PT",pt,[
  make("Concours Centrale-Supélec","Banque PT — écrit 2027",pt,[8,8,8,8,8,10,0,17,11,0,16,6,0,0],[]),
- make("Concours commun Mines-Ponts","Banque PT — écrit 2027",pt,[0,3,4,4,3,1,0,5,3,0,4,0,2,0]),
- make("Concours commun Arts et Métiers","Banque PT — écrit 2027",pt,[0,4,4,4,4,4,5,5,0,4,3,4,4,0]),
- make("Concours commun INP","Banque PT — écrit 2027",pt,[0,8,7,8,6,4,5,4,2,2,7,4,3,0]),
- make("ENS Paris-Saclay","Banque PT — écrit 2027",pt,[3,0,3,3,2,2,0,5,2,0,3,2,2,0]),
- make("ENS Rennes","Banque PT — écrit 2027",pt,[3,0,3,3,2,2,0,5,2,0,4,3,3,0]),
- make("Concours Polytech","Banque PT — écrit 2027",pt,[0,0,0,3,3,0,2,2,0,2,2,0,0,0]),
- make("Concours Mines-Télécom","Banque PT — écrit 2027",pt,[0,3,4,4,3,2,0,5,3,0,6,0,0,0]),
- make("Concours Avenir Prépas","Banque PT — écrit 2027",pt,[2,0,2,4,0,4,0,3,3,0,4,0,0,0])
+ make("Concours commun Mines-Ponts","Banque PT — écrit 2027",pt,[0,3,4,4,3,1,0,5,3,0,4,0,2,0],[]),
+ make("Concours commun Arts et Métiers","Banque PT — écrit 2027",pt,[0,4,4,4,4,4,5,5,0,4,3,4,4,0],[]),
+ make("Concours commun INP","Banque PT — écrit 2027",pt,[0,8,7,8,6,4,5,4,2,2,7,4,3,0],[]),
+ make("ENS Paris-Saclay","Banque PT — écrit 2027",pt,[3,0,3,3,2,2,0,5,2,0,3,2,2,0],[]),
+ make("ENS Rennes","Banque PT — écrit 2027",pt,[3,0,3,3,2,2,0,5,2,0,4,3,3,0],[]),
+ make("Concours Polytech","Banque PT — écrit 2027",pt,[0,0,0,3,3,0,2,2,0,2,2,0,0,0],[]),
+ make("Concours Mines-Télécom","Banque PT — écrit 2027",pt,[0,3,4,4,3,2,0,5,3,0,6,0,0,0],[]),
+ make("Concours Avenir Prépas","Banque PT — écrit 2027",pt,[2,0,2,4,0,4,0,3,3,0,4,0,0,0],[])
  ],"Banque PT 2027 : les coefficients sont publiés par concours, pas par école individuelle. Les écrits signalés comme comptant à l’admission sont inclus dans la simulation ; les oraux sont exclus. Groupe INSA non simulé ici, car son résultat combine dossier scolaire, écrits et entretien avec pondérations par domaine.");
  return null;
 }
@@ -3048,11 +3048,19 @@ function renderSchoolAdmissionEstimate(){
     });
     return {...school,average:usedCoef?(points+bonusPoints)/usedCoef:null,coverage:totalCoef?usedCoef/totalCoef:0,usedCoef,totalCoef,bonusPoints};
    });
-   const rows=results.map((school,index)=>{
+   const hasAnyGrade=Object.values(g).some(value=>parseWeightedGrade(value)!==null);
+   const rankedResults=results.slice().sort((a,b)=>{
+    if(a.average===null&&b.average!==null)return 1;
+    if(a.average!==null&&b.average===null)return -1;
+    if(a.average!==null&&b.average!==null&&Math.abs(a.average-b.average)>0.000001)return b.average-a.average;
+    return b.coverage-a.coverage;
+   });
+   const visibleResults=hasAnyGrade?rankedResults.slice(0,10):rankedResults;
+   const rows=visibleResults.map((school,index)=>{
     const average=school.average===null?"Moyenne non calculable":school.average.toFixed(2).replace(".",",")+"/20"+(school.bonusPoints>0?" (bonus inclus)":"");
     return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><strong>'+String(index+1)+'. '+escapeHtml(school.name)+'</strong><strong style="white-space:nowrap">'+average+'</strong></div><div class="tiny muted" style="margin-top:3px">'+escapeHtml(school.route)+' · coefficients renseignés : '+Math.round(school.coverage*100)+'% ('+school.usedCoef+'/'+school.totalCoef+')</div></div>';
    }).join("");
-   target.innerHTML='<strong>'+escapeHtml(concoursConfig.title)+'</strong><p class="tiny muted" style="margin:6px 0 0">'+escapeHtml(route||"Les voies d’admission dépendent du règlement de la session.")+'</p><div style="margin-top:14px"><strong>Moyenne pondérée par établissement</strong><p class="tiny muted" style="margin:5px 0 8px">Chaque moyenne utilise les coefficients propres à la voie indiquée. Une moyenne partielle est calculée uniquement sur les notes renseignées ; le taux de couverture permet de voir ce qui manque.</p>'+rows+'</div><p class="tiny muted" style="margin-top:9px">'+escapeHtml(concoursConfig.note)+'</p><p class="tiny muted">Données de coefficients : session 2027. Les moyennes simulées ne sont ni des notes officielles ni des probabilités d’admission ; les épreuves orales et les autres éléments non indiqués ne sont pas inclus.</p>';
+   target.innerHTML='<strong>'+escapeHtml(concoursConfig.title)+'</strong><p class="tiny muted" style="margin:6px 0 0">'+escapeHtml(route||"Les voies d’admission dépendent du règlement de la session.")+'</p><div style="margin-top:14px"><strong>Moyenne pondérée par établissement</strong><p class="tiny muted" style="margin:5px 0 8px">Chaque moyenne utilise les coefficients propres à la voie indiquée. Une moyenne partielle est calculée uniquement sur les notes renseignées ; le taux de couverture permet de voir ce qui manque. Dès que tu saisis des notes, le classement affiche les 10 meilleurs résultats calculés ; sans notes, toutes les voies restent visibles.</p>'+rows+'</div><p class="tiny muted" style="margin-top:9px">'+escapeHtml(concoursConfig.note)+'</p><p class="tiny muted">Données de coefficients : session 2027. Les moyennes simulées ne sont ni des notes officielles ni des probabilités d’admission ; les épreuves orales et les autres éléments non indiqués ne sont pas inclus.</p>';
    return;
   }
   const p=data.schoolProfile||{},g=p.grades||{};
