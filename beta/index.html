@@ -1615,6 +1615,11 @@ button#editDailyObjectives{
 #togglePasswordChange{flex:1 1 190px;min-width:0;white-space:normal;line-height:1.25;padding:10px 12px;font-size:13px;text-align:center}
 #cloudLogout{flex:0 1 auto;white-space:nowrap}
 .curriculum-subject{border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin:8px 0;background:var(--panel)}.curriculum-subject summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}.curriculum-subject summary::-webkit-details-marker{display:none}.curriculum-subject ul{margin:9px 0 2px;padding-left:21px}.curriculum-subject li{margin:5px 0}.curriculum-sources{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px}.curriculum-sources ul{margin:6px 0;padding-left:18px}.curriculum-sources a{overflow-wrap:anywhere}
+
+  #admissionsPathwaysToggle > summary::-webkit-details-marker{display:none}
+  #admissionsPathwaysToggle > summary::marker{content:""}
+  #admissionsPathwaysToggle > summary span:first-child{transform:rotate(0deg)}
+  #admissionsPathwaysToggle:not([open]) > summary span:first-child{transform:rotate(-90deg)}
 </style>
 </head>
 <body>
@@ -1857,7 +1862,7 @@ button#editDailyObjectives{
 /* Démarrage indépendant : build visible même si le script principal rencontre une erreur. */
 (()=>{
   const label=document.getElementById("appBuildLabel");
-  if(label)label.textContent="Version bêta : 1.08.00.01";
+  if(label)label.textContent="Version bêta : 1.08.00.02";
   window.betaShowStartupDiagnostic=(message)=>{
     const portal=document.getElementById("authPortal");
     if(!portal)return;
@@ -3321,8 +3326,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.08.00.01";
-const BETA_BUILD_ID="beta-2026-12-28-33";
+const BETA_VERSION="1.08.00.02";
+const BETA_BUILD_ID="beta-2026-12-28-34";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
