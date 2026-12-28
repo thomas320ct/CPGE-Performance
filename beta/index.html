@@ -3692,8 +3692,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.12.00.00";
-const BETA_BUILD_ID="beta-2026-12-28-47";
+const BETA_VERSION="1.12.00.01";
+const BETA_BUILD_ID="beta-2026-12-28-48";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
@@ -3909,4 +3909,104 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
 })();
 </script>
 <script src="./admissions.js"></script>
+
+<script>
+/* Secours autonome des commandes de mise à jour : délégation au document en phase capture. */
+(()=>{
+  const status=document.getElementById("updateStatus");
+  const setStatus=(message)=>{if(status)status.textContent=message;};
+  const getCurrentBuild=()=>{
+    const source=[...document.scripts].map(s=>s.textContent||"").join("\n");
+    return source.match(/const\\s+BETA_BUILD_ID\\s*=\\s*["']([^"']+)["']/)?.[1]||"";
+  };
+  const getRemote=async()=>{
+    const response=await fetch("./?updateRepair="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache","Pragma":"no-cache"}});
+    if(!response.ok)throw new Error("Le serveur est inaccessible. Vérifie ta connexion puis réessaie.");
+    const html=await response.text();
+    const build=html.match(/const\\s+BETA_BUILD_ID\\s*=\\s*["']([^"']+)["']/)?.[1];
+    const version=html.match(/const\\s+BETA_VERSION\\s*=\\s*["']([^"']+)["']/)?.[1]||"";
+    if(!build)throw new Error("Impossible de lire la version publiée.");
+    return {build,version};
+  };
+  const prepareWorker=async(build)=>{
+    if(!("serviceWorker" in navigator))throw new Error("Les mises à jour ne sont pas prises en charge par ce navigateur.");
+    let reg=await navigator.serviceWorker.getRegistration("./");
+    reg=await navigator.serviceWorker.register("./sw.js?build="+encodeURIComponent(build),{updateViaCache:"none"});
+    await reg.update();
+    if(reg.installing){
+      const worker=reg.installing;
+      await Promise.race([
+        new Promise(resolve=>{
+          if(worker.state!=="installing"){resolve();return;}
+          worker.addEventListener("statechange",()=>{if(worker.state!=="installing")resolve();});
+        }),
+        new Promise(resolve=>setTimeout(resolve,20000))
+      ]);
+    }
+    if(reg.installing)throw new Error("La mise à jour est encore en cours de préparation. Réessaie dans quelques secondes.");
+    return reg;
+  };
+  const announcePending=(version)=>{
+    const notice=document.getElementById("homeUpdateNotice");
+    const title=document.getElementById("homeUpdateNoticeTitle");
+    const message=document.getElementById("homeUpdateNoticeText");
+    const apply=document.getElementById("applyBetaUpdate");
+    if(title)title.textContent="Une mise à jour est disponible";
+    if(message)message.textContent="La version "+(version||"la plus récente")+" est prête. Tu peux l’installer quand tu le souhaites.";
+    if(apply){apply.style.display="inline-flex";apply.disabled=false;}
+    if(notice)notice.style.display="block";
+    setStatus("Mise à jour prête. Appuie sur « Mettre à jour » pour l’installer.");
+  };
+  const check=async(button)=>{
+    const old=button.textContent;
+    button.disabled=true;button.textContent="Vérification…";
+    setStatus("Recherche de la dernière version publiée…");
+    try{
+      const remote=await getRemote();
+      const reg=await prepareWorker(remote.build);
+      if(reg.waiting){announcePending(remote.version);return;}
+      if(reg.installing){setStatus("La version "+remote.version+" est en cours de préparation. Réessaie dans quelques secondes.");return;}
+      if(remote.build!==getCurrentBuild()){setStatus("La version "+remote.version+" est publiée, mais son installation n’est pas encore prête. Réessaie dans quelques secondes.");return;}
+      setStatus("Tu utilises déjà la dernière version ("+remote.version+").");
+    }catch(error){setStatus(error?.message||"Vérification impossible. Réessaie avec Internet.");}
+    finally{button.disabled=false;button.textContent=old;}
+  };
+  const apply=async(button)=>{
+    const buttons=["applyLatestUpdate","applyBetaUpdate"].map(id=>document.getElementById(id)).filter(Boolean);
+    const old=buttons.map(b=>b.textContent);
+    buttons.forEach(b=>{b.disabled=true;b.textContent="Mise à jour…";});
+    setStatus("Préparation de la mise à jour…");
+    try{
+      const remote=await getRemote();
+      const reg=await prepareWorker(remote.build);
+      let worker=reg.waiting;
+      if(worker){
+        const activated=new Promise((resolve,reject)=>{
+          if(worker.state==="activated"){resolve();return;}
+          worker.addEventListener("statechange",()=>{
+            if(worker.state==="activated")resolve();
+            if(worker.state==="redundant")reject(new Error("L’activation a échoué. Réessaie."));
+          });
+        });
+        worker.postMessage({type:"SKIP_WAITING"});
+        await Promise.race([activated,new Promise((_,reject)=>setTimeout(()=>reject(new Error("L’activation prend trop de temps. Réessaie dans quelques instants.")),12000))]);
+        sessionStorage.setItem("ectUpdateCompleted","1");
+        location.reload();
+        return;
+      }
+      if(remote.build!==getCurrentBuild())throw new Error("La nouvelle version est détectée, mais son installation n’est pas encore prête. Appuie sur « Vérifier les mises à jour » dans quelques secondes.");
+      setStatus("Tu utilises déjà la dernière version ("+remote.version+").");
+    }catch(error){setStatus(error?.message||"Impossible d’appliquer la mise à jour. Réessaie avec Internet.");}
+    finally{buttons.forEach((b,i)=>{b.disabled=false;b.textContent=old[i];});}
+  };
+  document.addEventListener("click",event=>{
+    const target=event.target instanceof Element?event.target.closest("#checkUpdate,#applyLatestUpdate,#applyBetaUpdate"):null;
+    if(!target)return;
+    event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+    if(target.id==="checkUpdate")check(target);
+    else apply(target);
+  },true);
+})();
+</script>
+
 </body></html>
