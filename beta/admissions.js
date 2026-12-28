@@ -124,7 +124,7 @@
       title:"Licence Économie-Gestion",
       intro:"Les poursuites d’études les plus naturelles concernent l’économie, la gestion, la finance, la comptabilité et le management. Les admissions en école de management sont des possibilités complémentaires, sélectives et soumises aux critères de chaque école.",
       l2:[
-        {title:"Poursuite en L3 Économie-Gestion ou parcours spécialisé",detail:"Candidature en troisième année selon les résultats, les enseignements suivis et les capacités d’accueil de l’université.",url:links.monmaster},
+        {title:"Poursuite en L3 Économie-Gestion ou parcours spécialisé",detail:"Candidature en troisième année selon les résultats, les enseignements suivis et les capacités d’accueil de l’université."},
         {title:"IAE — accès en L3 Gestion",detail:"Certains IAE recrutent en L3 après un Bac+2 compatible, sur dossier et parfois avec le Score IAE Message.",url:links.iae},
         {title:"Admissions sur titre Bac+2 — écoles de management",detail:"Quelques écoles proposent une entrée après Bac+2. Vérifier l’éligibilité de la licence, les épreuves et le niveau demandé.",url:links.ecricomeAST}
       ],
@@ -150,18 +150,18 @@
       title:"Licence Droit",
       intro:"La poursuite la plus naturelle est le master en droit, dans une spécialité cohérente avec le parcours. Les écoles de commerce ne constituent pas le débouché standard de cette licence.",
       l2:[
-        {title:"Poursuite en L3 Droit",detail:"Candidature en troisième année, éventuellement dans un parcours spécialisé (droit privé, public, affaires…), selon les résultats et les capacités d’accueil.",url:links.monmaster}
+        {title:"Poursuite en L3 Droit",detail:"Candidature en troisième année, éventuellement dans un parcours spécialisé (droit privé, public, affaires…), selon les résultats et les capacités d’accueil."}
       ],
       l3:[
         {title:"Masters de droit",detail:"Masters en droit privé, public, des affaires, social, fiscal, pénal ou autres spécialités selon les acquis et les prérequis.",url:links.monmaster},
-        {title:"IEJ et préparation aux concours juridiques",detail:"Selon le projet : préparation aux concours et examens juridiques, avec des conditions propres à chaque profession.",url:links.monmaster}
+        {title:"IEJ et préparation aux concours juridiques",detail:"Selon le projet : préparation aux concours et examens juridiques, avec des conditions propres à chaque profession."}
       ]
     },
     "MATH": {
       title:"Licence Mathématiques",
       intro:"Les poursuites naturelles sont les masters de mathématiques, mathématiques appliquées, statistiques et modélisation. Les parcours en actuariat, data ou finance quantitative exigent un socle quantitatif solide.",
       l2:[
-        {title:"Poursuite en L3 Mathématiques ou Mathématiques appliquées",detail:"Choix du parcours selon les résultats en analyse, algèbre, probabilités et informatique.",url:links.monmaster},
+        {title:"Poursuite en L3 Mathématiques ou Mathématiques appliquées",detail:"Choix du parcours selon les résultats en analyse, algèbre, probabilités et informatique."},
         {title:"Parcours renforcé en statistiques ou informatique",detail:"Candidature possible selon les enseignements validés et les prérequis de l’établissement.",url:links.monmaster}
       ],
       l3:[
@@ -174,7 +174,7 @@
       title:"Licence Informatique",
       intro:"Les poursuites les plus cohérentes sont les masters informatiques et les spécialisations techniques. Le choix dépend des projets réalisés, des compétences de programmation et des enseignements validés.",
       l2:[
-        {title:"Poursuite en L3 Informatique",detail:"Parcours possibles en développement, systèmes, réseaux, données ou informatique fondamentale selon l’université.",url:links.monmaster},
+        {title:"Poursuite en L3 Informatique",detail:"Parcours possibles en développement, systèmes, réseaux, données ou informatique fondamentale selon l’université."},
         {title:"Parcours professionnalisant en informatique",detail:"Licence professionnelle ou formation spécialisée possible selon le projet et les conditions d’admission.",url:links.monmaster}
       ],
       l3:[
@@ -186,7 +186,7 @@
       title:"Licence Lettres / Sciences humaines",
       intro:"Les débouchés dépendent fortement de la discipline exacte : lettres, histoire, géographie, philosophie, sociologie ou autre. Il faut éviter de mélanger des masters qui n’ont pas les mêmes prérequis.",
       l2:[
-        {title:"Poursuite en L3 dans la discipline",detail:"Poursuite dans la mention ou candidature vers un parcours proche, selon les enseignements et les capacités d’accueil.",url:links.monmaster}
+        {title:"Poursuite en L3 dans la discipline",detail:"Poursuite dans la mention ou candidature vers un parcours proche, selon les enseignements et les capacités d’accueil."}
       ],
       l3:[
         {title:"Masters disciplinaires",detail:"Masters de lettres, histoire, géographie, philosophie ou sciences sociales selon la mention et le dossier.",url:links.monmaster},
@@ -207,7 +207,7 @@
     return '<section class="card" id="admissionsPathwaysCard" style="margin-top:14px"><h2>🎓 Concours et poursuites d’études</h2><p class="tiny muted">Cet espace affiche les voies correspondant à ton parcours. Les conditions définitives restent celles des règlements officiels de chaque session.</p><div id="admissionsPathwaysContent"></div></section>';
   }
   function linkItem(item){
-    return '<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>'+esc(item.title)+'</strong><p class="tiny muted" style="margin:5px 0 7px">'+esc(item.detail)+'</p><a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:750;color:var(--blue)">Consulter les conditions officielles ↗</a></div>';
+    return '<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>'+esc(item.title)+'</strong><p class="tiny muted" style="margin:5px 0 7px">'+esc(item.detail)+'</p>'+(item.url?'<a href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:750;color:var(--blue)">Consulter les conditions officielles ↗</a>':"")+"</div>";
   }
   function resolvePath(category, track){
     if(category==="LICENCE"){
