@@ -2689,8 +2689,75 @@ function refreshWeightedAverage(root,gradeSelector,weightSelector,outputSelector
  if(output)output.textContent=average===null?"Renseigne au moins une note et un coefficient valide.":"Moyenne pondérée indicative : "+average.toFixed(2).replace(".",",")+"/20";
  return average;
 }
+
+function schoolConcoursConfig(){
+ const category=String(data.academicCategory||"");
+ const track=String(currentAcademicClass()||"");
+ if(category!=="CPGE")return null;
+ const ecricome=(route)=>[
+  {name:"EM Strasbourg",route:route,coeffs:{"Dossier académique ECRICOME":6,"Test logique ECRICOME":0,"Test anglais ECRICOME":6}},
+  {name:"KEDGE",route:route,coeffs:{"Dossier académique ECRICOME":4,"Test logique ECRICOME":5,"Test anglais ECRICOME":3}},
+  {name:"MBS",route:route,coeffs:{"Dossier académique ECRICOME":6,"Test logique ECRICOME":0,"Test anglais ECRICOME":6}},
+  {name:"NEOMA",route:route,coeffs:{"Dossier académique ECRICOME":7,"Test logique ECRICOME":5,"Test anglais ECRICOME":4}},
+  {name:"Rennes SB",route:route,coeffs:{"Dossier académique ECRICOME":6,"Test logique ECRICOME":0,"Test anglais ECRICOME":6}}
+ ];
+ const edhec={name:"EDHEC",route:"Concours Pré-Master",coeffs:{"Épreuve au choix EDHEC":5,"Synthèse EDHEC":4,"LVA EDHEC":3}};
+ if(/^D1-/.test(track)){
+  return {title:"Voies accessibles après D1",subjects:["Dossier académique ECRICOME","Test logique ECRICOME","Test anglais ECRICOME","Économie ENS Rennes","Droit civil ENS Rennes","Option ENS Rennes","Langue ENS Rennes","Épreuve au choix EDHEC","Synthèse EDHEC","LVA EDHEC"],note:"Pour ECRICOME, les tests sont normalement des scores standardisés et non des notes sur 20. Les équivalents /20 saisis ici servent uniquement à produire une simulation indicative ; ils ne reproduisent pas le calcul officiel.",schools:[
+   {name:"ENS Rennes",route:"Concours Droit-Économie",coeffs:{"Économie ENS Rennes":4,"Droit civil ENS Rennes":4,"Option ENS Rennes":4,"Langue ENS Rennes":3}},
+   edhec,
+   ...ecricome("ECRICOME D1/D2")
+  ]};
+ }
+ if(/^D2-/.test(track)){
+  return {title:"Voies accessibles après D2",subjects:["Dossier académique ECRICOME","Test logique ECRICOME","Test anglais ECRICOME","Microéconomie ENS","Mathématiques et statistiques ENS","Option économie/gestion ENS","Macroéconomie ENS","Épreuve au choix EDHEC","Synthèse EDHEC","LVA EDHEC"],note:"Pour ECRICOME, les tests sont normalement des scores standardisés et non des notes sur 20. Les équivalents /20 saisis ici servent uniquement à produire une simulation indicative ; ils ne reproduisent pas le calcul officiel.",schools:[
+   {name:"ENS Paris-Saclay",route:"Concours Économie-Gestion option I",coeffs:{"Microéconomie ENS":4,"Mathématiques et statistiques ENS":4,"Option économie/gestion ENS":2,"Macroéconomie ENS":2}},
+   {name:"ENSAI",route:"Concours D2",coeffs:{"Microéconomie ENS":4,"Mathématiques et statistiques ENS":6,"Macroéconomie ENS":2}},
+   edhec,
+   ...ecricome("ECRICOME D1/D2")
+  ]};
+ }
+ if(/^A-L/.test(track)){
+  return {title:"Top 10 indicatif des écoles de management accessibles après A/L",subjects:["Étude et synthèse de textes BCE","LVA BCE","LVB BCE","Dissertation littéraire/philosophique BCE","Histoire ou géographie BCE","Moyenne ENS","Composition française ECRICOME","Composition philosophie ECRICOME","Composition histoire ECRICOME","Langue ancienne/géographie ECRICOME","Commentaire langue étrangère ECRICOME"],note:"Les coefficients BCE et ECRICOME sont ceux de la session 2027. Pour les écoles BCE, la note moyenne ENS est saisie séparément ; les écoles ECRICOME utilisent les notes de la BEL. Les oraux ne sont pas inclus.",schools:[
+   {name:"HEC Paris",route:"BCE — BEL",coeffs:{"Étude et synthèse de textes BCE":3,"LVA BCE":4,"LVB BCE":3,"Dissertation littéraire/philosophique BCE":6,"Histoire ou géographie BCE":6,"Moyenne ENS":8}},
+   {name:"ESSEC",route:"BCE — BEL",coeffs:{"Étude et synthèse de textes BCE":4,"LVA BCE":4,"LVB BCE":2,"Dissertation littéraire/philosophique BCE":5,"Histoire ou géographie BCE":3,"Moyenne ENS":12}},
+   {name:"ESCP",route:"BCE — BEL",coeffs:{"Étude et synthèse de textes BCE":4,"LVA BCE":5,"LVB BCE":3,"Dissertation littéraire/philosophique BCE":4,"Histoire ou géographie BCE":4,"Moyenne ENS":10}},
+   {name:"EDHEC",route:"BCE — BEL",coeffs:{"Étude et synthèse de textes BCE":3,"LVA BCE":5,"LVB BCE":2,"Dissertation littéraire/philosophique BCE":5,"Histoire ou géographie BCE":3,"Moyenne ENS":12}},
+   {name:"emlyon",route:"BCE — BEL",coeffs:{"Étude et synthèse de textes BCE":4,"LVA BCE":4,"LVB BCE":4,"Dissertation littéraire/philosophique BCE":4,"Histoire ou géographie BCE":3,"Moyenne ENS":11}},
+   {name:"Audencia",route:"BCE — BEL",coeffs:{"Étude et synthèse de textes BCE":7,"LVA BCE":8,"LVB BCE":5,"Moyenne ENS":10}},
+   {name:"Grenoble EM (GEM)",route:"BCE — BEL",coeffs:{"Étude et synthèse de textes BCE":8,"LVA BCE":8,"LVB BCE":5,"Moyenne ENS":9}},
+   {name:"SKEMA",route:"BCE — BEL",coeffs:{"Étude et synthèse de textes BCE":8,"LVA BCE":8,"LVB BCE":5,"Moyenne ENS":9}},
+   {name:"KEDGE",route:"ECRICOME Littéraires — BEL",coeffs:{"Composition française ECRICOME":6,"Composition philosophie ECRICOME":6,"Composition histoire ECRICOME":6,"Langue ancienne/géographie ECRICOME":7,"Commentaire langue étrangère ECRICOME":5}},
+   {name:"NEOMA",route:"ECRICOME Littéraires — BEL",coeffs:{"Composition française ECRICOME":8,"Composition philosophie ECRICOME":6,"Composition histoire ECRICOME":5,"Langue ancienne/géographie ECRICOME":6,"Commentaire langue étrangère ECRICOME":5}}
+  ]};
+ }
+ if(/^BL/.test(track)){
+  return {title:"Top 10 indicatif des écoles de management accessibles après B/L",subjects:["LVA BCE","LVB BCE","Mathématiques BCE","Sciences sociales BCE","Dissertation littéraire BCE","Dissertation philosophique BCE","Histoire BCE","Composition française ECRICOME","Composition philosophie ECRICOME","Histoire contemporaine ECRICOME","Mathématiques ECRICOME","Sciences sociales ECRICOME"],note:"Les coefficients BCE et ECRICOME sont ceux de la session 2027. Les notes ECRICOME proviennent de la banque BL-SES ; les oraux ne sont pas inclus.",schools:[
+   {name:"HEC Paris",route:"BCE — B/L",coeffs:{"LVA BCE":4,"LVB BCE":3,"Mathématiques BCE":5,"Sciences sociales BCE":6,"Dissertation littéraire BCE":4,"Dissertation philosophique BCE":4,"Histoire BCE":4}},
+   {name:"ESSEC",route:"BCE — B/L",coeffs:{"LVA BCE":4,"LVB BCE":2,"Mathématiques BCE":4,"Sciences sociales BCE":4,"Dissertation littéraire BCE":6,"Dissertation philosophique BCE":4,"Histoire BCE":6}},
+   {name:"ESCP",route:"BCE — B/L",coeffs:{"LVA BCE":4,"LVB BCE":3,"Mathématiques BCE":4,"Sciences sociales BCE":4,"Dissertation littéraire BCE":5,"Dissertation philosophique BCE":5,"Histoire BCE":5}},
+   {name:"EDHEC",route:"BCE — B/L",coeffs:{"LVA BCE":5,"LVB BCE":2,"Mathématiques BCE":5,"Sciences sociales BCE":5,"Dissertation littéraire BCE":4,"Dissertation philosophique BCE":4,"Histoire BCE":5}},
+   {name:"emlyon",route:"BCE — B/L",coeffs:{"LVA BCE":4,"LVB BCE":2,"Mathématiques BCE":5,"Sciences sociales BCE":4,"Dissertation littéraire BCE":5,"Dissertation philosophique BCE":5,"Histoire BCE":5}},
+   {name:"Audencia",route:"BCE — B/L",coeffs:{"LVA BCE":6,"LVB BCE":3,"Mathématiques BCE":5,"Sciences sociales BCE":5,"Dissertation littéraire BCE":4,"Dissertation philosophique BCE":4,"Histoire BCE":3}},
+   {name:"Grenoble EM (GEM)",route:"BCE — B/L",coeffs:{"LVA BCE":6,"LVB BCE":3,"Mathématiques BCE":4,"Sciences sociales BCE":5,"Dissertation littéraire BCE":4,"Dissertation philosophique BCE":4,"Histoire BCE":4}},
+   {name:"SKEMA",route:"BCE — B/L",coeffs:{"LVA BCE":6,"LVB BCE":3,"Mathématiques BCE":4,"Sciences sociales BCE":3,"Dissertation littéraire BCE":5,"Dissertation philosophique BCE":5,"Histoire BCE":4}},
+   {name:"KEDGE",route:"ECRICOME Littéraires — BL-SES",coeffs:{"Composition française ECRICOME":7,"Composition philosophie ECRICOME":5,"Histoire contemporaine ECRICOME":5,"Mathématiques ECRICOME":7,"Sciences sociales ECRICOME":6}},
+   {name:"NEOMA",route:"ECRICOME Littéraires — BL-SES",coeffs:{"Composition française ECRICOME":7,"Composition philosophie ECRICOME":5,"Histoire contemporaine ECRICOME":4,"Mathématiques ECRICOME":7,"Sciences sociales ECRICOME":7}}
+  ]};
+ }
+ if(/^(MP|MPI|PC|PSI|PT|BCPST|TB|TPC|TSI|ATS-SCI)/.test(track)){
+  const schools=ecricome("ECRICOME Scientifiques");
+  const edhecEligible=/^(MP|MPI|PC|PSI|PT|BCPST|TSI)$/.test(track);
+  if(edhecEligible)schools.splice(0,0,edhec);
+  return {title:"Écoles de management accessibles par les concours scientifiques",subjects:["Dossier académique ECRICOME","Test logique ECRICOME","Test anglais ECRICOME"].concat(edhecEligible?["Épreuve au choix EDHEC","Synthèse EDHEC","LVA EDHEC"]:[]),note:"Le concours ECRICOME Scientifiques ouvre cinq écoles. L’EDHEC Pré-Master est ajouté uniquement pour les filières explicitement éligibles. Pour ECRICOME, les tests sont des scores standardisés : les équivalents /20 saisis servent à une simulation indicative, pas à reproduire la note officielle.",schools:schools};
+ }
+ return null;
+}
+
 function schoolSubjectsForTrack(){
  const track=currentAcademicClass();
+ const concoursConfig=schoolConcoursConfig();
+ if(concoursConfig)return concoursConfig.subjects;
  if(data.academicCategory==="BUT"){
   if(/-(GEA|GACO|GEMA)$/.test(track))return ["Comptabilité","Finance","Contrôle de gestion","Marketing","Management","Droit","Économie","Anglais"];
   if(/-TC$/.test(track))return ["Marketing","Négociation","Vente","Commerce international","Économie","Droit","Anglais","Communication"];
@@ -2772,7 +2839,9 @@ function renderSchoolTools(){
   let weightedOutput=$("#"+weightedOutputId);
   if(!isBceTrack){
    if(!weightedOutput){weightedOutput=document.createElement("p");weightedOutput.id=weightedOutputId;weightedOutput.className="tiny muted";weightedOutput.style.gridColumn="1 / -1";subjectBox.appendChild(weightedOutput);}
+   const concoursConfig=schoolConcoursConfig();
    const refreshSimpleAverage=()=>{
+    if(concoursConfig){weightedOutput.textContent="Les moyennes pondérées propres à chaque concours et établissement sont affichées dans le classement ci-dessous.";return;}
     const values=[...subjectBox.querySelectorAll("[data-school-grade]")].map(el=>parseWeightedGrade(el.value)).filter(v=>v!==null);
     const average=values.length?values.reduce((sum,v)=>sum+v,0)/values.length:null;
     weightedOutput.textContent=average===null?"Renseigne au moins une note pour calculer la moyenne simple.":"Moyenne simple indicative : "+average.toFixed(2).replace(".",",")+"/20 · aucun coefficient personnel ni barème officiel commun aux admissions parallèles.";
@@ -2900,6 +2969,27 @@ function renderSchoolAdmissionEstimate(){
    route="TB : concours Agro-Véto et ECRICOME Scientifiques. Les concours d’ingénieurs généralistes ne sont pas ajoutés sans confirmation de l’éligibilité TB dans leur règlement.";
   }else if(isLiteraryBceTrack){
    route="Les CPGE littéraires peuvent viser des écoles de management par les voies adaptées à leur filière. Aucune estimation d’admission n’est calculée : les épreuves et coefficients diffèrent de la voie ECT/ECG.";
+  }
+  const concoursConfig=schoolConcoursConfig();
+  if(concoursConfig){
+   const p=data.schoolProfile||{},g=p.grades||{};
+   const results=concoursConfig.schools.map(school=>{
+    let points=0,usedCoef=0,totalCoef=0,used=[];
+    Object.entries(school.coeffs).forEach(([key,coef])=>{
+     totalCoef+=coef;
+     if(!coef)return;
+     const grade=parseWeightedGrade(g[key]);
+     if(grade!==null){points+=grade*coef;usedCoef+=coef;used.push(key);}
+    });
+    return {...school,average:usedCoef?points/usedCoef:null,coverage:totalCoef?usedCoef/totalCoef:0,usedCoef,totalCoef,used};
+   });
+   const rows=results.map((school,index)=>{
+    const average=school.average===null?"Moyenne non calculable":school.average.toFixed(2).replace(".",",")+"/20";
+    const coverage=Math.round(school.coverage*100);
+    return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><strong>'+String(index+1)+'. '+escapeHtml(school.name)+'</strong><strong style="white-space:nowrap">'+average+'</strong></div><div class="tiny muted" style="margin-top:3px">'+escapeHtml(school.route)+' · coefficients renseignés : '+coverage+'% ('+school.usedCoef+'/'+school.totalCoef+')</div></div>';
+   }).join("");
+   target.innerHTML='<strong>'+escapeHtml(concoursConfig.title)+'</strong><p class="tiny muted" style="margin:6px 0 0">'+escapeHtml(route||"Les voies d’admission dépendent du règlement de la session.")+'</p><div style="margin-top:14px"><strong>Moyenne pondérée par établissement</strong><p class="tiny muted" style="margin:5px 0 8px">Chaque moyenne utilise les coefficients propres à la voie indiquée. Une moyenne partielle est calculée uniquement sur les notes renseignées ; le taux de couverture permet de voir ce qui manque.</p>'+rows+'</div><p class="tiny muted" style="margin-top:9px">'+escapeHtml(concoursConfig.note)+'</p><p class="tiny muted">Données de coefficients : session 2027. Les moyennes simulées ne sont ni des notes officielles ni des probabilités d’admission ; les épreuves orales et les autres éléments non indiqués ne sont pas inclus.</p>';
+   return;
   }
   const p=data.schoolProfile||{},g=p.grades||{};
   const subjects=schoolSubjectsForTrack();
@@ -3707,8 +3797,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.14.00.00";
-const BETA_BUILD_ID="beta-2026-12-28-51";
+const BETA_VERSION="1.15.00.00";
+const BETA_BUILD_ID="beta-2026-12-28-52";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
