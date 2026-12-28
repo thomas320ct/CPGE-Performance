@@ -2722,7 +2722,7 @@ function scienceConcoursConfig(track){
 
  const tsiCSKeys=["Mathématiques 1 Centrale TSI","Mathématiques 2 Centrale TSI","Physique-Chimie 1 Centrale TSI","Physique-Chimie 2 Centrale TSI","S2I Centrale TSI","Rédaction Centrale TSI","LVA Centrale TSI"];
  const tsiCSNames=["Concours commun Centrale-Supélec","CC Arts et Métiers","Concours commun Mines-Ponts TSI","ESIX Normandie","ISMANS CESI","Concours Mines-Télécom","EPF / ESTP"];
- const tsiCSW=[[14,14,12,12,20,17,11],[5,4,3,3,6,5,3],[15,15,10,10,20,20,10],[15,15,15,15,15,10,15],[5,3,4,4,6,5,3],[10,10,10,10,20,20,20],[18,14,18,18,18,9,9]];
+ const tsiCSW=[[14,14,12,12,20,17,11],[5,4,3,3,6,5,3],[15,15,10,10,22,23,10],[15,15,15,15,15,10,15],[5,3,4,4,6,5,3],[10,10,10,10,20,20,20],[18,14,18,18,18,9,9]];
 
  const csMPKeys=["Mathématiques 1 Centrale","Rédaction Centrale","Physique-Chimie 1 Centrale","Option S2I ou Informatique Centrale","Physique-Chimie 2 Centrale","LVA Centrale","Mathématiques 2 Centrale"];
  const csMPIKeys=["Mathématiques 1 Centrale","Rédaction Centrale","Physique-Chimie 1 Centrale","Informatique Centrale","Physique-Chimie 2 Centrale","LVA Centrale","Mathématiques 2 Centrale"];
@@ -2768,7 +2768,7 @@ function scienceConcoursConfig(track){
   make("Concours commun Centrale-Supélec","Centrale-Supélec — écrits 2027",csPSIKeys,[15,17,15,12,15,11,15],[]),
  make("Concours commun Mines-Ponts — 10 écoles","Coefficients communs Mines-Ponts 2027",["Mathématiques 1 Mines-Ponts","Mathématiques 2 Mines-Ponts","Physique 1 Mines-Ponts","Physique 2 Mines-Ponts","Chimie Mines-Ponts","SI PSI Mines-Ponts","Informatique commune Mines-Ponts","Français-Philosophie","LVA"],[4,3,3,4,2,4,2,5,3],[])
  ],common+" Pour EEIGM, la LVB est obligatoire et compte avec son coefficient complet.");
- if(t==="TSI")return config("TSI",[...new Set([...tsi,...tsiCSKeys])],[...schools(tsiNames,tsiW,tsi,"Banque CCINP 2027"),...schools(tsiCSNames,tsiCSW,tsiCSKeys,"Concours Centrale-Supélec TSI 2027",[])],common+" Les coefficients CCINP sont individualisés par établissement ; les concours Centrale-Supélec TSI sont calculés selon leur tableau officiel. La note de rédaction correspond à la dissertation pour les concours où le règlement le précise.");
+ if(t==="TSI")return config("TSI",[...new Set([...tsi,...tsiCSKeys])],[...schools(tsiNames,tsiW,tsi,"Banque CCINP 2027"),...schools(tsiCSNames,tsiCSW,tsiCSKeys,"Concours Centrale-Supélec TSI 2027",[])],common+" Les coefficients CCINP sont individualisés par établissement ; les concours Centrale-Supélec TSI sont calculés selon leur tableau officiel. La note de rédaction correspond à la dissertation pour les concours où le règlement le précise. Pour Mines-Ponts TSI, les coefficients complémentaires de rédaction (+3) et de S2I (+2) sont intégrés.");
  if(t==="TPC")return config("TPC",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[
  make("Écoles du concours CCINP","CCINP TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","Informatique","LVA","LVB","Modélisation"],[10,12,12,9,4,4,2,7]),
  make("Groupe INSA","Groupe INSA TPC 2027",["Mathématiques","Physique","Chimie","Français-Philosophie","LVA"],[6,4,5,2.5,2.5],[])
@@ -2904,7 +2904,7 @@ function renderSchoolTools(){
  }
  const schoolPlanner=$("#schoolPlannerCard");
  const isBceTrack=["ECT1","ECT2","ECG1","ECG2"].includes(track);
- const isSpecializedCpge=category==="CPGE"&&/^(MP|MPI|PC|PSI|PT|TSI|BCPST|TB|TPC)[12]?$/.test(track);
+ const isSpecializedCpge=category==="CPGE"&&(/^(MP|MPI|PC|PSI|PT|TSI|BCPST|TB|TPC)[12]?$/.test(track)||track==="ATS-SCI");
  if(schoolPlanner)schoolPlanner.classList.remove("hidden");
  schoolDataInit();
  const mockWrap=$("#schoolMock")?.parentElement;
