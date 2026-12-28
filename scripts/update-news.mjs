@@ -101,11 +101,16 @@ const pick = (language, category = null, count = 1) => unique
   .filter(a => a.language === language && (!category || a.category === category) && relevance(a) >= 2)
   .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt) || relevance(b) - relevance(a))
   .slice(0, count);
+const englishRelevant = pick("en", null, 2);
+const englishFallback = unique.filter(a => a.language === "en" && !englishRelevant.some(x => x.id === a.id))
+  .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
+  .slice(0, Math.max(0, 2 - englishRelevant.length));
+const englishSelection = [...englishRelevant, ...englishFallback];
 let selected = [
   ...pick("fr", "Économie", 1),
   ...pick("fr", "Politique", 1),
   ...pick("fr", "International", 1),
-  ...pick("en", null, 1),
+  ...englishSelection,
   ...pick("es", null, 1),
   ...pick("de", null, 1),
   ...pick("it", null, 1),
@@ -114,6 +119,7 @@ let selected = [
 ];
 selected = [...new Map(selected.map(a => [a.id, a])).values()]
   .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+if (selected.filter(article => article.language === "en").length < 2) throw new Error("Fewer than two English news articles were retrieved; refusing to publish an incomplete daily selection.");
 if (!selected.length) throw new Error("No relevant economic or political articles were retrieved; refusing to overwrite the previous daily file.");
 const date = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const output = { date, updatedAt: new Date().toISOString(), articles: selected, sources: [...new Set(selected.map(a => a.source))], feedErrors: results.filter(r => r.status === "rejected").length };
