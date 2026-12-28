@@ -2901,7 +2901,15 @@ function renderSchoolAdmissionEstimate(){
   }else if(isLiteraryBceTrack){
    route="Les CPGE littéraires peuvent viser des écoles de management par les voies adaptées à leur filière. Aucune estimation d’admission n’est calculée : les épreuves et coefficients diffèrent de la voie ECT/ECG.";
   }
-  const p=data.schoolProfile||{};
+  const p=data.schoolProfile||{},g=p.grades||{};
+  const subjects=schoolSubjectsForTrack();
+  const writtenGrades=subjects.map(subject=>{
+   const key=subject==="LVB"?"LVB":subject;
+   const raw=g[key];
+   return raw===undefined||raw===null||raw===""?null:Number(raw);
+  }).filter(value=>value!==null&&Number.isFinite(value)&&value>=0&&value<=20);
+  const writtenAverage=writtenGrades.length?writtenGrades.reduce((sum,value)=>sum+value,0)/writtenGrades.length:null;
+  const writtenAverageLabel=writtenAverage===null?"Moyenne des écrits non calculable":"Moyenne des écrits : "+writtenAverage.toFixed(2).replace(".",",")+"/20 (moyenne simple indicative)";
   const fitBySchool={"HEC Paris":[10,10,5,10,9],"ESSEC":[9,10,9,10,9],"ESCP":[10,10,7,10,9],"EDHEC":[9,10,8,9,9],"emlyon":[9,9,8,9,9],"SKEMA":[8,8,10,10,8],"Audencia":[8,9,9,9,9],"Grenoble EM (GEM)":[8,8,9,9,9],"NEOMA":[8,9,9,9,9],"KEDGE":[7,8,9,8,9]};
   const importance=schoolCriteria.map(([name])=>Math.max(1,Math.min(10,Number(p.criteriaImportance?.[name])||5)));
   const total=importance.reduce((a,b)=>a+b,0)||1;
@@ -2910,7 +2918,7 @@ function renderSchoolAdmissionEstimate(){
    const criteriaScore=ratings.reduce((sum,r,i)=>sum+r*importance[i],0)/(total*10)*100;
    return {name,score:Math.round(criteriaScore)};
   }).sort((a,b)=>b.score-a.score);
-  const rows=ranked.map((x,i)=>'<div style="padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px"><strong>'+String(i+1)+'. '+escapeHtml(x.name)+'</strong><strong>'+x.score+'% compatible</strong></div>').join("");
+  const rows=ranked.map((x,i)=>'<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><strong>'+String(i+1)+'. '+escapeHtml(x.name)+'</strong><strong>'+x.score+'% compatible</strong></div><div class="tiny muted" style="margin-top:4px">'+escapeHtml(writtenAverageLabel)+'</div></div>').join("");
   target.innerHTML='<strong>Voies d’admission à connaître</strong><p class="tiny muted" style="margin:6px 0 0">'+escapeHtml(route||"Les voies d’admission dépendent du diplôme validé et du règlement de chaque école.")+'</p><div style="margin-top:14px"><strong>Compatibilité avec les écoles</strong><p class="tiny muted" style="margin:5px 0 8px">Comparaison indicative fondée sur l’importance que tu accordes à tes critères. Tes domaines d’intérêt servent à préciser ton projet, mais ne sont pas utilisés pour fabriquer un score d’affinité arbitraire avec chaque école.</p>'+rows+'</div><p class="tiny muted" style="margin-top:9px">Les admissions parallèles dépendent du diplôme exact, de l’année validée, des tests, du dossier et des entretiens. Toutes les écoles de ce comparatif ne sont pas nécessairement accessibles par la même voie à chaque filière : vérifie les règlements de la session.</p>';
   return;
  }
@@ -3699,8 +3707,8 @@ async function applyPendingBetaUpdate(){
   }
 }
 // Identifiant de build indépendant du service worker : détecte aussi les mises à jour HTML/JS seules.
-const BETA_VERSION="1.13.00.00";
-const BETA_BUILD_ID="beta-2026-12-28-50";
+const BETA_VERSION="1.14.00.00";
+const BETA_BUILD_ID="beta-2026-12-28-51";
 const appBuildLabel=document.getElementById("appBuildLabel");
 if(appBuildLabel)appBuildLabel.textContent="Version bêta : "+BETA_VERSION;
 const previousBetaBuild=localStorage.getItem("ectBetaBuildId");
