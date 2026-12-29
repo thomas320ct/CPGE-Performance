@@ -2266,7 +2266,7 @@ activateSettingsTab("school");
 const colorThemePicker=$("#colorThemeSelect");if(colorThemePicker){colorThemePicker.value=availableColorThemes.includes(data.colorTheme)?data.colorTheme:"blue";colorThemePicker.addEventListener("change",()=>applyColorTheme(colorThemePicker.value,true))}document.querySelectorAll("[data-theme-choice]").forEach(button=>button.addEventListener("click",()=>applyColorTheme(button.dataset.themeChoice,true)));
 
 
-const schoolNames=["HEC Paris","ESSEC","ESCP","EDHEC","emlyon","SKEMA","Audencia","Grenoble EM (GEM)","NEOMA","KEDGE"];
+const schoolNames=["HEC Paris","ESSEC","ESCP","EDHEC","emlyon","SKEMA","Audencia","Grenoble EM (GEM)","NEOMA","KEDGE","BSB","Clermont School of Business","Excelia","ICN Business School","INSEEC Grande École","IMT-BS","ISC Paris","SCBS","TBS Education","EM Strasbourg","MBS","Rennes School of Business"];
 const schoolCriteria=[
 ["Réputation et excellence académique","Prestige, classements et reconnaissance du diplôme."],
 ["Débouchés, salaires et réseau","Insertion professionnelle, rémunération et force du réseau des diplômés."],
@@ -2408,37 +2408,65 @@ function renderSchoolAdmissionEstimate(){
  const val=k=>g[k]===undefined||g[k]===null||g[k]===""?null:Number(g[k]);
  const avg=keys=>{const xs=keys.map(val).filter(v=>v!==null&&Number.isFinite(v));return xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null};
  const subjectLvb=lvbSubjectName(data.lvb);
- const grades={maths:val("Mathématiques"),management:val("Management"),eco:avg(["Économie","Droit"]),lva:val("Anglais"),lvb:subjectLvb?val(subjectLvb):val("LVB"),culture:avg(["Culture générale","Philosophie"]),synth:val("Synthèse BCE"),resume:val("Résumé ECRICOME")};
- const schools=[
-  {name:"HEC Paris",route:"BCE",c:[3,0,4,2,4,6,5,6]},
-  {name:"ESSEC",route:"BCE",c:[3,0,4,2,4,5,6,6]},
-  {name:"ESCP",route:"BCE",c:[4,0,5,3,4,5,4,5]},
-  {name:"EDHEC",route:"BCE",c:[3,0,4,2,4,5,6,6]},
-  {name:"emlyon",route:"BCE",c:[3,0,4,2,4,5,6,6]},
-  {name:"SKEMA",route:"BCE",c:[2,0,2,2,3,6,7,8]},
-  {name:"Audencia",route:"BCE",c:[2,0,3,2,5,4,6,8]},
-  {name:"Grenoble EM (GEM)",route:"BCE",c:[3,0,3,2,4,5,5,8]},
-  {name:"NEOMA",route:"ECRICOME",c:[0,2,3,2,5,7,6,7]},
-  {name:"KEDGE",route:"ECRICOME",c:[0,2,3,2,4,8,6,7]}
- ];
+ const grades={maths:val("Mathématiques"),management:val("Management"),eco:avg(["Économie","Droit"]),lva:val("Anglais"),lvb:val(subjectLvb)??val("LVB"),culture:avg(["Culture générale","Philosophie"]),synth:val("Synthèse BCE"),resume:val("Résumé ECRICOME")};
  const exam=[grades.synth,grades.resume,grades.lva,grades.lvb,grades.culture,grades.maths,grades.eco,grades.management];
- const names=["Synthèse","Résumé","Anglais (LVA)","LVB","Culture générale","Mathématiques","Économie-Droit","Management"];
- const results=schools.map(s=>{
-  let pts=0,coef=0,used=[];
-  s.c.forEach((c,i)=>{if(c&&exam[i]!==null&&Number.isFinite(exam[i])){pts+=exam[i]*c;coef+=c;used.push(names[i])}});
-  return {...s,score:coef?pts/coef:null,coverage:coef/30,used};
+ const names=["Synthèse BCE","Résumé","LVA","LVB","Culture générale","Mathématiques","Économie-Droit","Management"];
+ // Coefficients officiels BCE 2027, voie technologique. Ordre identique à exam.
+ const bceSchools=[
+  {name:"Audencia",c:[2,0,3,2,5,4,6,8]},
+  {name:"BSB",c:[0,3,4,3,5,3,5,7]},
+  {name:"Clermont School of Business",c:[0,3,2,2,4,3,6,10]},
+  {name:"EDHEC",c:[3,0,4,2,4,5,6,6]},
+  {name:"emlyon",c:[3,0,4,2,4,5,6,6]},
+  {name:"ESCP",c:[4,0,5,3,4,5,4,5]},
+  {name:"ESSEC",c:[3,0,4,2,4,5,6,6]},
+  {name:"Excelia",c:[0,3,3,2,4,4,6,8]},
+  {name:"Grenoble EM (GEM)",c:[3,0,3,2,4,5,5,8]},
+  {name:"HEC Paris",c:[3,0,4,2,4,6,5,6]},
+  {name:"ICN Business School",c:[0,4,3,2,4,4,4,9]},
+  {name:"INSEEC Grande École",c:[0,4,3,2,3,3,6,9]},
+  {name:"IMT-BS",c:[3,0,3,2,4,5,6,7]},
+  {name:"ISC Paris",c:[0,3,4,3,3,3,5,9]},
+  {name:"SCBS",c:[0,4,4,2,4,4,4,8]},
+  {name:"SKEMA",c:[2,0,2,2,3,6,7,8]},
+  {name:"TBS Education",c:[2,0,3,2,2,5,7,9]}
+ ];
+ // Coefficients officiels ECRICOME 2027, voie ECT : aucune épreuve de synthèse/résumé.
+ const ecricomeSchools=[
+  {name:"EM Strasbourg",c:[0,0,5,2,4,5,6,8]},
+  {name:"KEDGE",c:[0,0,3,2,4,8,6,7]},
+  {name:"MBS",c:[0,0,4,2,5,7,5,7]},
+  {name:"NEOMA",c:[0,0,3,2,5,7,6,7]},
+  {name:"Rennes School of Business",c:[0,0,6,4,4,5,5,6]}
+ ];
+ const calculate=(schools,route)=>schools.map(s=>{
+  let points=0,coefUsed=0,count=0,used=[];
+  s.c.forEach((c,i)=>{if(c>0&&exam[i]!==null&&Number.isFinite(exam[i])){points+=exam[i]*c;coefUsed+=c;count++;used.push(names[i])}});
+  const coverage=coefUsed/30;
+  // Évite de présenter une moyenne fragile calculée sur trop peu d'épreuves.
+  const score=coefUsed>=18&&count>=3?points/coefUsed:null;
+  return {...s,route,score,coverage,coefUsed,count,used};
  });
+ const renderAcademicGroup=(title,results)=> {
+  const ordered=results.slice().sort((a,b)=>{
+   if(a.score===null&&b.score===null)return a.name.localeCompare(b.name,"fr");
+   if(a.score===null)return 1;if(b.score===null)return -1;
+   return b.score-a.score||a.name.localeCompare(b.name,"fr");
+  });
+  const rows=ordered.map((x,i)=>{
+   const grade=x.score===null?"Moyenne non affichée : renseigne au moins 18 coefficients sur 30 et 3 épreuves.":x.score.toFixed(2).replace(".",",")+"/20";
+   const detail=x.score===null?x.coefUsed+"/30 coefficients renseignés":grade+" · "+Math.round(x.coverage*100)+" % des coefficients couverts";
+   return '<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong>'+escapeHtml(x.name)+'</strong><strong style="white-space:nowrap">'+(x.score===null?"—":x.score.toFixed(2).replace(".",",")+"/20")+'</strong></div><div class="tiny muted" style="margin-top:3px">'+escapeHtml(detail)+'</div><div class="tiny muted">Épreuves prises en compte : '+(x.used.length?x.used.map(escapeHtml).join(", "):"aucune")+'</div></div>';
+  }).join("");
+  return '<section style="margin-top:14px"><strong>'+title+'</strong><p class="tiny muted" style="margin:4px 0 7px">Moyenne pondérée calculée uniquement avec les notes disponibles. Les résultats restent indicatifs tant que toutes les notes ne sont pas renseignées.</p>'+rows+'</section>';
+ };
+ const bceResults=calculate(bceSchools,"BCE");
+ const ecricomeResults=calculate(ecricomeSchools,"ECRICOME");
  const schoolFit={
-  "HEC Paris":[10,10,5,10,9],
-  "ESSEC":[9,10,9,10,9],
-  "ESCP":[10,10,7,10,9],
-  "EDHEC":[9,10,8,9,9],
-  "emlyon":[9,9,8,9,9],
-  "SKEMA":[8,8,10,10,8],
-  "Audencia":[8,9,9,9,9],
-  "Grenoble EM (GEM)":[8,8,9,9,9],
-  "NEOMA":[8,9,9,9,9],
-  "KEDGE":[7,8,9,8,9]
+  "HEC Paris":[10,10,5,10,9],"ESSEC":[9,10,9,10,9],"ESCP":[10,10,7,10,9],
+  "EDHEC":[9,10,8,9,9],"emlyon":[9,9,8,9,9],"SKEMA":[8,8,10,10,8],
+  "Audencia":[8,9,9,9,9],"Grenoble EM (GEM)":[8,8,9,9,9],
+  "NEOMA":[8,9,9,9,9],"KEDGE":[7,8,9,8,9]
  };
  const importance=schoolCriteria.map(([name])=>Math.max(1,Math.min(10,Number(p.criteriaImportance?.[name])||5)));
  const importanceTotal=importance.reduce((a,b)=>a+b,0);
@@ -2446,24 +2474,21 @@ function renderSchoolAdmissionEstimate(){
  const specialtyWeights=[3,2,1];
  const knownSpecialties=chosenSpecialties.map((name,i)=>({name,i})).filter(x=>x.name&&x.name!=="__unknown__");
  const allSpecialtiesUnknown=chosenSpecialties.length===3&&chosenSpecialties.every(name=>name==="__unknown__");
- const ranked=results.map(x=>{
-  const profile=schoolFit[x.name]||[5,5,5,5,5];
+ const personalRank=schoolNames.map(name=>{
+  const profile=schoolFit[name]||[5,5,5,5,5];
   const criteriaScore=profile.reduce((sum,rating,i)=>sum+rating*importance[i],0)/(importanceTotal*10)*100;
-  const specialtyProfile=schoolSpecialtyFit[x.name]||[];
+  const specialtyProfile=schoolSpecialtyFit[name]||[];
   const specialtyWeightTotal=knownSpecialties.reduce((sum,item)=>sum+specialtyWeights[item.i],0);
   const specialtyScore=specialtyWeightTotal?knownSpecialties.reduce((sum,item)=>{
    const specialtyIndex=schoolSpecialties.indexOf(item.name);
    return sum+(specialtyProfile[specialtyIndex]||5)*specialtyWeights[item.i];
   },0)/(specialtyWeightTotal*10)*100:criteriaScore;
   const compatibility=Math.round(knownSpecialties.length?criteriaScore*.6+specialtyScore*.4:criteriaScore);
-  return {...x,compatibility,criteriaScore:Math.round(criteriaScore),specialtyScore:Math.round(specialtyScore)};
+  return {name,compatibility};
  }).sort((a,b)=>b.compatibility-a.compatibility||a.name.localeCompare(b.name,"fr"));
- const rows=ranked.map((x,i)=>{
-  const grade=x.score===null?"Moyenne écrits non calculable":x.score.toFixed(2).replace(".",",")+"/20 de moyenne pondérée";
-  return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><strong>'+String(i+1)+'. '+escapeHtml(x.name)+'</strong><strong style="white-space:nowrap">'+x.compatibility+'% compatible</strong></div><div class="tiny muted" style="margin-top:3px">'+grade+' · '+x.route+'</div></div>';
- }).join("");
+ const personalRows=personalRank.map((x,i)=>'<div style="padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px"><strong>'+String(i+1)+'. '+escapeHtml(x.name)+'</strong><strong>'+x.compatibility+' %</strong></div>').join("");
  const criteriaSummary=schoolCriteria.map(([name])=>'<span style="display:inline-block;margin:3px 5px 3px 0;padding:4px 7px;border:1px solid var(--line);border-radius:8px;font-size:11px">'+escapeHtml(name)+' : '+(Number(p.criteriaImportance?.[name])||5)+'/10</span>').join("");
- target.innerHTML='<strong>Les écoles qui correspondent le mieux à tes critères</strong><p class="tiny muted" style="margin:5px 0 10px">Classement personnalisé, de la meilleure compatibilité à la moins élevée. Chaque critère compte en fonction de la note que tu lui as attribuée.</p>'+rows+'<p class="tiny muted" style="margin-top:10px">Tes spécialités : '+(chosenSpecialties.length?chosenSpecialties.map((name,i)=>(i+1)+'. '+(name==="__unknown__"?"Je ne sais pas":escapeHtml(name))).join(' · '):'Top 3 non renseigné — le classement repose uniquement sur tes critères')+'</p><p class="tiny muted">Pondération : 60 % pour tes critères personnels et 40 % pour les spécialités connues (choix n°1, n°2 et n°3 pondérés 3, 2 et 1). Tes critères : '+criteriaSummary+'</p>'+(allSpecialtiesUnknown?'<p class="tiny" style="color:var(--danger);font-weight:700">Attention : compatibilité biaisée. Aucune information n’est disponible sur les spécialités que tu souhaites choisir, car les trois choix sont indiqués « Je ne sais pas ». Le classement repose donc uniquement sur tes critères personnels.</p>':'')+'<p class="tiny muted">Le pourcentage est un indicateur comparatif, pas une note officielle ni une probabilité d’admission. La correspondance avec les spécialités est une grille indicative des domaines de formation et des orientations proposés par les écoles ; les intitulés, parcours et campus peuvent varier. Vérifie les catalogues de cours de chaque programme avant de choisir.</p>';
+ target.innerHTML='<strong>1. Mon niveau académique</strong><p class="tiny muted" style="margin:4px 0 0">Les deux banques sont calculées séparément : leurs épreuves et coefficients ne sont pas interchangeables.</p>'+renderAcademicGroup("Concours BCE · 17 écoles",bceResults)+renderAcademicGroup("Concours ECRICOME · 5 écoles",ecricomeResults)+'<section style="margin-top:18px;padding-top:12px;border-top:2px solid var(--line)"><strong>2. Mes préférences personnelles</strong><p class="tiny muted" style="margin:4px 0 8px">Classement indépendant des notes et des résultats académiques. Les écoles sans grille de compatibilité détaillée utilisent une base neutre de 5/10 : leur position est donc provisoire.</p>'+personalRows+'<p class="tiny muted" style="margin-top:10px">Tes spécialités : '+(chosenSpecialties.length?chosenSpecialties.map((name,i)=>(i+1)+'. '+(name==="__unknown__"?"Je ne sais pas":escapeHtml(name))).join(" · "):'Top 3 non renseigné — classement fondé sur tes critères')+'</p><p class="tiny muted">Pondération : 60 % pour tes critères personnels et 40 % pour les spécialités connues (choix n°1, n°2 et n°3 pondérés 3, 2 et 1). Tes critères : '+criteriaSummary+'</p>'+(allSpecialtiesUnknown?'<p class="tiny" style="color:var(--danger);font-weight:700">Aucune spécialité connue : le classement repose uniquement sur tes critères personnels.</p>':'')+'<p class="tiny muted">Le pourcentage est un indicateur comparatif, pas une note officielle ni une probabilité d’admission. Les grilles de compatibilité sont indicatives.</p></section>';
 }
 $("#schoolPreferenceList").addEventListener("click",e=>{
  const button=e.target.closest("[data-school-move]");if(!button)return;
@@ -2874,6 +2899,8 @@ ECG2:{"ESH / HGG":[{q:"La mondialisation contemporaine se caractérise notamment
 };
 const APP_VERSION="1.04.03.02";
 const APP_BUILD_ID="stable-2026-12-26-04";
+const BETA_VERSION="1.05.00";
+const BETA_BUILD_ID="beta-2026-12-30-01";
 let appRegistration=null;
 let updateReloading=false;
 let updateToastTimer=null;
