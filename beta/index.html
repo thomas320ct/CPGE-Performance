@@ -2971,8 +2971,8 @@ ECG2:{"ESH / HGG":[{q:"La mondialisation contemporaine se caractérise notamment
 };
 const APP_VERSION="1.04.03.02";
 const APP_BUILD_ID="stable-2026-12-26-04";
-const BETA_VERSION="1.05.02";
-const BETA_BUILD_ID="beta-2027-01-01-02";
+const BETA_VERSION="1.05.03";
+const BETA_BUILD_ID="beta-2027-01-01-03";
 let appRegistration=null;
 let updateReloading=false;
 let updateToastTimer=null;
@@ -3003,7 +3003,59 @@ $("#dismissUpdateNotice").onclick=()=>{$("#homeUpdateNotice").style.display="non
 
 function showPendingStableUpdate(label="une nouvelle version"){const title=$("#homeUpdateNoticeTitle"),message=$("#homeUpdateNoticeText"),action=$("#applyStableUpdate"),notice=$("#homeUpdateNotice");if(title)title.textContent="Une mise à jour est disponible";if(message)message.textContent=label+" est prête. Tu peux continuer à travailler : rien ne sera rechargé sans ton accord. Installe-la quand tu as terminé.";if(action){action.style.display="inline-flex";action.disabled=false;action.onclick=applyPendingStableUpdate}if(notice)notice.style.display="block";updateStatus("Mise à jour disponible. Elle ne sera appliquée que lorsque tu choisiras « Mettre à jour maintenant ».")}
 async function applyPendingStableUpdate(){const actions=[$("#applyStableUpdate"),$("#applyLatestUpdate")].filter(Boolean);actions.forEach(button=>{button.disabled=true;button.textContent="Mise à jour…"});try{if(!("serviceWorker" in navigator))throw new Error("Les mises à jour ne sont pas prises en charge par ce navigateur.");const response=await fetch("./?updateApplyCheck="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache","Pragma":"no-cache"}});if(!response.ok)throw new Error("Le serveur est inaccessible. Vérifie ta connexion puis réessaie.");const remoteHtml=await response.text(),match=remoteHtml.match(/const\s+APP_BUILD_ID\s*=\s*["']([^"']+)["']/);if(!match)throw new Error("Impossible de lire la dernière version publiée.");const remoteBuild=match[1];const versionMatch=remoteHtml.match(/const\s+APP_VERSION\s*=\s*"([^"]+)"/);const remoteVersion=versionMatch?versionMatch[1]:APP_VERSION;let reg=appRegistration||await navigator.serviceWorker.getRegistration("./");if(!reg)reg=await navigator.serviceWorker.register("./sw.js?build="+encodeURIComponent(APP_BUILD_ID),{updateViaCache:"none"});appRegistration=reg;await reg.update();if(reg.installing){const worker=reg.installing;await Promise.race([new Promise(resolve=>{if(["installed","activated","redundant"].includes(worker.state)){resolve();return}worker.addEventListener("statechange",()=>{if(["installed","activated","redundant"].includes(worker.state))resolve()})}),new Promise(resolve=>setTimeout(resolve,12000))])}if(reg.installing)throw new Error("La nouvelle version est encore en cours d’installation. Attends quelques secondes puis réessaie.");const waiting=reg.waiting;if(waiting){updateReloading=true;sessionStorage.setItem("ectUpdateCompleted","1");waiting.postMessage({type:"SKIP_WAITING"});const activated=await Promise.race([new Promise(resolve=>{if(waiting.state==="activated"){resolve(true);return}waiting.addEventListener("statechange",()=>{if(waiting.state==="activated")resolve(true);if(waiting.state==="redundant")resolve(false)})}),new Promise(resolve=>setTimeout(()=>resolve(false),12000))]);if(!activated)throw new Error("L’activation de la mise à jour n’est pas terminée. Réessaie dans quelques instants.");sessionStorage.setItem("ectUpdateCompleted","1");location.reload();return}if(remoteBuild!==APP_BUILD_ID)throw new Error("La nouvelle version est détectée, mais son Service Worker n’est pas encore prêt. Réessaie dans quelques secondes.");updateStatus("Tu utilises déjà la dernière version ("+APP_VERSION+").");showUpdateToast("CPGE Performance est déjà à jour.")}catch(error){updateStatus(error?.message||"Impossible d’appliquer la mise à jour. Réessaie avec Internet.")}finally{actions.forEach(button=>{button.disabled=false;button.textContent=button.id==="applyStableUpdate"?"Mettre à jour maintenant":"Mettre à jour"})}}
-const applyLatestUpdateButton=$("#applyLatestUpdate");if(applyLatestUpdateButton)applyLatestUpdateButton.onclick=applyPendingStableUpdate;
+async function applyPendingBetaUpdate(){
+  const actions=[$("#applyStableUpdate"),$("#applyLatestUpdate")].filter(Boolean);
+  actions.forEach(button=>{button.disabled=true;button.textContent="Mise à jour…"});
+  try{
+    if(!("serviceWorker" in navigator))throw new Error("Les mises à jour ne sont pas prises en charge par ce navigateur.");
+    const response=await fetch("./?betaUpdateApplyCheck="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache","Pragma":"no-cache"}});
+    if(!response.ok)throw new Error("Le serveur est inaccessible. Vérifie ta connexion puis réessaie.");
+    const html=await response.text();
+    const buildMatch=html.match(/const\\s+BETA_BUILD_ID\\s*=\\s*["']([^"']+)["']/);
+    if(!buildMatch)throw new Error("Impossible de lire la version bêta publiée.");
+    const remoteBuild=buildMatch[1];
+    const versionMatch=html.match(/const\\s+BETA_VERSION\\s*=\\s*["']([^"']+)["']/);
+    const remoteVersion=versionMatch?versionMatch[1]:BETA_VERSION;
+    let reg=appRegistration||await navigator.serviceWorker.getRegistration("./");
+    if(!reg)reg=await navigator.serviceWorker.register("./sw.js?build="+encodeURIComponent(remoteBuild),{updateViaCache:"none"});
+    appRegistration=reg;
+    await reg.update();
+    if(reg.installing){
+      const worker=reg.installing;
+      await Promise.race([
+        new Promise(resolve=>{if(["installed","activated","redundant"].includes(worker.state)){resolve();return;}worker.addEventListener("statechange",()=>{if(["installed","activated","redundant"].includes(worker.state))resolve();});}),
+        new Promise(resolve=>setTimeout(resolve,15000))
+      ]);
+    }
+    if(reg.installing)throw new Error("La nouvelle version est encore en cours d’installation. Réessaie dans quelques secondes.");
+    if(reg.waiting){
+      updateReloading=true;
+      sessionStorage.setItem("ectUpdateCompleted","1");
+      reg.waiting.postMessage({type:"SKIP_WAITING"});
+      const activated=await Promise.race([
+        new Promise(resolve=>{const worker=reg.waiting;if(!worker){resolve(false);return;}if(worker.state==="activated"){resolve(true);return;}worker.addEventListener("statechange",()=>{if(worker.state==="activated")resolve(true);if(worker.state==="redundant")resolve(false);});}),
+        new Promise(resolve=>setTimeout(()=>resolve(false),12000))
+      ]);
+      if(!activated)throw new Error("L’activation de la mise à jour n’est pas terminée. Réessaie dans quelques instants.");
+      location.reload();
+      return;
+    }
+    if(remoteBuild!==BETA_BUILD_ID)throw new Error("La mise à jour est détectée, mais son installation n’est pas prête. Réessaie dans quelques secondes.");
+    updateStatus("Tu utilises déjà la dernière version bêta ("+BETA_VERSION+").");
+    showUpdateToast("La bêta CPGE Performance est déjà à jour.");
+  }catch(error){updateStatus(error?.message||"Impossible d’appliquer la mise à jour bêta. Réessaie avec Internet.");}
+  finally{actions.forEach(button=>{button.disabled=false;button.textContent=button.id==="applyStableUpdate"?"Mettre à jour maintenant":"Mettre à jour";});}
+}
+function showPendingBetaUpdate(label="une nouvelle version bêta"){
+  const title=$("#homeUpdateNoticeTitle"),message=$("#homeUpdateNoticeText"),action=$("#applyStableUpdate"),notice=$("#homeUpdateNotice");
+  if(title)title.textContent="Une mise à jour bêta est disponible";
+  if(message)message.textContent=label+" est prête. Tu peux continuer à travailler : rien ne sera rechargé sans ton accord. Installe-la quand tu as terminé.";
+  if(action){action.style.display="inline-flex";action.disabled=false;action.onclick=applyPendingBetaUpdate;}
+  if(notice)notice.style.display="block";
+  updateStatus("Mise à jour bêta disponible. Elle ne sera appliquée que lorsque tu choisiras « Mettre à jour maintenant ».");
+}
+const applyLatestUpdateButton=$("#applyLatestUpdate");
+if(applyLatestUpdateButton)applyLatestUpdateButton.onclick=()=>location.pathname.includes("/beta/")?applyPendingBetaUpdate():applyPendingStableUpdate;
 
 
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
