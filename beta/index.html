@@ -1672,6 +1672,29 @@ nav button.active,:root[data-theme] nav button.active{background:linear-gradient
 .footer,.footer .footer-disclaimer{color:#52627a!important;-webkit-text-fill-color:#52627a!important}
 
 
+
+/* CORRECTIF CIBLÉ — les sous-cartes claires ne doivent jamais hériter du texte blanc
+   de leur grande carte foncée (bilan, statistiques et compteurs par matière). */
+:root[data-theme] #home #subjectCards .subject,
+:root[data-theme] #home .card:has(> .statrow) .statbox,
+:root[data-theme] #dayReviewCard .statbox{
+  background:linear-gradient(145deg,var(--theme-light),var(--theme-soft))!important;
+  border-color:color-mix(in srgb,var(--theme-mid) 24%,white)!important;
+  color:#17243a!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+:root[data-theme] #home #subjectCards .subject :is(strong,small),
+:root[data-theme] #home .card:has(> .statrow) .statbox :is(span,strong,small,b,em),
+:root[data-theme] #dayReviewCard .statbox :is(span,strong,small,b,em){
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+:root[data-theme] #home .card:has(> .statrow) .statbox strong,
+:root[data-theme] #dayReviewCard .statbox strong{
+  color:#17365f!important;
+  -webkit-text-fill-color:#17365f!important;
+}
+
 </style>
 </head>
 <body>
@@ -2993,8 +3016,8 @@ ECG2:{"ESH / HGG":[{q:"La mondialisation contemporaine se caractérise notamment
 };
 const APP_VERSION="1.04.03.02";
 const APP_BUILD_ID="stable-2026-12-26-04";
-const BETA_VERSION="1.05.07";
-const BETA_BUILD_ID="beta-2027-01-01-07";
+const BETA_VERSION="1.05.08";
+const BETA_BUILD_ID="beta-2027-01-01-08";
 let appRegistration=null;
 let updateReloading=false;
 let updateToastTimer=null;
