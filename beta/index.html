@@ -1848,6 +1848,118 @@ nav button.active,:root[data-theme] nav button.active{background:linear-gradient
   -webkit-text-fill-color:#17243a!important;
 }
 
+
+
+/* CORRECTION CIBLEE DES TEXTES SIGNALES — 1.05.13
+   Certains parents de cartes imposent du blanc avec une spécificité supérieure
+   aux règles génériques des sous-cartes claires. On rétablit le contraste
+   au niveau des composants exacts, sans toucher aux boutons primaires actifs. */
+
+/* Indicateurs du tableau de bord et du bilan : fonds clairs, texte sombre. */
+:root[data-theme] #home .statrow .statbox,
+:root[data-theme] #dayReviewCard .statrow .statbox{
+  color:#17243a!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+:root[data-theme] #home .statrow .statbox *,
+:root[data-theme] #dayReviewCard .statrow .statbox *{
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+:root[data-theme] #home .statrow .statbox strong,
+:root[data-theme] #dayReviewCard .statrow .statbox strong{
+  color:#17365f!important;
+  -webkit-text-fill-color:#17365f!important;
+}
+
+/* Fil d'actualité : cartes d'articles et leur contenu. */
+:root[data-theme] #news #newsList article,
+:root[data-theme] #news #newsStatus,
+:root[data-theme] #news #newsLvbNotice{
+  background:linear-gradient(145deg,var(--theme-light,#e8f0ff),var(--theme-soft,#f2f6ff))!important;
+  color:#17243a!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+:root[data-theme] #news #newsList article *,
+:root[data-theme] #news #newsStatus *,
+:root[data-theme] #news #newsLvbNotice *{
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+
+/* Tâches « À faire » et dates : foncées tant que la tâche n'est pas activée. */
+:root[data-theme] #planning #planList .plan-item,
+:root[data-theme] #planning #planningDayTasks .plan-item,
+:root[data-theme] #planning #weekLoad .task{
+  background:linear-gradient(145deg,var(--theme-light,#e8f0ff),var(--theme-soft,#f2f6ff))!important;
+  color:#17243a!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+:root[data-theme] #planning #planList .plan-item :is(span,small,strong,b,label,time,p),
+:root[data-theme] #planning #planningDayTasks .plan-item :is(span,small,strong,b,label,time,p),
+:root[data-theme] #planning #weekLoad .task :is(span,small,strong,b,label,time,p){
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+:root[data-theme] #planning #planList .plan-item :is(button,.btn),
+:root[data-theme] #planning #planningDayTasks .plan-item :is(button,.btn),
+:root[data-theme] #planning #weekLoad .task :is(button,.btn){
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+:root[data-theme] #planning #planList .plan-item :is(button.primary,.btn.primary),
+:root[data-theme] #planning #planningDayTasks .plan-item :is(button.primary,.btn.primary),
+:root[data-theme] #planning #weekLoad .task :is(button.primary,.btn.primary){
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+
+/* Création de série Quizlet : lien secondaire sur surface claire. */
+:root[data-theme] #review .quizlet-create-actions a.btn:not(.primary){
+  background:#f3f6fb!important;
+  border-color:#cbd5e1!important;
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+
+/* Résumé du parcours ECT/ECG : l'encart est clair dans le panneau Réglages. */
+:root[data-theme] #settingsPanel-school #programSummary{
+  background:linear-gradient(145deg,var(--theme-light,#e8f0ff),var(--theme-soft,#f2f6ff))!important;
+  color:#17243a!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+:root[data-theme] #settingsPanel-school #programSummary *{
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+
+/* Objectifs de travail : intro claire malgré le style blanc des cartes Réglages. */
+:root[data-theme] #settingsPanel-goals .settings-intro{
+  background:linear-gradient(145deg,var(--theme-light,#e8f0ff),var(--theme-soft,#f2f6ff))!important;
+  color:#17243a!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+:root[data-theme] #settingsPanel-goals .settings-intro :is(h1,h2,h3,h4,p,li,small,strong,b,em,i,span,label,summary,.muted,.tiny){
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+
+/* Rappels Push : le panneau extérieur reste sombre, le message intérieur est clair. */
+:root[data-theme] #settingsPushCard #planPushPanel{
+  background:linear-gradient(145deg,var(--theme-light,#e8f0ff),var(--theme-soft,#f2f6ff))!important;
+  border-color:color-mix(in srgb,var(--theme-mid,#356fe0) 24%,white)!important;
+  color:#17243a!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+:root[data-theme] #settingsPushCard #planPushPanel :is(p,span,small,strong,label){
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+:root[data-theme] #settingsPushCard #planPushPanel button.primary{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+
 </style>
 </head>
 <body>
@@ -3169,8 +3281,8 @@ ECG2:{"ESH / HGG":[{q:"La mondialisation contemporaine se caractérise notamment
 };
 const APP_VERSION="1.04.03.02";
 const APP_BUILD_ID="stable-2026-12-26-04";
-const BETA_VERSION="1.05.12";
-const BETA_BUILD_ID="beta-2027-01-01-12";
+const BETA_VERSION="1.05.13";
+const BETA_BUILD_ID="beta-2027-01-01-13";
 let appRegistration=null;
 let updateReloading=false;
 let updateToastTimer=null;
