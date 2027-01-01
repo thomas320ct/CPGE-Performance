@@ -2488,7 +2488,28 @@ function renderSchoolAdmissionEstimate(){
  }).sort((a,b)=>b.compatibility-a.compatibility||a.name.localeCompare(b.name,"fr"));
  const personalRows=personalRank.map((x,i)=>'<div style="padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px"><strong>'+String(i+1)+'. '+escapeHtml(x.name)+'</strong><strong>'+x.compatibility+' %</strong></div>').join("");
  const criteriaSummary=schoolCriteria.map(([name])=>'<span style="display:inline-block;margin:3px 5px 3px 0;padding:4px 7px;border:1px solid var(--line);border-radius:8px;font-size:11px">'+escapeHtml(name)+' : '+(Number(p.criteriaImportance?.[name])||5)+'/10</span>').join("");
- target.innerHTML='<strong>1. Mon niveau académique</strong><p class="tiny muted" style="margin:4px 0 0">Les deux banques sont calculées séparément : leurs épreuves et coefficients ne sont pas interchangeables.</p>'+renderAcademicGroup("Concours BCE · 17 écoles",bceResults)+renderAcademicGroup("Concours ECRICOME · 5 écoles",ecricomeResults)+'<section style="margin-top:18px;padding-top:12px;border-top:2px solid var(--line)"><strong>2. Mes préférences personnelles</strong><p class="tiny muted" style="margin:4px 0 8px">Classement indépendant des notes et des résultats académiques. Les écoles sans grille de compatibilité détaillée utilisent une base neutre de 5/10 : leur position est donc provisoire.</p>'+personalRows+'<p class="tiny muted" style="margin-top:10px">Tes spécialités : '+(chosenSpecialties.length?chosenSpecialties.map((name,i)=>(i+1)+'. '+(name==="__unknown__"?"Je ne sais pas":escapeHtml(name))).join(" · "):'Top 3 non renseigné — classement fondé sur tes critères')+'</p><p class="tiny muted">Pondération : 60 % pour tes critères personnels et 40 % pour les spécialités connues (choix n°1, n°2 et n°3 pondérés 3, 2 et 1). Tes critères : '+criteriaSummary+'</p>'+(allSpecialtiesUnknown?'<p class="tiny" style="color:var(--danger);font-weight:700">Aucune spécialité connue : le classement repose uniquement sur tes critères personnels.</p>':'')+'<p class="tiny muted">Le pourcentage est un indicateur comparatif, pas une note officielle ni une probabilité d’admission. Les grilles de compatibilité sont indicatives.</p></section>';
+ const diagnosticParts=[];
+ if(p.avg!==null&&p.avg!==undefined&&p.avg!==""){
+  const n=Number(p.avg);
+  diagnosticParts.push('<div style="padding:10px;border:1px solid var(--line);border-radius:10px"><strong>Moyenne générale</strong><div style="font-size:20px;font-weight:800;margin-top:3px">'+(Number.isFinite(n)?n.toFixed(2).replace(".",",")+"/20":"Non exploitable")+'</div><div class="tiny muted">Moyenne déclarée dans ton profil</div></div>');
+ }
+ if(p.mock!==null&&p.mock!==undefined&&p.mock!==""){
+  const n=Number(p.mock);
+  diagnosticParts.push('<div style="padding:10px;border:1px solid var(--line);border-radius:10px"><strong>Concours blanc</strong><div style="font-size:20px;font-weight:800;margin-top:3px">'+(Number.isFinite(n)?n.toFixed(2).replace(".",",")+"/20":"Non exploitable")+'</div><div class="tiny muted">Résultat déclaré</div></div>');
+ }
+ let rankText="Rang non renseigné";
+ if(Number.isFinite(Number(p.rank))&&Number(p.rank)>0&&Number.isFinite(Number(p.classsize))&&Number(p.classsize)>0){
+  const rank=Number(p.rank),size=Number(p.classsize);
+  const pct=(rank/size)*100;
+  rankText=rank+"/"+size+" · "+Math.round(pct)+" % de la classe (plus le pourcentage est faible, mieux c’est)";
+  diagnosticParts.push('<div style="padding:10px;border:1px solid var(--line);border-radius:10px"><strong>Position dans la classe</strong><div style="font-size:16px;font-weight:800;margin-top:3px">'+rank+"/"+size+'</div><div class="tiny muted">'+Math.round(pct)+' % de la classe</div></div>');
+ }else if(Number.isFinite(Number(p.rank))&&Number(p.rank)>0){
+  rankText="Rang "+Number(p.rank)+" (effectif de classe manquant)";
+ }
+ const trendText=p.trend==="up"?"En progression":p.trend==="down"?"En baisse":"Stable ou non précisée";
+ const mockDelta=(Number.isFinite(Number(p.avg))&&p.avg!==null&&p.avg!==""&&Number.isFinite(Number(p.mock))&&p.mock!==null&&p.mock!=="")?Number(p.mock)-Number(p.avg):null;
+ const diagnosticHtml='<section style="margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:12px"><strong>Diagnostic de ton niveau actuel</strong><p class="tiny muted" style="margin:4px 0 9px">Lecture descriptive de tes informations, pas une prédiction d’admission.</p>'+(diagnosticParts.length?'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px">'+diagnosticParts.join("")+'</div>':'<p class="tiny muted">Renseigne ta moyenne générale, ton concours blanc et ton rang avec l’effectif pour enrichir ce diagnostic.</p>')+'<p class="tiny" style="margin:9px 0 0"><strong>Tendance :</strong> '+trendText+'. '+(mockDelta===null?"":'<strong>Écart concours blanc / moyenne :</strong> '+(mockDelta>0?"+":"")+mockDelta.toFixed(2).replace(".",",")+" point(s).")+'</p><p class="tiny muted" style="margin:5px 0 0">Ces indicateurs ne sont pas convertis en chances d’intégrer une école : il faudrait des données historiques comparables par concours, voie et session pour le faire sérieusement.</p></section>';
+ target.innerHTML=diagnosticHtml+'<strong>1. Mon niveau académique</strong><p class="tiny muted" style="margin:4px 0 0">Les deux banques sont calculées séparément : leurs épreuves et coefficients ne sont pas interchangeables.</p>'+renderAcademicGroup("Concours BCE · 17 écoles",bceResults)+renderAcademicGroup("Concours ECRICOME · 5 écoles",ecricomeResults)+'<section style="margin-top:18px;padding-top:12px;border-top:2px solid var(--line)"><strong>2. Mes préférences personnelles</strong><p class="tiny muted" style="margin:4px 0 8px">Classement indépendant des notes et des résultats académiques. Les écoles sans grille de compatibilité détaillée utilisent une base neutre de 5/10 : leur position est donc provisoire.</p>'+personalRows+'<p class="tiny muted" style="margin-top:10px">Tes spécialités : '+(chosenSpecialties.length?chosenSpecialties.map((name,i)=>(i+1)+'. '+(name==="__unknown__"?"Je ne sais pas":escapeHtml(name))).join(" · "):'Top 3 non renseigné — classement fondé sur tes critères')+'</p><p class="tiny muted">Pondération : 60 % pour tes critères personnels et 40 % pour les spécialités connues (choix n°1, n°2 et n°3 pondérés 3, 2 et 1). Tes critères : '+criteriaSummary+'</p>'+(allSpecialtiesUnknown?'<p class="tiny" style="color:var(--danger);font-weight:700">Aucune spécialité connue : le classement repose uniquement sur tes critères personnels.</p>':'')+'<p class="tiny muted">Le pourcentage est un indicateur comparatif, pas une note officielle ni une probabilité d’admission. Les grilles de compatibilité sont indicatives.</p></section>';
 }
 $("#schoolPreferenceList").addEventListener("click",e=>{
  const button=e.target.closest("[data-school-move]");if(!button)return;
@@ -2899,8 +2920,8 @@ ECG2:{"ESH / HGG":[{q:"La mondialisation contemporaine se caractérise notamment
 };
 const APP_VERSION="1.04.03.02";
 const APP_BUILD_ID="stable-2026-12-26-04";
-const BETA_VERSION="1.05.00";
-const BETA_BUILD_ID="beta-2026-12-30-01";
+const BETA_VERSION="1.05.01";
+const BETA_BUILD_ID="beta-2027-01-01-01";
 let appRegistration=null;
 let updateReloading=false;
 let updateToastTimer=null;
