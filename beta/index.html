@@ -2971,8 +2971,8 @@ ECG2:{"ESH / HGG":[{q:"La mondialisation contemporaine se caractérise notamment
 };
 const APP_VERSION="1.04.03.02";
 const APP_BUILD_ID="stable-2026-12-26-04";
-const BETA_VERSION="1.05.03";
-const BETA_BUILD_ID="beta-2027-01-01-03";
+const BETA_VERSION="1.05.04";
+const BETA_BUILD_ID="beta-2027-01-01-04";
 let appRegistration=null;
 let updateReloading=false;
 let updateToastTimer=null;
@@ -3011,10 +3011,10 @@ async function applyPendingBetaUpdate(){
     const response=await fetch("./?betaUpdateApplyCheck="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache","Pragma":"no-cache"}});
     if(!response.ok)throw new Error("Le serveur est inaccessible. Vérifie ta connexion puis réessaie.");
     const html=await response.text();
-    const buildMatch=html.match(/const\\s+BETA_BUILD_ID\\s*=\\s*["']([^"']+)["']/);
+    const buildMatch=html.match(/const\s+BETA_BUILD_ID\s*=\s*["']([^"']+)["']/);
     if(!buildMatch)throw new Error("Impossible de lire la version bêta publiée.");
     const remoteBuild=buildMatch[1];
-    const versionMatch=html.match(/const\\s+BETA_VERSION\\s*=\\s*["']([^"']+)["']/);
+    const versionMatch=html.match(/const\s+BETA_VERSION\s*=\s*["']([^"']+)["']/);
     const remoteVersion=versionMatch?versionMatch[1]:BETA_VERSION;
     let reg=appRegistration||await navigator.serviceWorker.getRegistration("./");
     if(!reg)reg=await navigator.serviceWorker.register("./sw.js?build="+encodeURIComponent(remoteBuild),{updateViaCache:"none"});
