@@ -1774,6 +1774,30 @@ nav button.active,:root[data-theme] nav button.active{background:linear-gradient
   -webkit-text-fill-color:#17243a!important;
 }
 
+
+
+/* CORRECTIF CIBLE ACCUEIL 1.05.11
+   Les cartes de matières et les indicateurs sont des surfaces claires
+   placées dans des panneaux foncés : le texte et son rendu WebKit doivent
+   être explicitement sombres, sans dépendre de l'héritage du panneau. */
+:root[data-theme] #home .grid > .card:has(#subjectCards) #subjectCards .subject,
+:root[data-theme] #home .grid > .card:has(#subjectCards) #subjectCards .subject *,
+:root[data-theme] #home .grid > .card:has(> .statrow) > .statrow .statbox,
+:root[data-theme] #home .grid > .card:has(> .statrow) > .statrow .statbox * {
+  color:#17243a!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+:root[data-theme] #home .grid > .card:has(#subjectCards) #subjectCards .subject strong,
+:root[data-theme] #home .grid > .card:has(> .statrow) > .statrow .statbox strong {
+  color:#17365f!important;
+  -webkit-text-fill-color:#17365f!important;
+}
+:root[data-theme] #home .grid > .card:has(#subjectCards) #subjectCards .subject small,
+:root[data-theme] #home .grid > .card:has(> .statrow) > .statrow .statbox .tiny {
+  color:#34445b!important;
+  -webkit-text-fill-color:#34445b!important;
+}
+
 </style>
 </head>
 <body>
@@ -3095,8 +3119,8 @@ ECG2:{"ESH / HGG":[{q:"La mondialisation contemporaine se caractérise notamment
 };
 const APP_VERSION="1.04.03.02";
 const APP_BUILD_ID="stable-2026-12-26-04";
-const BETA_VERSION="1.05.10";
-const BETA_BUILD_ID="beta-2027-01-01-10";
+const BETA_VERSION="1.05.11";
+const BETA_BUILD_ID="beta-2027-01-01-11";
 let appRegistration=null;
 let updateReloading=false;
 let updateToastTimer=null;
