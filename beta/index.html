@@ -1608,7 +1608,7 @@ nav button.active,:root[data-theme] nav button.active{background:linear-gradient
 }
 :root[data-theme] :is(input,textarea)::placeholder{color:#64748b!important;-webkit-text-fill-color:#64748b!important;opacity:1}
 :root[data-theme] option{background:#fff!important;color:#17243a!important}
-:root[data-theme] label{color:#f7faff!important;-webkit-text-fill-color:#f7faff!important}
+:root[data-theme] label{color:inherit!important;-webkit-text-fill-color:currentColor!important}
 :root[data-theme] :is(.statbox,.subject,.feedback,.coach-feedback,.coach-message,.coach-question,.coach-option,.choice,.coach-metric,.settings-tabs,.settings-intro,.install-guide,#newsList article,#newsStatus,#newsLvbNotice) label{
  color:#26364d!important;-webkit-text-fill-color:#26364d!important
 }
@@ -1733,6 +1733,45 @@ nav button.active,:root[data-theme] nav button.active{background:linear-gradient
 ) :is(.btn.primary,button.primary,.settings-tab.active){
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;
+}
+
+
+
+/* AUDIT CONTRASTE 1.05.10
+   Ne jamais imposer du blanc à toutes les étiquettes : la couleur suit la surface.
+   Les panneaux sombres conservent leurs libellés clairs ; les cartes claires héritent
+   de leur texte sombre. Les contrôles et boutons gardent leurs états dédiés. */
+:root[data-theme] label,
+:root[data-theme] legend{
+  color:inherit!important;
+  -webkit-text-fill-color:currentColor!important;
+}
+:root[data-theme] :is(
+  .card:not(#settingsPushCard):not(.coach-hero),
+  .settings-panel>.card:not(#settingsPushCard),
+  #homeNewsCard,#homePodcastCard,#appearanceSettingsCard,
+  .auth-portal-card,#dailyObjectivesEditor,#schoolCriteriaSummary,
+  .settings-intro,.settings-tabs,.install-guide,.feedback,
+  .coach-feedback,.coach-message,.coach-question,.coach-option,
+  .choice,.coach-metric,.statbox,.subject,
+  #newsList article,#newsStatus,#newsLvbNotice,
+  #planning .plan-item,#planning #weekLoad .task,
+  .task-day:not(.active),.planning-day-button:not(.active),
+  .settings-tab:not(.active)
+) label{
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+/* Les étiquettes de ces panneaux ont un fond sombre explicite. */
+:root[data-theme] :is(#settingsPushCard,.coach-hero,#dayReviewCard,#bceCountdownCard) label{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+/* Sélection lisible, sans masquer la couleur réelle du texte au repos. */
+:root[data-theme] ::selection{
+  background:#c9dcff!important;
+  color:#17243a!important;
+  -webkit-text-fill-color:#17243a!important;
 }
 
 </style>
@@ -3056,8 +3095,8 @@ ECG2:{"ESH / HGG":[{q:"La mondialisation contemporaine se caractérise notamment
 };
 const APP_VERSION="1.04.03.02";
 const APP_BUILD_ID="stable-2026-12-26-04";
-const BETA_VERSION="1.05.09";
-const BETA_BUILD_ID="beta-2027-01-01-09";
+const BETA_VERSION="1.05.10";
+const BETA_BUILD_ID="beta-2027-01-01-10";
 let appRegistration=null;
 let updateReloading=false;
 let updateToastTimer=null;
