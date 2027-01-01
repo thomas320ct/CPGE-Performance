@@ -1599,6 +1599,57 @@ button#editDailyObjectives{
 .update-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.update-actions .btn{flex:0 0 auto}.update-notice #applyStableUpdate{float:none;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:10px;font-size:12px;line-height:1.2}.update-notice #dismissUpdateNotice{float:right}@media(max-width:520px){.update-actions .btn{flex:1 1 auto}}
 #togglePasswordChange{flex:1 1 190px;min-width:0;white-space:normal;line-height:1.25;padding:10px 12px;font-size:13px;text-align:center}
 #cloudLogout{flex:0 1 auto;white-space:nowrap}
+
+/* Correctif lisibilité : thème clair unique, y compris si l'appareil est en mode sombre.
+   Les règles sombres historiques se contredisaient et forçaient parfois des couleurs
+   claires sur fond clair ou foncées sur fond foncé. */
+:root{color-scheme:light}
+@media(prefers-color-scheme:dark){
+  :root{color-scheme:light}
+  body{background:#f2f5fa!important;color:#14243d!important}
+  header{color:#fff!important}
+  header :is(h1,h2,h3,p,span,small,strong,b,a,label){color:#f7faff!important}
+  .welcome,.welcome :is(h1,h2,h3,p,span,small,strong){color:#14243d!important}
+  .welcome .muted,.muted,.footer,.task small,.plan-item small,.subject small,.statbox .tiny{color:#64748b!important}
+  nav{background:rgba(255,255,255,.96)!important;border-color:#dfe6f0!important}
+  nav button:not(.active){background:#edf1f7!important;color:#52627a!important}
+  nav button.active{background:#1b3153!important;color:#fff!important}
+  .card{background:#fff!important;color:#14243d!important;border-color:#dfe6f0!important}
+  .card :is(p,li,small,label,strong,b,em,i,span,td,th,h1,h2,h3,h4,summary,legend,dt,dd){color:inherit}
+  .card h1,.card h2,.card h3,.card h4,.card strong,.card b{color:#14243d!important}
+  .card .muted,.card .tiny,.card .footer,.card .hint,.card .description,.card .task small,.card .plan-item small{color:#64748b!important}
+  .statbox,.subject{background:#f3f6fb!important;border-color:#e1e8f2!important}
+  .statbox strong,.subject strong{color:#193b69!important}
+  input,select,textarea,.card input,.card select,.card textarea{
+    color:#17243a!important;-webkit-text-fill-color:#17243a!important;
+    background:#fff!important;border-color:#d8e0ea!important
+  }
+  input::placeholder,textarea::placeholder{color:#718096!important;-webkit-text-fill-color:#718096!important}
+  .btn{background:#f4f7fb!important;color:#334761!important;border-color:#e1e8f2!important}
+  .btn.primary,button.primary{background:#356fe0!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+  .feedback{background:#f0f5ff!important;color:#243b5a!important;border-color:#dfe9fb!important}
+  #settings #settingsPushCard{background:linear-gradient(135deg,#102746,#1d4778)!important;color:#fff!important}
+  #settings #settingsPushCard :is(h2,p,span,small,strong,b,label,.muted,#planPushStatus){color:#fff!important;-webkit-text-fill-color:#fff!important}
+  .coach-hero{background:linear-gradient(130deg,#142b4b,#28528a)!important;color:#fff!important}
+  .coach-hero *{color:#fff!important}
+  #homeNewsCard{background:linear-gradient(135deg,#fff 0%,#f7faff 100%)!important;color:#14243d!important}
+  #homePodcastCard{background:#fff!important;color:#14243d!important}
+  #homePodcastCard *{color:#14243d!important;-webkit-text-fill-color:#14243d!important}
+  #homePodcastCard .podcast-link{background:#f8faff!important}
+  .settings-goals{background:#fff!important;color:#14243d!important;border-color:#dfe7f2!important}
+  .settings-goals summary{color:#294a78!important}
+  .settings-goals #goalQuizCard{background:transparent!important}
+  .settings-tabs{background:#fff!important;border-color:#dfe6f0!important}
+  .settings-tab{background:#edf1f7!important;color:#52627a!important}
+  .settings-tab.active{background:#356fe0!important;color:#fff!important}
+  #schoolAdmissionEstimate{color:#14243d!important}
+  #schoolAdmissionEstimate .muted{color:#64748b!important}
+  .auth-portal-card{background:#fff!important;color:#14243d!important}
+  .auth-portal-card :is(h1,h2,p,label,span,small,strong){color:inherit}
+  .auth-portal-card h1,.auth-portal-form h2{color:#14243d!important}
+  .auth-portal-subtitle{color:#68788f!important}
+}
+
 </style>
 </head>
 <body>
@@ -2920,8 +2971,8 @@ ECG2:{"ESH / HGG":[{q:"La mondialisation contemporaine se caractérise notamment
 };
 const APP_VERSION="1.04.03.02";
 const APP_BUILD_ID="stable-2026-12-26-04";
-const BETA_VERSION="1.05.01";
-const BETA_BUILD_ID="beta-2027-01-01-01";
+const BETA_VERSION="1.05.02";
+const BETA_BUILD_ID="beta-2027-01-01-02";
 let appRegistration=null;
 let updateReloading=false;
 let updateToastTimer=null;
