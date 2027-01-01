@@ -1960,6 +1960,48 @@ nav button.active,:root[data-theme] nav button.active{background:linear-gradient
   -webkit-text-fill-color:#fff!important;
 }
 
+
+/* CORRECTION CONTRASTE CIBLEE 1.05.15
+   Force une typographie sombre sur les surfaces éditoriales et scolaires claires
+   signalées, y compris les descendants qui héritent d'un text-fill WebKit. */
+:root[data-theme] #news #newsList article,
+:root[data-theme] #news #newsList article :is(span,h1,h2,h3,h4,p,small,strong,b,em,i,a,time,div){
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+:root[data-theme] #news #newsList article a,
+:root[data-theme] #news #newsList article a:visited{
+  color:#244f91!important;
+  -webkit-text-fill-color:#244f91!important;
+}
+:root[data-theme] #settingsPanel-school #programSummary,
+:root[data-theme] #settingsPanel-school #programSummary :is(p,li,span,strong,b,small,em){
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+:root[data-theme] #settingsPanel-school #schoolPlannerCard > div > p,
+:root[data-theme] #settingsPanel-school #schoolPlannerCard > div > div > p,
+:root[data-theme] #settingsPanel-school #schoolPlannerCard > div > div > div > p{
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+:root[data-theme] #settingsPanel-school #schoolCriteriaSummary,
+:root[data-theme] #settingsPanel-school #schoolCriteriaSummary .school-criterion,
+:root[data-theme] #settingsPanel-school #schoolCriteriaSummary .school-criterion :is(strong,p,span,label,small){
+  background-color:#f7f9fd!important;
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+:root[data-theme] #settingsPanel-school #schoolAdmissionEstimate,
+:root[data-theme] #settingsPanel-school #schoolAdmissionEstimate :is(h1,h2,h3,h4,p,li,span,small,strong,b,em,i,div){
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+:root[data-theme] #settingsPanel-school #schoolAdmissionEstimate :is(.badge,.school-badge){
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+
 </style>
 </head>
 <body>
@@ -3281,8 +3323,8 @@ ECG2:{"ESH / HGG":[{q:"La mondialisation contemporaine se caractérise notamment
 };
 const APP_VERSION="1.04.03.02";
 const APP_BUILD_ID="stable-2026-12-26-04";
-const BETA_VERSION="1.05.14";
-const BETA_BUILD_ID="beta-2027-01-02-14";
+const BETA_VERSION="1.05.15";
+const BETA_BUILD_ID="beta-2027-01-02-15";
 let appRegistration=null;
 let updateReloading=false;
 let updateToastTimer=null;
