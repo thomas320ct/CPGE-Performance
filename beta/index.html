@@ -2971,8 +2971,8 @@ ECG2:{"ESH / HGG":[{q:"La mondialisation contemporaine se caractérise notamment
 };
 const APP_VERSION="1.04.03.02";
 const APP_BUILD_ID="stable-2026-12-26-04";
-const BETA_VERSION="1.05.04";
-const BETA_BUILD_ID="beta-2027-01-01-04";
+const BETA_VERSION="1.05.05";
+const BETA_BUILD_ID="beta-2027-01-01-05";
 let appRegistration=null;
 let updateReloading=false;
 let updateToastTimer=null;
@@ -3059,39 +3059,35 @@ if(applyLatestUpdateButton)applyLatestUpdateButton.onclick=()=>location.pathname
 
 
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  const isBetaRuntime=location.pathname.includes("/beta/");
+  const localBuild=isBetaRuntime?BETA_BUILD_ID:APP_BUILD_ID;
+  const localVersion=isBetaRuntime?BETA_VERSION:APP_VERSION;
+  const buildKey=isBetaRuntime?"BETA_BUILD_ID":"APP_BUILD_ID";
+  const versionKey=isBetaRuntime?"BETA_VERSION":"APP_VERSION";
+  const announceUpdate=isBetaRuntime?showPendingBetaUpdate:showPendingStableUpdate;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
     if(!updateReloading)return;
     updateReloading=false;
     sessionStorage.setItem("ectUpdateCompleted","1");
     location.reload();
   });
-
-  navigator.serviceWorker.register("./sw.js?build="+encodeURIComponent(APP_BUILD_ID),{updateViaCache:"none"}).then(async reg=>{
+  navigator.serviceWorker.register("./sw.js?build="+encodeURIComponent(localBuild),{updateViaCache:"none"}).then(async reg=>{
     appRegistration=reg;
     updateStatus("Application connectée. Vérification des mises à jour…");
-
     reg.addEventListener("updatefound",()=>{
       const worker=reg.installing;
       if(!worker)return;
       updateStatus("Nouvelle version détectée : installation…");
       worker.addEventListener("statechange",()=>{
         if(worker.state==="installed"){
-          if(navigator.serviceWorker.controller){showPendingStableUpdate("Une nouvelle version de CPGE Performance");}
+          if(navigator.serviceWorker.controller){announceUpdate(isBetaRuntime?"Une nouvelle version bêta de CPGE Performance":"Une nouvelle version de CPGE Performance");}
           else{updateStatus("Application prête hors ligne.");}
         }
       });
     });
-
-    try{
-      await reg.update();
-      updateStatus("Application à jour. Les nouvelles versions seront recherchées automatiquement.");
-    }catch(error){
-      updateStatus("Vérification automatique impossible pour le moment. Réessaie avec Internet.");
-    }
-  }).catch(()=>{
-    updateStatus("Service de mise à jour indisponible. Vérifie ta connexion.");
-  });
-
+    try{await reg.update();updateStatus("Application à jour. Les nouvelles versions seront recherchées automatiquement.");}
+    catch(error){updateStatus("Vérification automatique impossible pour le moment. Réessaie avec Internet.");}
+  }).catch(()=>{updateStatus("Service de mise à jour indisponible. Vérifie ta connexion.");});
   let lastUpdateCheck=0;
   async function checkForUpdates(){
     if(!appRegistration || document.visibilityState==="hidden")return;
@@ -3102,29 +3098,26 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http")){
       const response=await fetch("./?autoUpdateCheck="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache","Pragma":"no-cache"}});
       if(!response.ok)return;
       const html=await response.text();
-      const match=html.match(/const\s+APP_BUILD_ID\s*=\s*["']([^"']+)["']/);
+      const match=html.match(new RegExp("const\\s+"+buildKey+"\\s*=\\s*[\"']([^\"']+)[\"']"));
       if(!match)return;
       const remoteBuild=match[1];
       const reg=await navigator.serviceWorker.register("./sw.js?build="+encodeURIComponent(remoteBuild),{updateViaCache:"none"});
       appRegistration=reg;
       await reg.update();
       const installing=reg.installing;
-      if(installing){
-        await Promise.race([
-          new Promise(resolve=>{if(installing.state!=="installing"){resolve();return;}installing.addEventListener("statechange",()=>{if(installing.state!=="installing")resolve();});}),
-          new Promise(resolve=>setTimeout(resolve,15000))
-        ]);
-      }
-      const versionMatch=html.match(/const\s+APP_VERSION\s*=\s*"([^"]+)"/);const remoteVersion=versionMatch?versionMatch[1]:APP_VERSION;
-       if(reg.waiting)showPendingStableUpdate("La version "+remoteVersion);
+      if(installing)await Promise.race([
+        new Promise(resolve=>{if(installing.state!=="installing"){resolve();return;}installing.addEventListener("statechange",()=>{if(installing.state!=="installing")resolve();});}),
+        new Promise(resolve=>setTimeout(resolve,15000))
+      ]);
+      const versionMatch=html.match(new RegExp("const\\s+"+versionKey+"\\s*=\\s*[\"']([^\"']+)[\"']"));
+      const remoteVersion=versionMatch?versionMatch[1]:localVersion;
+      if(reg.waiting)announceUpdate("La version "+remoteVersion);
       else if(reg.installing)updateStatus("Mise à jour détectée : installation en cours. Tu seras averti dès qu’elle sera prête.");
-      else if(remoteBuild!==APP_BUILD_ID)updateStatus("La version "+remoteVersion+" est publiée, mais le Service Worker n’a pas encore terminé sa préparation.");
+      else if(remoteBuild!==localBuild)updateStatus("La version "+remoteVersion+" est publiée, mais le Service Worker n’a pas encore terminé sa préparation.");
     }catch(error){}
   }
-
   checkForUpdates();
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkForUpdates()});
-
 /* Installation guidée PWA */
 (()=>{
   const guide=document.getElementById("installGuide");
