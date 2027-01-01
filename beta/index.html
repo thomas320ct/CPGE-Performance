@@ -1798,6 +1798,56 @@ nav button.active,:root[data-theme] nav button.active{background:linear-gradient
   -webkit-text-fill-color:#34445b!important;
 }
 
+
+
+/* AUDIT COMPLEMENTAIRE DES SURFACES CLAIRES 1.05.12
+   Plusieurs composants clairs n'étaient pas couverts par les correctifs
+   précédents (minuteur, encarts podcast et sélecteurs non actifs).
+   Les grands panneaux restent clairs sur texte blanc ; seules les surfaces
+   intérieures identifiées comme claires reçoivent une typographie sombre. */
+:root[data-theme] :is(
+  .feedback,.coach-feedback,.coach-message,.coach-question,.coach-option,
+  .choice,.coach-metric,.statbox,.subject,.settings-tab:not(.active),
+  .settings-intro,.settings-tabs,.install-guide,.timer-box,#timer,
+  .podcast-empty,#homePodcastCard .podcast-link,
+  .task-day:not(.active),.planning-day-button:not(.active),
+  #newsList article,#newsStatus,#newsLvbNotice,
+  #planning .plan-item,#planning #weekLoad .task,
+  #homeNewsCard,#homePodcastCard,#appearanceSettingsCard,
+  .auth-portal-card,#dailyObjectivesEditor,#schoolCriteriaSummary
+) :is(h1,h2,h3,h4,p,li,small,strong,b,em,i,span,label,summary,legend,dt,dd,td,th,a:not(.btn),.muted,.tiny){
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+:root[data-theme] :is(
+  .feedback,.coach-feedback,.coach-message,.coach-question,.coach-option,
+  .choice,.coach-metric,.statbox,.subject,.settings-tab:not(.active),
+  .settings-intro,.settings-tabs,.install-guide,.timer-box,#timer,
+  .podcast-empty,#homePodcastCard .podcast-link,
+  .task-day:not(.active),.planning-day-button:not(.active),
+  #newsList article,#newsStatus,#newsLvbNotice,
+  #planning .plan-item,#planning #weekLoad .task,
+  #homeNewsCard,#homePodcastCard,#appearanceSettingsCard,
+  .auth-portal-card,#dailyObjectivesEditor,#schoolCriteriaSummary
+) :is(button:not(.primary):not(.active),.btn:not(.primary)){
+  color:#26364d!important;
+  -webkit-text-fill-color:#26364d!important;
+}
+:root[data-theme] :is(
+  .feedback,.coach-feedback,.coach-message,.coach-question,.coach-option,
+  .choice,.coach-metric,.statbox,.subject,.settings-tab:not(.active),
+  .settings-intro,.settings-tabs,.install-guide,.timer-box,#timer,
+  .podcast-empty,#homePodcastCard .podcast-link,
+  .task-day:not(.active),.planning-day-button:not(.active),
+  #newsList article,#newsStatus,#newsLvbNotice,
+  #planning .plan-item,#planning #weekLoad .task,
+  #homeNewsCard,#homePodcastCard,#appearanceSettingsCard,
+  .auth-portal-card,#dailyObjectivesEditor,#schoolCriteriaSummary
+) :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+  color:#17243a!important;
+  -webkit-text-fill-color:#17243a!important;
+}
+
 </style>
 </head>
 <body>
@@ -3119,8 +3169,8 @@ ECG2:{"ESH / HGG":[{q:"La mondialisation contemporaine se caractérise notamment
 };
 const APP_VERSION="1.04.03.02";
 const APP_BUILD_ID="stable-2026-12-26-04";
-const BETA_VERSION="1.05.11";
-const BETA_BUILD_ID="beta-2027-01-01-11";
+const BETA_VERSION="1.05.12";
+const BETA_BUILD_ID="beta-2027-01-01-12";
 let appRegistration=null;
 let updateReloading=false;
 let updateToastTimer=null;
