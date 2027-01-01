@@ -1,61 +1,94 @@
 {
-  "date": "2027-01-01",
-  "updatedAt": "2026-12-31T23:33:54.989Z",
+  "date": "2027-01-02",
+  "updatedAt": "2027-01-01T23:33:09.973Z",
   "articles": [
     {
-      "id": "https://www.rainews.it/articoli/2026/12/trump-alza-al-35-i-dazi-sulle-auto-canadesi-carney-misure-ingiustificate-2f31ba77-07be-4c3b-b4a5-87ac4b223b82.html",
-      "title": "Trump alza al 35% i dazi sulle auto canadesi. Carney: \"Misure ingiustificate\"",
-      "summary": "La misura \"entrerà in vigore in una data stabilita dal segretario al Commercio tramite un avviso nel Federal Register\" precisa la Casa Bianca",
-      "url": "https://www.rainews.it/articoli/2026/12/trump-alza-al-35-i-dazi-sulle-auto-canadesi-carney-misure-ingiustificate-2f31ba77-07be-4c3b-b4a5-87ac4b223b82.html",
+      "id": "https://www.rainews.it/maratona/2027/01/axios-usa-e-israele-hanno-lanciato-attacco-iran-esplosioni-in-diverse-citta-969bb766-9b52-46d9-bc86-df1e4b85bed5.html",
+      "title": "Axios, Usa e Israele hanno lanciato attacco Iran. Esplosioni in diverse città",
+      "summary": "Axios, alcuni membri del Congresso hanno cercato di convincere Trump a non colpire Iran. Esplosioni in diverse città",
+      "url": "https://www.rainews.it/maratona/2027/01/axios-usa-e-israele-hanno-lanciato-attacco-iran-esplosioni-in-diverse-citta-969bb766-9b52-46d9-bc86-df1e4b85bed5.html",
       "source": "RaiNews",
       "category": "Politica ed economia",
       "language": "it",
       "languageLabel": "Italiano",
-      "publishedAt": "2026-12-31T23:33:00.000Z"
+      "publishedAt": "2027-01-01T23:32:00.000Z"
     },
     {
-      "id": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
-      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
-      "summary": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
-      "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+      "id": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+      "title": "Staff temporarily pulled out of UK embassy in Iran, says Foreign Office",
+      "summary": "The move came before reports in Iran of explosions in cities across the country on Friday night.",
+      "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World affairs",
       "language": "en",
       "languageLabel": "English",
-      "publishedAt": "2026-12-31T23:26:28.000Z"
+      "publishedAt": "2027-01-01T23:06:33.000Z"
     },
     {
-      "id": "https://www.lemonde.fr/international/article/2026/12/31/rdc-kinshasa-et-le-groupe-arme-antigouvernemental-frn-s-accordent-sur-une-treve-d-un-mois_6827044_3210.html",
-      "title": "RDC : Kinshasa et le groupe armé antigouvernemental FRN s’accordent sur une trêve d’un mois",
-      "summary": "Les deux parties ont annoncé le début, le 31 décembre au soir, d’une « pause humanitaire » prévoyant l’interruption des hostilités « sur tous les fronts actifs ».",
-      "url": "https://www.lemonde.fr/international/article/2026/12/31/rdc-kinshasa-et-le-groupe-arme-antigouvernemental-frn-s-accordent-sur-une-treve-d-un-mois_6827044_3210.html",
+      "id": "https://www.lemonde.fr/international/live/2027/01/01/en-direct-iran-des-explosions-entendues-a-teheran-et-a-machhad-deuxieme-ville-du-pays_6827344_3210.html",
+      "title": "EN DIRECT, Iran : des explosions entendues dans plusieurs villes dont Téhéran ; Israël active des sirènes d’alerte anti-aérienne sur son territoire",
+      "summary": "La préparation, par l’administration de Donald Trump, d’une nouvelle offensive d’ampleur contre l’Iran était évoquée depuis plusieurs jours dans les médias américains, mais Washington n’a pas communiqué pour l’instant.",
+      "url": "https://www.lemonde.fr/international/live/2027/01/01/en-direct-iran-des-explosions-entendues-a-teheran-et-a-machhad-deuxieme-ville-du-pays_6827344_3210.html",
       "source": "Le Monde",
       "category": "International",
       "language": "fr",
       "languageLabel": "Français",
-      "publishedAt": "2026-12-31T22:54:56.000Z"
+      "publishedAt": "2027-01-01T22:45:31.000Z"
     },
     {
-      "id": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-      "title": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
-      "summary": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day.",
-      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+      "id": "https://www.dw.com/es/medios-reportan-m%C3%BAltiples-explosiones-en-tres-ciudades-de-ir%C3%A1n/a-80333194?maca=spa-rss-sp-all-1122-rdf",
+      "title": "Medios reportan múltiples explosiones en tres ciudades de Irán",
+      "summary": "Según el medio digital estadounidense Axios, las fuerzas armadas de Estados Unidos e Israel lanzaron los ataques contra objetivos en Irán.",
+      "url": "https://www.dw.com/es/medios-reportan-m%C3%BAltiples-explosiones-en-tres-ciudades-de-ir%C3%A1n/a-80333194?maca=spa-rss-sp-all-1122-rdf",
+      "source": "Deutsche Welle",
+      "category": "Política y economía",
+      "language": "es",
+      "languageLabel": "Español",
+      "publishedAt": "2027-01-01T22:35:00.000Z"
+    },
+    {
+      "id": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+      "title": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
+      "summary": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+      "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
       "source": "BBC News",
       "category": "World affairs",
       "language": "en",
       "languageLabel": "English",
-      "publishedAt": "2026-12-31T20:15:31.000Z"
+      "publishedAt": "2027-01-01T22:20:53.000Z"
     },
     {
-      "id": "https://www.aljazeera.net/news/2027/1/1/%d8%a7%d9%84%d9%86%d9%8a%d8%ac%d8%b1-%d8%aa%d8%b3%d8%aa%d8%ac%d9%8a%d8%a8-%d9%84%d8%b7%d9%84%d8%a8-%d8%a7%d9%84%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1%d9%8a?traffic_source=rss",
-      "title": "النيجر تستجيب لطلب الرئيس الجزائري وتمهل عرب المحاميد أسبوعا قبل ترحيلهم",
-      "summary": "قالت رئاسة النيجر إن السلطات منحت عرب المحاميد المقيمين على أراضيها -بصورة وصفتها بغير القانونية- مهلة إضافية لمدة أسبوع قبل ترحيلهم خارج حدودها، وأن المهملة بطلب من الرئيس الجزائري عبد المجيد تبون.",
-      "url": "https://www.aljazeera.net/news/2027/1/1/%d8%a7%d9%84%d9%86%d9%8a%d8%ac%d8%b1-%d8%aa%d8%b3%d8%aa%d8%ac%d9%8a%d8%a8-%d9%84%d8%b7%d9%84%d8%a8-%d8%a7%d9%84%d8%b1%d8%a6%d9%8a%d8%b3-%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1%d9%8a?traffic_source=rss",
+      "id": "https://www.aljazeera.net/news/2027/1/2/%d9%88%d9%81%d8%a7%d8%a9-%d8%a3%d8%b3%d9%8a%d8%b1-%d9%81%d9%84%d8%b3%d8%b7%d9%8a%d9%86%d9%8a-%d9%81%d9%8a-%d9%85%d8%b3%d8%aa%d8%b4%d9%81%d9%89-%d8%a5%d8%b3%d8%b1%d8%a7%d8%a6%d9%8a%d9%84%d9%8a?traffic_source=rss",
+      "title": "وفاة أسير فلسطيني في مستشفى إسرائيلي بعد تدهور صحته بسجن عوفر",
+      "summary": "توفي الأسير الفلسطيني شادي علي محمد حساسنة في مستشفى إسرائيلي، بعد تدهور خطير طرأ على وضعه الصحي خلال احتجازه في سجن عوفر، بحسب بيان لهيئة شؤون الأسرى والمحررين ونادي الأسير الفلسطيني.",
+      "url": "https://www.aljazeera.net/news/2027/1/2/%d9%88%d9%81%d8%a7%d8%a9-%d8%a3%d8%b3%d9%8a%d8%b1-%d9%81%d9%84%d8%b3%d8%b7%d9%8a%d9%86%d9%8a-%d9%81%d9%8a-%d9%85%d8%b3%d8%aa%d8%b4%d9%81%d9%89-%d8%a5%d8%b3%d8%b1%d8%a7%d8%a6%d9%8a%d9%84%d9%8a?traffic_source=rss",
       "source": "الجزيرة نت",
       "category": "سياسة واقتصاد",
       "language": "ar",
       "languageLabel": "العربية",
-      "publishedAt": "2026-12-31T19:58:31.000Z"
+      "publishedAt": "2027-01-01T19:21:35.000Z"
+    },
+    {
+      "id": "https://www.nachrichtenleicht.de/mindestlohn-124.html",
+      "title": "Mindest-Lohn ist jetzt höher",
+      "summary": "2027 ist der Mindest-Lohn gestiegen. Mindest-Lohn bedeutet: So viel sollen alle Arbeit-Nehmer mindestens für eine Stunde Arbeit verdienen. Bis Silvester war der Mindest-Lohn in Deutschland bei 13,90 Euro. Jetzt sind es 14,60 Euro.",
+      "url": "https://www.nachrichtenleicht.de/mindestlohn-124.html",
+      "source": "Nachrichtenleicht",
+      "category": "Politique et économie",
+      "language": "de",
+      "languageLabel": "Deutsch – einfache Sprache",
+      "publishedAt": "2027-01-01T17:17:00.000Z"
+    },
+    {
+      "id": "https://www.lemonde.fr/economie/article/2027/01/01/en-2026-tesla-et-les-marques-chinoises-ont-profite-de-la-bascule-du-marche-automobile-francais-vers-les-voitures-electriques_6827303_3234.html",
+      "title": "En 2026, Tesla et les marques chinoises ont profité de la bascule du marché automobile français vers les voitures électriques",
+      "summary": "Les voitures électriques représentent désormais près d’un modèle vendu sur deux. Les constructeurs chinois vont accélérer leurs implantations d’usines en Europe en 2027, face aux quotas d’importation sur leurs voitures hybrides.",
+      "url": "https://www.lemonde.fr/economie/article/2027/01/01/en-2026-tesla-et-les-marques-chinoises-ont-profite-de-la-bascule-du-marche-automobile-francais-vers-les-voitures-electriques_6827303_3234.html",
+      "source": "Le Monde",
+      "category": "Économie",
+      "language": "fr",
+      "languageLabel": "Français",
+      "publishedAt": "2027-01-01T11:45:00.000Z"
     },
     {
       "id": "https://www.lemonde.fr/politique/article/2026/12/31/taxation-des-indemnites-de-rupture-des-contrats-de-travail-sebastien-lecornu-demande-aux-impots-de-faire-preuve-de-bienveillance_6827011_823448.html",
@@ -69,57 +102,24 @@
       "publishedAt": "2026-12-31T18:01:20.000Z"
     },
     {
-      "id": "https://www.nachrichtenleicht.de/route66-102.html",
-      "title": "USA: Berühmte Straße Route 66 wird Denkmal",
-      "summary": "In dem Land USA gibt es eine berühmte Straße. Sie heißt Route 66. Sie ist mehr als 3.800 Kilometer lang. Jetzt steht die Route 66 unter einem besonderen Schutz.",
-      "url": "https://www.nachrichtenleicht.de/route66-102.html",
-      "source": "Nachrichtenleicht",
-      "category": "Politique et économie",
-      "language": "de",
-      "languageLabel": "Deutsch – einfache Sprache",
-      "publishedAt": "2026-12-31T15:39:00.000Z"
-    },
-    {
-      "id": "https://www.lemonde.fr/argent/article/2026/12/31/ce-qui-change-le-1-janvier-pour-votre-budget-gel-des-apl-hausse-du-prix-du-gaz-et-du-passe-navigo-nouvelles-regles-du-cumul-emploi-retraite_6826996_1657007.html",
-      "title": "Ce qui change le 1ᵉʳ janvier pour votre budget : gel des APL, hausse du prix du gaz et du passe Navigo, nouvelles règles du cumul emploi-retraite...",
-      "summary": "La définition des impayés de loyer se durcit, une cellule de régularisation fiscale est ouverte par Bercy et certains soins médicaux seront moins remboursés.",
-      "url": "https://www.lemonde.fr/argent/article/2026/12/31/ce-qui-change-le-1-janvier-pour-votre-budget-gel-des-apl-hausse-du-prix-du-gaz-et-du-passe-navigo-nouvelles-regles-du-cumul-emploi-retraite_6826996_1657007.html",
-      "source": "Le Monde",
-      "category": "Économie",
-      "language": "fr",
-      "languageLabel": "Français",
-      "publishedAt": "2026-12-31T15:00:00.000Z"
-    },
-    {
-      "id": "https://www.dw.com/es/xi-destaca-que-cumbre-con-trump-y-putin-aport%C3%B3-a-la-estabilidad-global/a-80326684?maca=spa-rss-sp-all-1122-rdf",
-      "title": "Xi destaca que cumbre con Trump y Putin aportó a la estabilidad global",
-      "summary": "En su discurso de fin de año, el mandatario chino destacó la cumbre trilateral de noviembre en Shenzhen. La cita despertó temores por la intención de las potencias de un reparto mundial en \"esferas de influencia\".",
-      "url": "https://www.dw.com/es/xi-destaca-que-cumbre-con-trump-y-putin-aport%C3%B3-a-la-estabilidad-global/a-80326684?maca=spa-rss-sp-all-1122-rdf",
-      "source": "Deutsche Welle",
-      "category": "Política y economía",
-      "language": "es",
-      "languageLabel": "Español",
-      "publishedAt": "2026-12-31T14:32:00.000Z"
-    },
-    {
-      "id": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
-      "title": "特朗普簽署法律禁止中國電動車進口美國15年",
-      "summary": "這項措施是華盛頓數十年來在汽車產業採取的最重大行動之一。",
-      "url": "https://www.bbc.com/zhongwen/articles/cx4gg2dnn8e2o/trad?at_medium=RSS&at_campaign=rss",
+      "id": "https://www.bbc.com/zhongwen/articles/cvj665w798g7o/trad?at_medium=RSS&at_campaign=rss",
+      "title": "特朗普稱不會簽署晶片出口管制法案「免損中美關係」",
+      "summary": "唐納德·特朗普表示，這項法案將損害美國與中國的關係，但他仍會允許法案在沒有他簽署的情況下繼續推進。",
+      "url": "https://www.bbc.com/zhongwen/articles/cvj665w798g7o/trad?at_medium=RSS&at_campaign=rss",
       "source": "BBC 中文",
       "category": "政治与经济",
       "language": "zh",
       "languageLabel": "中文",
-      "publishedAt": "2026-12-31T07:27:38.000Z"
+      "publishedAt": "2026-12-28T02:55:28.000Z"
     }
   ],
   "sources": [
     "RaiNews",
     "BBC News",
     "Le Monde",
+    "Deutsche Welle",
     "الجزيرة نت",
     "Nachrichtenleicht",
-    "Deutsche Welle",
     "BBC 中文"
   ],
   "feedErrors": 0
